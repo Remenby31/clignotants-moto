@@ -18,7 +18,7 @@ freerouting*.log
 hardware/pcb/fab/*/gerber/
 
 # Outils lourds téléchargés à part (voir hardware/README.md)
-hardware/pcb/tools/pylib/
+hardware/pcb/tools/pylib
 hardware/pcb/tools/*.jar
 
 # Caches de simulation (régénérables)
