@@ -1,315 +1,422 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Notice de montage · Clignotants moto Capsule Fine</title>
+<title>Notice de montage · Capsule Fine</title>
 <style>
-:root{--bg:#eaf1f7;--ink:#1d232b;--mute:#5e6b78;--card:#fff;--a:#ff7a00;--av:#2f7de1;--ar:#e0362c;--ok:#1f9d55;--line:#d5dee8}
+:root{--page:#d9e8f5;--ink:#15191f;--mute:#4f5d6b;--box:#fff;--a:#ff7a00;--av:#2f7de1;--ar:#e0362c;--ok:#1f9d55;--y:#ffcf1a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,"Segoe UI",Inter,system-ui,sans-serif}
-.w{max-width:1100px;margin:0 auto;padding:0 24px 60px}
-a{color:var(--av)}
-header{padding:48px 0 18px;text-align:center}
-header h1{font-size:44px;margin:0;letter-spacing:-.02em}
-header p{color:var(--mute);margin:6px 0 0;font-size:19px}
-.hero{display:block;margin:26px auto 0;max-width:820px;width:100%;border-radius:18px}
-.sommaire{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:24px 0 0}
-.sommaire a{background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 16px;text-decoration:none;color:var(--ink);font-weight:600}
-h2.partie{display:flex;align-items:center;gap:14px;font-size:30px;margin:64px 0 6px}
-h2.partie .lettre{width:54px;height:54px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:30px}
-.partie-sous{color:var(--mute);margin:0 0 20px 68px}
-.etape{background:var(--card);border-radius:20px;padding:22px 26px 24px;margin:18px 0;display:grid;grid-template-columns:88px 1fr;gap:6px 22px;box-shadow:0 2px 0 #d3dde8;break-inside:avoid}
-.num{font-size:64px;font-weight:800;line-height:1;color:var(--ink)}
-.etape h3{margin:6px 0 10px;font-size:23px}
-.pieces{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.pieces span{background:#f3f6fa;border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-size:15px;font-weight:600}
-.pieces span b{color:var(--a);margin-right:4px}
-.visuel{grid-column:1/-1;margin:6px 0 4px;text-align:center}
-.visuel img{max-width:100%;border-radius:14px}
-ol.faire{margin:4px 0 0;padding-left:22px}ol.faire li{margin:3px 0}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.b{border-radius:10px;padding:6px 12px;font-size:15px;font-weight:600}
-.b.temps{background:#fff3e0;color:#a14d00}.b.att{background:#fde8e6;color:#a3231a}.b.ok{background:#e4f6ec;color:#11683a}.b.astuce{background:#e8f0fd;color:#1c4f9c}
-.fois{display:inline-block;background:var(--ink);color:#fff;border-radius:8px;padding:2px 10px;font-weight:700;font-size:15px;margin-left:8px;vertical-align:middle}
-.av{color:var(--av);font-weight:700}.ar{color:var(--ar);font-weight:700}
-.carte-annotee{position:relative;display:inline-block;max-width:100%}
-.carte-annotee img{display:block;max-width:100%;border-radius:10px}
-.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px #0005;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
-.leg{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:10px;font-size:15px}
-.leg i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
-.inventaire{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.inventaire div{background:#fff;border-radius:14px;padding:12px 14px;border:2px solid var(--line)}
-.inventaire h4{margin:0 0 6px;font-size:16px}
-.inventaire ul{margin:0;padding-left:0;list-style:none;font-size:15px}
-.inventaire li::before{content:"☐ ";color:var(--mute)}
-.deux{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.tag{display:inline-block;border-radius:8px;padding:2px 9px;font-size:14px;font-weight:700;color:#fff}
-.tag.av{background:var(--av);color:#fff}.tag.ar{background:var(--ar);color:#fff}
-table{border-collapse:collapse;width:100%;font-size:15.5px;margin-top:6px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}th{color:var(--mute);font-weight:600}
-code{background:#eef2f7;border-radius:6px;padding:1px 6px;font-size:14.5px}
-pre{background:#1d232b;color:#e9eef4;border-radius:12px;padding:12px 14px;font-size:14px;overflow:auto;margin:10px 0 0}
-svg text{font-family:-apple-system,"Segoe UI",Inter,system-ui,sans-serif}
-footer{color:var(--mute);text-align:center;font-size:14px;margin-top:50px}
-@media (max-width:720px){.etape{grid-template-columns:1fr}.num{font-size:44px}.deux{grid-template-columns:1fr}.partie-sous{margin-left:0}}
-@media print{body{background:#fff;font-size:13px}.etape{box-shadow:none;border:1.5px solid var(--line)}h2.partie{break-before:page;margin-top:0}.sommaire{display:none}.hero{max-width:520px}}
-</style></head><body><div class="w">
+html,body{margin:0;height:100%;background:#26303b;font-family:"Avenir Next","Nunito",-apple-system,"Segoe UI",system-ui,sans-serif;color:var(--ink);overflow:hidden}
+#stage{position:fixed;inset:0;display:grid;place-items:center;perspective:2600px}
+#book{position:relative;width:1600px;height:1000px;transform-origin:center;transform-style:preserve-3d}
+.page{position:absolute;inset:0;background:var(--page);border-radius:10px;overflow:hidden;box-shadow:0 30px 80px #0008;backface-visibility:hidden;transform-origin:left center;transition:transform .75s cubic-bezier(.3,.1,.2,1),filter .75s}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0000 0,#0000 92%,#0001 100%)}
+.page.hidden{display:none}
+.page.out{transform:rotateY(-178deg);filter:brightness(.7)}
+.pnum{position:absolute;bottom:26px;right:30px;background:#fff;color:var(--ink);border-radius:14px;padding:6px 16px;font-weight:800;font-size:28px;box-shadow:0 2px 0 #b9cde0}
+.big{position:absolute;font-weight:900;font-size:150px;line-height:1;letter-spacing:-.04em;color:var(--ink)}
+.parts{position:absolute;top:34px;left:40px;background:var(--box);border-radius:18px;padding:14px 18px;display:flex;gap:16px;align-items:flex-end;box-shadow:0 3px 0 #b9cde0;max-width:1200px}
+.parts figure{margin:0;text-align:center}
+.parts img{display:block;height:92px;max-width:220px;object-fit:contain}
+.parts figcaption{font-weight:900;font-size:26px;margin-top:2px}
+.ico{height:92px;width:92px;display:grid;place-items:center;font-size:62px;line-height:1;background:#f1f6fb;border-radius:16px;text-align:center}
+.ico.s{font-size:44px}
+.ico small{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-top:-6px}
+.main{position:absolute;object-fit:contain}
+.loop{position:absolute;top:34px;right:40px;background:var(--y);border-radius:18px;padding:8px 22px;font-weight:900;font-size:56px;box-shadow:0 3px 0 #c9a200}
+.frame{position:absolute;inset:18px;border:6px solid var(--y);border-radius:22px;pointer-events:none}
+.line{position:absolute;left:50%;transform:translateX(-50%);bottom:30px;font-size:30px;font-weight:700;text-align:center;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:8px 20px;font-weight:800;font-size:28px;box-shadow:0 2px 0 #b9cde0;margin:0 6px}
+.chip.t{background:#fff1dc;color:#8a4300}.chip.w{background:#ffe3e0;color:#9b1d14}.chip.k{background:#dff5e8;color:#0e6236}
+.dot{width:22px;height:22px;border-radius:50%;display:inline-block}
+.callout{position:absolute;background:#fff;border-radius:20px;padding:16px 22px;box-shadow:0 3px 0 #b9cde0;font-size:26px;font-weight:700}
+.av{color:var(--av)}.ar{color:var(--ar)}
+.tagA,.tagR{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:14px;color:#fff;font-weight:900;font-size:36px}
+.tagA{background:var(--av)}.tagR{background:var(--ar)}
+code{font-size:.85em;background:#eef3f8;border-radius:6px;padding:0 6px}
+.cover{background:radial-gradient(1200px 700px at 70% 40%,#2f3a48,#121820);color:#fff}
+.cover .bar{position:absolute;left:0;right:0;top:0;height:120px;background:var(--y)}
+.cover h1{position:absolute;left:70px;top:150px;margin:0;font-size:150px;font-weight:900;letter-spacing:-.04em;line-height:.9}
+.cover h1 span{display:block;font-size:60px;letter-spacing:0;color:#9fb3c8;font-weight:700;margin-top:14px}
+.badge{position:absolute;background:#fff;color:var(--ink);border-radius:14px;padding:10px 18px;font-weight:900}
+.section{background:var(--ink);color:#fff}
+.section .L{position:absolute;left:80px;top:90px;width:220px;height:220px;border-radius:40px;background:var(--y);color:var(--ink);display:grid;place-items:center;font-size:170px;font-weight:900}
+.section h2{position:absolute;left:340px;top:110px;margin:0;font-size:110px;font-weight:900;letter-spacing:-.03em}
+.section p{position:absolute;left:345px;top:250px;margin:0;font-size:34px;color:#b9c7d6;font-weight:600}
+.inv{position:absolute;left:60px;right:60px;top:150px;display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.inv figure{margin:0;background:#fff;border-radius:18px;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 0 #b9cde0;padding:10px}
+.inv img{height:110px;max-width:100%;object-fit:contain}
+.inv figcaption{font-size:20px;font-weight:700;color:var(--mute);text-align:center;margin-top:6px}
+.inv b{font-size:34px;color:var(--ink);display:block}
+.ptitle{position:absolute;left:60px;top:46px;font-size:56px;font-weight:900;margin:0}
+.nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;z-index:300;font:600 15px/1 -apple-system,system-ui,sans-serif;color:#cfd8e2}
+.nav button{background:#ffffff1a;color:#fff;border:1px solid #ffffff33;border-radius:10px;padding:9px 16px;font:inherit;cursor:pointer}
+.nav button:hover{background:#ffffff33}
+.prog{position:fixed;top:0;left:0;height:4px;background:var(--y);z-index:300;transition:width .5s}
+.hint{position:fixed;top:12px;right:16px;color:#8fa0b2;font:13px -apple-system,system-ui,sans-serif;z-index:300}
+.zone{position:fixed;top:0;bottom:60px;width:18%;z-index:250;cursor:pointer}.zone.l{left:0}.zone.r{right:0}
+@media print{
+ @page{size:1600px 1000px;margin:0}
+ html,body{background:#fff;overflow:visible;height:auto}
+ #stage{position:static;display:block;perspective:none}
+ #book{transform:none!important;width:auto;height:auto}
+ .page{position:relative;display:block!important;width:1600px;height:1000px;transform:none!important;filter:none!important;box-shadow:none;border-radius:0;break-after:page}
+ .page::after{display:none}
+ .nav,.prog,.hint,.zone{display:none}
+}
+</style></head><body>
+<div class="prog" id="prog"></div><div class="hint">← → pour tourner les pages</div>
+<div class="zone l" id="zl"></div><div class="zone r" id="zr"></div>
+<div id="stage"><div id="book">
 
-<header>
-<h1>Notice de montage</h1>
-<p>Clignotants moto <b>Capsule Fine</b> · 4 clignotants : 2 <span class="av">avant</span> (blanc) + 2 <span class="ar">arrière</span> (rouge)</p>
-<img class="hero" src="../images/trois-etats.png" alt="Les clignotants finis : position blanche, clignotant ambre, position rouge">
-<div class="sommaire"><a href="#O">0 · Le déballage</a><a href="#A">A · Les cartes</a><a href="#B">B · Le boîtier</a><a href="#C">C · Sur la moto</a><a href="#D">D · Les essais</a></div>
-</header>
+<!-- ====================== COUVERTURE ====================== -->
+<section class="page cover">
+ <div class="bar"></div>
+ <div class="badge" style="top:30px;left:70px;font-size:44px;background:var(--ink);color:var(--y)">18+</div>
+ <div class="badge" style="top:30px;left:200px;font-size:34px;background:transparent;color:var(--ink);padding-top:18px">Clignotants moto · open source</div>
+ <h1>CAPSULE<br>FINE<span>Notice de montage</span></h1>
+ <img class="main" src="img/fini_amb.png" style="right:40px;top:170px;width:900px;transform:rotate(-6deg)">
+ <img class="main" src="img/fini.png" style="right:120px;top:420px;width:820px;transform:rotate(-6deg)">
+ <img class="main" src="img/fini-arriere.png" style="right:200px;top:650px;width:760px;transform:rotate(-6deg)">
+ <div class="badge" style="left:70px;bottom:60px;font-size:40px">4 clignotants · 42 pièces</div>
+ <div class="badge" style="left:620px;bottom:60px;font-size:40px;background:var(--y)">21 étapes</div>
+</section>
 
-<div class="etape" style="display:block">
-<h3 style="margin-top:0">Avant de commencer</h3>
-<div class="deux">
-<div>
-<p style="margin:0 0 8px"><b>Durée :</b> environ 2 soirées de travail, plus 3 jours d'attente pour les colles (24 h × 3 séchages).</p>
-<p style="margin:0"><b>Règle d'or :</b> on fait chaque étape sur les 4 clignotants avant de passer à la suivante. Les séchages se font en parallèle.</p>
-</div>
-<div>
-<p style="margin:0 0 8px"><span class="tag av">AVANT</span> lentille <code>lens</code> + peigne <code>comb</code> + carte <b>A</b> (LED de position blanches)</p>
-<p style="margin:0"><span class="tag ar">ARRIÈRE</span> lentille <code>lens_arriere</code> + peigne <code>comb_arriere</code> + carte <b>R</b> (LED de position rouges)</p>
-<p style="margin:8px 0 0;color:var(--mute);font-size:15px">Ne jamais mélanger les deux familles. La lentille et le peigne arrière ont une bande rouge plus haute.</p>
+<!-- ====================== INVENTAIRE ====================== -->
+<section class="page">
+ <h2 class="ptitle">Dans les cartons</h2>
+ <div class="inv">
+  <figure><img src="img/p_body.png"><figcaption><b>4×</b>corps</figcaption></figure>
+  <figure><img src="img/p_cover.png"><figcaption><b>4×</b>capot</figcaption></figure>
+  <figure><img src="img/p_lens.png"><figcaption><b>2×</b>lentille <span class="av">avant</span></figcaption></figure>
+  <figure><img src="img/p_lens-arriere.png"><figcaption><b>2×</b>lentille <span class="ar">arrière</span></figcaption></figure>
+  <figure><img src="img/p_comb.png"><figcaption><b>2×</b>peigne <span class="av">avant</span></figcaption></figure>
+  <figure><img src="img/p_comb-arriere.png"><figcaption><b>2×</b>peigne <span class="ar">arrière</span></figcaption></figure>
+  <figure><img src="img/p_pcb.png"><figcaption><b>4×</b>carte (2 <span class="av">A</span> + 2 <span class="ar">R</span>)</figcaption></figure>
+  <figure><img src="img/p_stem.png"><figcaption><b>4×</b>tige M8 creuse</figcaption></figure>
+  <figure><img src="img/p_washer.png"><figcaption><b>4×</b>rondelle rigide</figcaption></figure>
+  <figure><img src="img/p_nut.png"><figcaption><b>4×</b>écrou M8</figcaption></figure>
+  <figure><img src="img/p_plate.png"><figcaption><b>2×</b>platine alu (avant)</figcaption></figure>
+  <figure><img src="img/p_wires.png"><figcaption><b>12×</b>fil 25 cm</figcaption></figure>
+ </div>
+ <div class="line" style="bottom:90px;font-size:26px;color:var(--mute)">+ 1 lentille et 1 carte de secours par famille</div>
+ <div class="pnum">2</div>
+</section>
+
+<section class="page">
+ <h2 class="ptitle">Colles, produits et outils</h2>
+ <div class="inv">
+  <figure><div class="ico">🧪</div><figcaption><b>1×</b>Loctite 638 + activateur</figcaption></figure>
+  <figure><div class="ico" style="background:#2b2f36;color:#fff;font-size:30px;font-weight:900">7091</div><figcaption><b>1×</b>silicone noir</figcaption></figure>
+  <figure><div class="ico">💉</div><figcaption><b>1×</b>époxy DP490 + pistolet</figcaption></figure>
+  <figure><div class="ico" style="font-size:30px;font-weight:900">0,12</div><figcaption><b>1×</b>billes de verre</figcaption></figure>
+  <figure><div class="ico" style="background:#7ed957"></div><figcaption><b>1×</b>pad thermique 0,5 mm</figcaption></figure>
+  <figure><div class="ico"><span><span class="dot" style="width:36px;height:36px;background:#ff4fa3"></span> <span class="dot" style="width:36px;height:36px;background:#2fb8ff"></span></span></div><figcaption><b>1+1</b>pâte + gel thermique</figcaption></figure>
+  <figure><div class="ico">🧴</div><figcaption><b>1×</b>alcool isopropylique</figcaption></figure>
+  <figure><div class="ico" style="font-size:28px;font-weight:900">400<br>2000</div><figcaption><b>1×</b>papier abrasif + polish</figcaption></figure>
+  <figure><div class="ico">🔥</div><figcaption><b>1×</b>fer à souder + étain</figcaption></figure>
+  <figure><div class="ico">🔌</div><figcaption><b>1×</b>adaptateur USB 3,3 V + 470 Ω</figcaption></figure>
+  <figure><div class="ico" style="font-size:32px;font-weight:900">12 V</div><figcaption><b>1×</b>alimentation de labo</figcaption></figure>
+  <figure><div class="ico">🔍</div><figcaption><b>1×</b>loupe + multimètre</figcaption></figure>
+ </div>
+ <div class="pnum">3</div>
+</section>
+
+<section class="page">
+ <h2 class="ptitle">Deux familles : ne pas mélanger</h2>
+ <div style="position:absolute;left:60px;top:170px;width:700px;height:640px;background:#fff;border-radius:26px;border:6px solid var(--av);padding:26px">
+  <div style="display:flex;align-items:center;gap:16px;font-size:46px;font-weight:900"><span class="tagA">A</span><span class="av">AVANT</span> · blanc</div>
+  <img src="img/p_lens.png" style="width:100%;height:120px;object-fit:contain;margin-top:24px">
+  <img src="img/p_comb.png" style="width:100%;height:110px;object-fit:contain">
+  <img src="img/test_pos.png" style="width:100%;height:170px;object-fit:contain">
+  <div style="font-size:26px;font-weight:700;color:var(--mute);text-align:center">lentille <code>lens</code> · peigne <code>comb</code> · carte A</div>
+ </div>
+ <div style="position:absolute;right:60px;top:170px;width:700px;height:640px;background:#fff;border-radius:26px;border:6px solid var(--ar);padding:26px">
+  <div style="display:flex;align-items:center;gap:16px;font-size:46px;font-weight:900"><span class="tagR">R</span><span class="ar">ARRIÈRE</span> · rouge</div>
+  <img src="img/p_lens-arriere.png" style="width:100%;height:120px;object-fit:contain;margin-top:24px">
+  <img src="img/p_comb-arriere.png" style="width:100%;height:110px;object-fit:contain">
+  <img src="img/test_pos-arriere.png" style="width:100%;height:170px;object-fit:contain">
+  <div style="font-size:26px;font-weight:700;color:var(--mute);text-align:center">lentille <code>lens_arriere</code> · peigne <code>comb_arriere</code> · carte R</div>
+ </div>
+ <div class="line" style="bottom:96px">La bande rouge de l'arrière est plus haute : regardez la lentille.</div>
+ <div class="pnum">4</div>
+</section>
+
+<!-- ====================== A · CARTES ====================== -->
+<section class="page section">
+ <div class="L">A</div><h2>Les cartes</h2><p>Étapes 1 à 5 · à faire sur les 4 cartes</p>
+ <img class="main" src="img/test_amb.png" style="left:160px;top:420px;width:1280px;height:480px">
+ <div class="pnum">5</div>
+</section>
+
+<section class="page">
+ <div class="parts"><figure><div class="ico s">🖐️</div><figcaption>plier</figcaption></figure><figure><div class="ico s" style="font-size:26px;font-weight:900">400</div><figcaption>poncer</figcaption></figure><figure><div class="ico s">🖊️</div><figcaption>A / R</figcaption></figure></div>
+ <div class="big" style="left:60px;top:200px">1</div>
+ <img class="main" src="img/panneau.png" style="left:230px;top:200px;width:960px;height:560px">
+ <div class="callout" style="left:205px;top:440px;font-size:44px;color:var(--a);padding:6px 14px">✂</div><div class="callout" style="left:1150px;top:440px;font-size:44px;color:var(--a);padding:6px 14px">✂</div>
+ <div class="callout" style="right:60px;top:220px;width:300px;text-align:center">Écrivez <span class="tagA" style="width:44px;height:44px;font-size:28px">A</span> ou <span class="tagR" style="width:44px;height:44px;font-size:28px">R</span> au dos, tout de suite</div>
+ <div class="line">Pliez aux attaches des bouts · poncez les ergots</div>
+ <div class="loop">4×</div><div class="pnum">6</div>
+</section>
+
+<section class="page">
+ <div class="parts"><figure><div class="ico">🔍</div><figcaption>loupe</figcaption></figure></div>
+ <div class="big" style="left:60px;top:200px">2</div>
+ <img class="main" src="img/p_pcb.png" style="left:230px;top:190px;width:1000px;height:300px">
+ <img class="main" src="img/p_pcbdos.png" style="left:230px;top:520px;width:1000px;height:300px">
+ <div class="callout" style="right:60px;top:280px"><span class="chip k">✓ 12 + 6 LED</span></div>
+ <div class="callout" style="right:60px;top:610px"><span class="chip w">✗ aucun pont d'étain</span></div>
+ <div class="line">Une carte douteuse → boîte « secours »</div>
+ <div class="loop">4×</div><div class="pnum">7</div>
+</section>
+
+<section class="page">
+ <div class="parts"><figure><div class="ico">🔌</div><figcaption>1×</figcaption></figure><figure><div class="ico" style="font-size:28px;font-weight:900">470 Ω</div><figcaption>1×</figcaption></figure><figure><div class="ico">💻</div><figcaption>1×</figcaption></figure></div>
+ <div class="big" style="left:60px;top:200px">3</div>
+ <div style="position:absolute;left:240px;top:190px;width:1300px">
+  <div style="position:relative">
+   <img src="img/carte-dos.png" style="width:100%;border-radius:14px;display:block">
+   <span style="position:absolute;left:24.1%;top:33%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#7b3fe4;border:5px solid #fff;color:#fff;font-weight:900;font-size:22px;display:grid;place-items:center">P</span>
+   <span style="position:absolute;left:24.1%;top:55%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#d23c8f;border:5px solid #fff;color:#fff;font-weight:900;font-size:26px;display:grid;place-items:center">+</span>
+   <span style="position:absolute;left:24.1%;top:77%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#333;border:5px solid #fff;color:#fff;font-weight:900;font-size:26px;display:grid;place-items:center">−</span>
+  </div>
+  <svg viewBox="0 0 1300 330" style="width:100%;margin-top:18px">
+   <rect x="0" y="40" width="330" height="250" rx="24" fill="#2b313a"/><text x="165" y="92" fill="#fff" font-size="32" text-anchor="middle" font-weight="800">Adaptateur USB</text>
+   <g font-size="30" font-weight="800" text-anchor="end"><text x="310" y="150" fill="#f28cc4">3V3</text><text x="310" y="195" fill="#fff">TX</text><text x="310" y="240" fill="#fff">RX</text><text x="310" y="285" fill="#fff">GND</text></g>
+   <path d="M330 140 H420 V20 H930 V150 H1000" stroke="#d23c8f" stroke-width="9" fill="none"/>
+   <path d="M330 185 H450" stroke="#7b3fe4" stroke-width="9"/><rect x="450" y="168" width="130" height="34" rx="8" fill="#e9d9b5" stroke="#8a6d3b" stroke-width="4"/><text x="515" y="158" font-size="26" text-anchor="middle" font-weight="700" fill="#4f5d6b">470 Ω</text>
+   <path d="M580 185 H700 V90 H1000" stroke="#7b3fe4" stroke-width="9" fill="none"/>
+   <path d="M330 230 H740 V90" stroke="#7b3fe4" stroke-width="9" fill="none"/><circle cx="740" cy="90" r="11" fill="#7b3fe4"/>
+   <path d="M330 275 H1000" stroke="#333" stroke-width="9"/>
+   <g font-size="30" font-weight="900"><circle cx="1030" cy="90" r="27" fill="#7b3fe4"/><text x="1030" y="101" fill="#fff" text-anchor="middle">P</text><text x="1075" y="101">UPDI</text>
+   <circle cx="1030" cy="150" r="27" fill="#d23c8f"/><text x="1030" y="161" fill="#fff" text-anchor="middle">+</text><text x="1075" y="161">3,3 V</text>
+   <circle cx="1030" cy="275" r="27" fill="#333"/><text x="1030" y="286" fill="#fff" text-anchor="middle">−</text><text x="1075" y="286">GND</text></g>
+  </svg>
+ </div>
+ <div class="callout" style="left:60px;bottom:90px;font-family:ui-monospace,Menlo,monospace;font-size:22px;background:#15191f;color:#e9eef4">pio run -e <span style="color:#7fb2ff">avant</span> -t fuses · pio run -e <span style="color:#7fb2ff">avant</span> -t upload &nbsp;&nbsp;(carte R : <span style="color:#ff8a80">arriere</span>)</div>
+ <div class="loop">4×</div><div class="pnum">8</div>
+</section>
+
+<section class="page">
+ <div class="parts"><figure><img src="img/p_wires.png"><figcaption>3×</figcaption></figure><figure><div class="ico">🔥</div><figcaption>1×</figcaption></figure></div>
+ <div class="big" style="left:60px;top:200px">4</div>
+ <img class="main" src="img/fils.png" style="left:220px;top:190px;width:1330px;height:500px">
+ <div class="callout" style="right:60px;top:690px;line-height:1.6">
+  <div><span class="dot" style="background:#ff8a00"></span> orange · <b>clignotant</b> · haut</div>
+  <div><span class="dot" style="background:#1e6fd9"></span> bleu · <b>position</b> · milieu</div>
+  <div><span class="dot" style="background:#16181c"></span> noir · <b>masse</b> · bas</div></div>
+ <div class="line">Sur les 3 pastilles carrées · fils vers le bout sans LED</div>
+ <div class="loop">4×</div><div class="pnum">9</div>
+</section>
+
+<section class="page">
+ <div class="parts"><figure><div class="ico" style="font-size:30px;font-weight:900">12 V<br><small>0,5 A max</small></div><figcaption>1×</figcaption></figure></div>
+ <div class="big" style="left:60px;top:200px">5</div>
+ <div style="position:absolute;left:240px;top:190px;width:1300px;display:grid;grid-template-columns:1fr 1fr;gap:26px">
+  <div class="callout" style="position:relative;text-align:center"><div><span class="dot" style="background:#1e6fd9"></span> bleu + 12 V</div><img src="img/test_pos.png" style="width:100%;height:200px;object-fit:contain"><img src="img/test_pos-arriere.png" style="width:100%;height:200px;object-fit:contain"><div style="color:var(--mute)">blanc (A) · rouge (R)</div></div>
+  <div class="callout" style="position:relative;text-align:center"><div><span class="dot" style="background:#ff8a00"></span> orange : toucher · relâcher · 1×/s</div><img src="img/test_amb.png" style="width:100%;height:410px;object-fit:contain"><div style="color:var(--mute)">l'ambre balaie vers le bout</div></div>
+ </div>
+ <div class="line"><span class="chip k">✓ moins de 0,4 A</span><span class="chip w">✗ rien ne s'allume → secours</span></div>
+ <div class="loop">4×</div><div class="pnum">10</div>
+</section>
+
+<!-- ====================== B · BOÎTIER ====================== -->
+<section class="page section">
+ <div class="L">B</div><h2>Le boîtier</h2><p>Étapes 6 à 17 · 2 <span style="color:#7fb2ff">avant</span> + 2 <span style="color:#ff8a80">arrière</span></p>
+ <img class="main" src="img/sec.png" style="left:180px;top:360px;width:1240px;height:560px">
+ <div class="pnum">11</div>
+</section>
+
+<section class="page"><div class="frame"></div>
+ <div class="parts"><figure><img src="img/p_lens.png"><figcaption>1×</figcaption></figure><figure><div class="ico" style="font-size:28px;font-weight:900">800<br>2000</div><figcaption>papier</figcaption></figure><figure><div class="ico">✨</div><figcaption>polish</figcaption></figure></div>
+ <div class="big" style="left:60px;top:220px">6</div>
+ <img class="main" src="img/polir.png" style="left:230px;top:220px;width:1000px;height:560px">
+ <div class="callout" style="right:60px;top:300px;width:330px">Les 12 bosses et le dessus : <b>transparents</b><br><span style="color:var(--mute)">bande du bas : mate</span></div>
+ <div class="line">Poncez puis polissez la lentille</div>
+ <div class="loop">4×</div><div class="pnum">12</div>
+</section>
+
+<section class="page"><div class="frame"></div>
+ <div class="parts"><figure><div class="ico">🧴</div><figcaption>IPA</figcaption></figure></div>
+ <div class="big" style="left:60px;top:220px">7</div>
+ <img class="main" src="img/sec.png" style="left:230px;top:190px;width:1200px;height:640px">
+ <div class="line"><span class="chip k">✓ tout entre à sec, sans forcer</span><span class="chip">nylon serré ? poncez la fente</span></div>
+ <div class="loop">4×</div><div class="pnum">13</div>
+</section>
+
+<section class="page"><div class="frame"></div>
+ <div class="parts"><figure><img src="img/p_body.png"><figcaption>1×</figcaption></figure><figure><img src="img/p_stem.png"><figcaption>1×</figcaption></figure><figure><div class="ico">🧪</div><figcaption>638</figcaption></figure></div>
+ <div class="big" style="left:60px;top:220px">8</div>
+ <img class="main" src="img/tige.png" style="left:230px;top:260px;width:1200px;height:480px">
+ <div class="callout" style="left:1000px;top:720px;font-size:40px;font-weight:900">17 mm dépassent</div>
+ <div class="line"><span class="chip t">⏱ 24 h</span></div>
+ <div class="loop">4×</div><div class="pnum">14</div>
+</section>
+
+<section class="page"><div class="frame"></div>
+ <div class="parts"><figure><img src="img/p_lens.png"><figcaption>1×</figcaption></figure><figure><div class="ico" style="background:#2b2f36;color:#fff;font-size:28px;font-weight:900">7091</div><figcaption>silicone</figcaption></figure><figure><div class="ico">🩹</div><figcaption>ruban</figcaption></figure></div>
+ <div class="big" style="left:60px;top:220px">9</div>
+ <img class="main" src="img/lentille.png" style="left:230px;top:200px;width:1000px;height:620px">
+ <div class="callout" style="right:60px;top:300px;width:320px">Silicone sur les <b>flancs</b> et le <b>dôme</b><br><span class="ar">jamais sur les 12 bosses</span></div>
+ <div class="line">Par l'avant, à fleur <span class="chip t">⏱ 24 h</span></div>
+ <div class="loop">4×</div><div class="pnum">15</div>
+</section>
+
+<section class="page"><div class="frame"></div>
+ <div class="parts"><figure><img src="img/p_pcbdos.png"><figcaption>1×</figcaption></figure></div>
+ <div class="big" style="left:60px;top:220px">10</div>
+ <img class="main" src="img/passer.png" style="left:250px;top:200px;width:1180px;height:620px">
+ <div class="line">Les 3 fils dans la tige, de l'intérieur vers l'extérieur</div>
+ <div class="loop">4×</div><div class="pnum">16</div>
+</section>
+
+<section class="page"><div class="frame"></div>
+ <div class="parts"><figure><img src="img/p_comb.png"><figcaption>1×</figcaption></figure></div>
+ <div class="big" style="left:60px;top:220px">11</div>
+ <img class="main" src="img/peigne.png" style="left:230px;top:200px;width:1200px;height:620px">
+ <div class="line">Par l'arrière, contre la lentille</div>
+ <div class="loop">4×</div><div class="pnum">17</div>
+</section>
+
+<section class="page"><div class="frame"></div>
+ <div class="parts"><figure><div class="ico"><span class="dot" style="width:52px;height:52px;background:#ff4fa3"></span></div><figcaption>pâte</figcaption></figure><figure><div class="ico"><span class="dot" style="width:52px;height:52px;background:#2fb8ff"></span></div><figcaption>gel</figcaption></figure></div>
+ <div class="big" style="left:60px;top:220px">12</div>
+ <img class="main" src="img/pate.png" style="left:230px;top:200px;width:1000px;height:620px">
+ <div class="callout" style="right:60px;top:300px;line-height:1.9"><div><span class="dot" style="background:#ff4fa3"></span> pâte : marche du haut</div><div><span class="dot" style="background:#2fb8ff"></span> gel : les 2 côtés plats</div></div>
+ <div class="line">Un filet fin, pas plus</div>
+ <div class="loop">4×</div><div class="pnum">18</div>
+</section>
+
+<section class="page"><div class="frame"></div>
+ <div class="parts"><figure><img src="img/p_pcb.png"><figcaption>1×</figcaption></figure><figure><div class="ico">💧</div><figcaption>colle souple</figcaption></figure></div>
+ <div class="big" style="left:60px;top:220px">13</div>
+ <img class="main" src="img/carte.png" style="left:230px;top:200px;width:1000px;height:620px">
+ <div class="callout" style="right:60px;top:300px;width:330px;text-align:center"><span class="tagA">A</span> → avant<br><br><span class="tagR">R</span> → arrière</div>
+ <div class="line">LED dans les cases · point de colle sur les fils (&lt; 3 mm)</div>
+ <div class="loop">4×</div><div class="pnum">19</div>
+</section>
+
+<section class="page"><div class="frame"></div>
+ <div class="parts"><figure><div class="ico" style="font-size:30px;font-weight:900">12 V</div><figcaption>1×</figcaption></figure></div>
+ <div class="big" style="left:60px;top:220px">14</div>
+ <img class="main" src="img/ouvert.png" style="left:230px;top:250px;width:1200px;height:520px">
+ <div class="line"><span class="chip w">⚠ Dernier test avant de fermer pour toujours</span></div>
+ <div class="loop">4×</div><div class="pnum">20</div>
+</section>
+
+<section class="page"><div class="frame"></div>
+ <div class="parts"><figure><img src="img/p_cover.png"><figcaption>1×</figcaption></figure><figure><img src="img/p_pads.png"><figcaption>2×</figcaption></figure></div>
+ <div class="big" style="left:60px;top:220px">15</div>
+ <img class="main" src="img/pads.png" style="left:230px;top:220px;width:1200px;height:580px">
+ <div class="line">2 bandes de pad sur les rails du capot</div>
+ <div class="loop">4×</div><div class="pnum">21</div>
+</section>
+
+<section class="page"><div class="frame"></div>
+ <div class="parts"><figure><img src="img/p_cover.png"><figcaption>1×</figcaption></figure><figure><div class="ico">💉</div><figcaption>époxy</figcaption></figure><figure><div class="ico" style="font-size:28px;font-weight:900">1 %</div><figcaption>billes</figcaption></figure><figure><div class="ico">🗜️</div><figcaption>serrer</figcaption></figure></div>
+ <div class="big" style="left:60px;top:220px">16</div>
+ <img class="main" src="img/colle.png" style="left:230px;top:200px;width:1000px;height:620px">
+ <div class="callout" style="right:60px;top:300px"><span class="dot" style="background:#ffd23c"></span> époxy sur les faces de joint</div>
+ <div class="line"><span class="chip t">⏱ 24 h sous serrage</span><span class="chip w">pas de silicone ici</span></div>
+ <div class="loop">4×</div><div class="pnum">22</div>
+</section>
+
+<section class="page"><div class="frame"></div>
+ <div class="parts"><figure><div class="ico" style="background:#2b2f36;color:#fff;font-size:28px;font-weight:900">7091</div><figcaption>bouchon</figcaption></figure><figure><div class="ico">🌡️</div><figcaption>60 °C</figcaption></figure></div>
+ <div class="big" style="left:60px;top:220px">17</div>
+ <div style="position:absolute;left:260px;top:430px;width:1150px;height:400px;border-radius:0 0 60px 60px;background:linear-gradient(#7cc4f2cc,#2f8fd8dd);border:8px solid #fff;border-top:none"></div>
+ <img class="main" src="img/ferme.png" style="left:300px;top:300px;width:1080px;height:420px">
+ <div class="line"><span class="chip">1 min dans l'eau à 60 °C</span><span class="chip k">✓ 0 bulle</span></div>
+ <div class="loop">4×</div><div class="pnum">23</div>
+</section>
+
+<section class="page" style="background:#fff">
+ <h2 class="ptitle">Bravo · 4 clignotants</h2>
+ <img class="main" src="img/fini.png" style="left:60px;top:170px;width:720px;height:300px"><div class="callout" style="left:80px;top:450px"><span class="tagA">A</span> position</div>
+ <img class="main" src="img/fini-arriere.png" style="left:820px;top:170px;width:720px;height:300px"><div class="callout" style="left:840px;top:450px"><span class="tagR">R</span> position</div>
+ <img class="main" src="img/fini_amb.png" style="left:60px;top:580px;width:720px;height:300px"><div class="callout" style="left:80px;top:850px">clignotant</div>
+ <img class="main" src="img/eteint.png" style="left:820px;top:580px;width:720px;height:300px"><div class="callout" style="left:840px;top:850px">éteint</div>
+ <div class="pnum">24</div>
+</section>
+
+<!-- ====================== C · MOTO ====================== -->
+<section class="page section">
+ <div class="L">C</div><h2>Sur la moto</h2><p>Étapes 18 à 21 · batterie débranchée</p>
+ <img class="main" src="img/moto.png" style="left:300px;top:380px;width:1000px;height:540px">
+ <div class="pnum">25</div>
+</section>
+
+<section class="page">
+ <div class="parts"><figure><div class="ico" style="font-size:24px;font-weight:900;background:#2b2f36;color:#fff">relais<br>LED</div><figcaption>1×</figcaption></figure></div>
+ <div class="big" style="left:60px;top:200px">18</div>
+ <svg viewBox="0 0 1200 520" style="position:absolute;left:250px;top:220px;width:1200px">
+  <rect x="80" y="110" width="300" height="300" rx="30" fill="#5b6470"/><text x="230" y="270" fill="#fff" font-size="40" font-weight="900" text-anchor="middle">relais</text><text x="230" y="320" fill="#d7dee6" font-size="30" text-anchor="middle">d'origine</text>
+  <path d="M120 60 L340 460 M340 60 L120 460" stroke="#e0362c" stroke-width="14" stroke-linecap="round" opacity=".75"/>
+  <path d="M470 260 H700" stroke="#ff7a00" stroke-width="26"/><path d="M700 210 L780 260 L700 310 Z" fill="#ff7a00"/>
+  <rect x="820" y="110" width="300" height="300" rx="30" fill="#15191f"/><text x="970" y="270" fill="#ffcf1a" font-size="46" font-weight="900" text-anchor="middle">relais LED</text><text x="970" y="320" fill="#d7dee6" font-size="30" text-anchor="middle">2 broches</text>
+ </svg>
+ <div class="line">Sinon les clignotants battent trop vite</div>
+ <div class="pnum">26</div>
+</section>
+
+<section class="page">
+ <div class="parts"><figure><img src="img/p_plate.png"><figcaption>1×</figcaption></figure><figure><img src="img/p_washer.png"><figcaption>1×</figcaption></figure><figure><img src="img/p_nut.png"><figcaption>1×</figcaption></figure></div>
+ <div class="big" style="left:60px;top:220px">19</div>
+ <img class="main" src="img/moto.png" style="left:280px;top:200px;width:1000px;height:620px">
+ <div class="callout" style="right:60px;top:320px;font-size:44px;font-weight:900">3-4 N·m</div>
+ <div class="line">Rondelle côté lampe · tenez la lampe droite · <span class="ar">platine en alu</span></div>
+ <div class="loop">4×</div><div class="pnum">27</div>
+</section>
+
+<section class="page">
+ <div class="parts"><figure><div class="ico" style="font-size:24px;font-weight:900">câble<br>adapt.</div><figcaption>4×</figcaption></figure><figure><div class="ico" style="background:#e9c400;font-size:24px;font-weight:900">dériv.</div><figcaption>1×</figcaption></figure></div>
+ <div class="big" style="left:60px;top:200px">20</div>
+ <svg viewBox="0 0 1260 520" style="position:absolute;left:240px;top:230px;width:1260px">
+  <rect x="10" y="130" width="300" height="150" rx="75" fill="#2f3238"/><rect x="40" y="170" width="230" height="22" rx="11" fill="#ffb040"/><rect x="40" y="210" width="230" height="14" rx="7" fill="#fff"/>
+  <path d="M310 180 H560" stroke="#ff8a00" stroke-width="16"/><path d="M310 210 H480" stroke="#1e6fd9" stroke-width="16"/><path d="M310 240 H560" stroke="#16181c" stroke-width="16"/>
+  <rect x="560" y="150" width="120" height="120" rx="16" fill="#5b6470"/><text x="620" y="310" font-size="26" text-anchor="middle" fill="#4f5d6b" font-weight="700">adaptateur</text>
+  <path d="M680 180 H900" stroke="#ff8a00" stroke-width="16"/><path d="M680 240 H900" stroke="#16181c" stroke-width="16"/>
+  <text x="915" y="190" font-size="30" font-weight="800">clignotant moto</text><text x="915" y="250" font-size="30" font-weight="800">masse</text>
+  <path d="M480 210 V420 H840" stroke="#1e6fd9" stroke-width="16" fill="none"/><rect x="840" y="395" width="56" height="50" rx="8" fill="#e9c400"/>
+  <text x="915" y="410" font-size="30" font-weight="800">+12 V position</text><text x="915" y="450" font-size="24" fill="#4f5d6b" font-weight="700">contact mis = 12 V · coupé = 0 V</text>
+ </svg>
+ <div class="line">On ne coupe pas le faisceau · gaine thermo partout</div>
+ <div class="loop">4×</div><div class="pnum">28</div>
+</section>
+
+<section class="page">
+ <div class="big" style="left:60px;top:200px">21</div>
+ <div style="position:absolute;left:290px;top:190px;right:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
+  <div class="callout" style="position:relative;text-align:center"><div style="font-size:70px">💡</div>position<br><span style="color:var(--mute)">blanc devant · rouge derrière</span></div>
+  <div class="callout" style="position:relative;text-align:center"><div style="font-size:70px">↔️</div>gauche · droite · warnings<br><span style="color:var(--mute)">~90 éclats / min</span></div>
+  <div class="callout" style="position:relative;text-align:center"><div style="font-size:70px">🌑</div>au repos<br><span style="color:var(--mute)">aucune lueur ambre</span></div>
+  <div class="callout" style="position:relative;text-align:center"><div style="font-size:70px">📏</div>luxmètre à 1 m<br><span style="color:var(--mute)">≥ 90 avant · ≥ 50 arrière</span></div>
+  <div class="callout" style="position:relative;text-align:center"><div style="font-size:70px">🌡️</div>10 min de warnings<br><span style="color:var(--mute)">~73 °C dessus</span></div>
+  <div class="callout" style="position:relative;text-align:center"><div style="font-size:70px">🛣️</div>après 100 et 500 km<br><span style="color:var(--mute)">rien ne bouge</span></div>
+ </div>
+ <div class="line" style="font-size:24px;color:var(--mute)">Non homologué (pas de marquage E) : gardez les clignotants d'origine pour le contrôle technique</div>
+ <div class="pnum">29</div>
+</section>
+
+<section class="page cover">
+ <div class="bar"></div>
+ <h1 style="top:170px">Bravo&nbsp;!<span>Bonne route.</span></h1>
+ <img class="main" src="../images/demo.gif" style="left:520px;top:440px;width:1000px;border-radius:20px">
+ <div class="pnum">30</div>
+</section>
+
 </div></div>
-</div>
-
-<!-- ============================== 0 ============================== -->
-<h2 class="partie" id="O"><span class="lettre">0</span>Le déballage</h2>
-<p class="partie-sous">Cochez tout ce qui est arrivé. S'il manque une pièce, arrêtez-vous ici.</p>
-<div class="inventaire">
-<div><h4>Carton JLCPCB</h4><ul><li>3 cartes <b>avant</b> + 3 cartes <b>arrière</b> assemblées (dont 1 de secours chacune)</li><li>Cartes nues en surplus (non utilisées)</li></ul></div>
-<div><h4>Carton JLC3DP</h4><ul><li>4 corps noirs (nylon)</li><li>4 capots noirs (nylon)</li><li>3 lentilles avant + 3 arrière (résine claire)</li><li>2 peignes avant + 2 arrière (résine blanche)</li></ul></div>
-<div><h4>Visserie</h4><ul><li>4 tiges M8 × 1,25 creuses (alésage Ø 4), 21 mm : à faire percer si vous avez acheté de la tige pleine</li><li>4 écrous M8 noirs</li><li>4 rondelles rigides noires</li><li>2 platines alu ≥ 4 mm (avant)</li></ul></div>
-<div><h4>Colles et produits</h4><ul><li>Loctite 638 + activateur</li><li>Silicone Dow 7091 noir</li><li>Époxy 3M DP490 + pistolet + buses</li><li>Billes de verre 0,12 mm</li><li>Pad thermique mou 0,5 mm</li><li>Gel thermique + pâte thermique</li><li>Alcool isopropylique (IPA)</li></ul></div>
-<div><h4>Électricité</h4><ul><li>Fil silicone AWG 26 : orange, bleu, noir</li><li>Relais clignotant compatible LED</li><li>2 paires de câbles adaptateurs</li><li>1 prise en dérivation (position)</li><li>Gaine thermo</li></ul></div>
-<div><h4>Outils</h4><ul><li>Fer à souder + étain + flux</li><li>Adaptateur USB-série 3,3 V + résistance 470 Ω</li><li>Alimentation de labo 0-30 V</li><li>Multimètre (+ thermocouple)</li><li>Loupe, pince plate, papier abrasif 400 à 2000, polish</li><li>Ruban de masquage, petites pinces de serrage</li></ul></div>
-</div>
-
-<!-- ============================== A ============================== -->
-<h2 class="partie" id="A"><span class="lettre">A</span>Les cartes</h2>
-<p class="partie-sous">À faire sur les 4 cartes (2 avant + 2 arrière). Gardez les 2 cartes de secours de côté.</p>
-
-<div class="etape"><div class="num">1</div><div>
-<h3>Détacher et marquer <span class="fois">×4</span></h3>
-<div class="pieces"><span><b>1×</b>panneau</span><span><b>1×</b>pince plate</span><span><b>1×</b>papier 400</span><span><b>1×</b>feutre</span></div>
-<ol class="faire">
-<li>Pliez doucement le cadre aux petites attaches (aux deux bouts de la carte), jamais au milieu de la carte.</li>
-<li>Poncez les petits ergots qui restent aux bouts : la carte doit glisser sans forcer dans une fente de 8,6 mm.</li>
-<li>Écrivez tout de suite <b>A</b> (avant) ou <b>R</b> (arrière) au feutre sur le dos, près de la puce carrée.</li>
-</ol>
-<div class="badges"><span class="b astuce">💡 Le texte gravé sur le cadre (AVANT / ARRIERE) dit quelle carte est laquelle : marquez-la avant de jeter le cadre.</span></div>
-</div></div>
-
-<div class="etape"><div class="num">2</div><div>
-<h3>Contrôler à la loupe <span class="fois">×4</span></h3>
-<ol class="faire">
-<li>Face LED : 12 LED ambre en haut, 6 LED de position en bas, aucune manquante.</li>
-<li>Dos : pas de « pont » d'étain entre les pattes de la grosse puce noire (24 pattes).</li>
-</ol>
-<div class="badges"><span class="b att">⚠️ Une carte douteuse va dans la boîte « secours ». Ne la montez pas.</span></div>
-</div></div>
-
-<div class="etape"><div class="num">3</div><div>
-<h3>Programmer <span class="fois">×4</span></h3>
-<div class="pieces"><span><b>1×</b>adaptateur USB-série 3,3 V</span><span><b>1×</b>résistance 470 Ω</span><span><b>4×</b>fils</span></div>
-<p style="margin:0 0 8px">Les 3 pastilles <b>rondes</b> au dos servent à programmer. Tenez les fils dessus (ou soudez-les le temps de l'opération).</p>
-</div>
-<div class="visuel">
-<div class="carte-annotee"><img src="img/carte-dos.png" alt="Dos de la carte">
-<span class="pin" style="left:24.1%;top:33%;background:#7b3fe4">P</span>
-<span class="pin" style="left:24.1%;top:55%;background:#d23c8f">+</span>
-<span class="pin" style="left:24.1%;top:77%;background:#333">−</span>
-<span class="pin" style="left:96.5%;top:19%;background:#ff8a00">C</span>
-<span class="pin" style="left:96.5%;top:51%;background:#1e6fd9">P</span>
-<span class="pin" style="left:96.5%;top:81%;background:#111">M</span>
-</div>
-<div class="leg"><span><i style="background:#7b3fe4"></i>UPDI (programmation)</span><span><i style="background:#d23c8f"></i>3,3 V</span><span><i style="background:#333"></i>GND</span>
-<span style="margin-left:14px"><i style="background:#ff8a00"></i>C : clignotant</span><span><i style="background:#1e6fd9"></i>P : position</span><span><i style="background:#111"></i>M : masse</span></div>
-<svg viewBox="0 0 760 190" style="max-width:760px;width:100%;margin-top:14px" aria-label="Câblage de programmation">
- <rect x="20" y="40" width="190" height="125" rx="14" fill="#2b313a"/><text x="115" y="66" fill="#fff" font-size="16" text-anchor="middle" font-weight="700">Adaptateur USB 3,3 V</text>
- <g font-size="15" fill="#fff" font-weight="600"><text x="190" y="104" text-anchor="end">TX</text><text x="190" y="126" text-anchor="end">RX</text><text x="190" y="148" text-anchor="end">GND</text><text x="190" y="82" text-anchor="end" fill="#f28cc4">3V3</text></g>
- <path d="M210 100 H260" stroke="#7b3fe4" stroke-width="4"/><rect x="260" y="90" width="70" height="20" rx="4" fill="#e9d9b5" stroke="#8a6d3b" stroke-width="2"/><text x="295" y="84" font-size="13" text-anchor="middle" fill="#5e6b78">470 Ω</text>
- <path d="M330 100 H380 V60 H560" stroke="#7b3fe4" stroke-width="4" fill="none"/>
- <path d="M210 122 H400 V60" stroke="#7b3fe4" stroke-width="4" fill="none"/><circle cx="400" cy="60" r="5" fill="#7b3fe4"/>
- <path d="M210 78 H240 V30 H520 V100 H560" stroke="#d23c8f" stroke-width="4" fill="none"/>
- <path d="M210 144 H560" stroke="#333" stroke-width="4"/>
- <rect x="560" y="38" width="180" height="130" rx="14" fill="#1f6b3a"/><text x="650" y="185" font-size="14" text-anchor="middle" font-weight="700">Dos de la carte (pastilles rondes)</text>
- <circle cx="590" cy="60" r="11" fill="#e9c400"/><circle cx="590" cy="100" r="11" fill="#e9c400"/><circle cx="590" cy="144" r="11" fill="#e9c400"/>
- <g font-size="14" fill="#fff" font-weight="600"><text x="610" y="65">P · UPDI</text><text x="610" y="105">+ · 3,3 V</text><text x="610" y="149">− · GND</text></g>
-</svg>
-</div>
-<div style="grid-column:2">
-<pre>cd firmware
-pio run -e avant   -t fuses  --upload-port /dev/cu.usbserial-XXXX   # 1 fois par carte
-pio run -e avant   -t upload --upload-port /dev/cu.usbserial-XXXX   # carte A
-pio run -e arriere -t upload --upload-port /dev/cu.usbserial-XXXX   # carte R (fusibles : -e arriere)</pre>
-<div class="badges"><span class="b att">⚠️ Carte A → <code>avant</code>, carte R → <code>arriere</code>. Inverser donne des couleurs trop faibles ou trop fortes.</span></div>
-</div></div>
-
-<div class="etape"><div class="num">4</div><div>
-<h3>Souder les 3 fils <span class="fois">×4</span></h3>
-<div class="pieces"><span><b>3×</b>fil AWG 26, 25 cm</span><span style="border-color:#ff8a00">orange = clignotant</span><span style="border-color:#1e6fd9">bleu = position</span><span>noir = masse</span></div>
-<ol class="faire">
-<li>Sur les 3 pastilles <b>carrées</b> du dos, côté tige : orange en haut (C), bleu au milieu (P), noir en bas (M).</li>
-<li>Les fils partent vers la tige (le bout de la carte sans LED), à plat contre la carte.</li>
-</ol>
-</div>
-<div class="visuel"><img src="img/fils.png" alt="Carte avec ses 3 fils" style="max-width:760px"></div>
-</div>
-
-<div class="etape"><div class="num">5</div><div>
-<h3>Tester sur la table <span class="fois">×4</span></h3>
-<div class="pieces"><span><b>1×</b>alimentation de labo</span></div>
-<ol class="faire">
-<li>Réglez l'alimentation sur <b>12 V</b>, courant limité à <b>0,5 A</b>. Noir sur la masse.</li>
-<li>+12 V sur le fil <b>bleu</b> → la bande du bas s'allume en <span class="av">blanc</span> (carte A) ou en <span class="ar">rouge</span> (carte R).</li>
-<li>Touchez puis relâchez le +12 V sur le fil <b>orange</b>, une fois par seconde → l'ambre balaie de la tige vers le bout à chaque contact.</li>
-</ol>
-<div class="badges"><span class="b ok">✅ Le blanc (ou le rouge) revient 1 s après le dernier éclat.</span><span class="b att">⚠️ Courant au-dessus de 0,4 A ou rien ne s'allume : carte de secours.</span></div>
-</div></div>
-
-<!-- ============================== B ============================== -->
-<h2 class="partie" id="B"><span class="lettre">B</span>Le boîtier</h2>
-<p class="partie-sous">Toujours par paires : 2 <span class="av">avant</span> avec les cartes A, 2 <span class="ar">arrière</span> avec les cartes R.</p>
-
-<div class="etape"><div class="num">6</div><div>
-<h3>Préparer les pièces <span class="fois">×4</span></h3>
-<div class="pieces"><span><b>1×</b>corps</span><span><b>1×</b>capot</span><span><b>1×</b>lentille</span><span><b>1×</b>peigne</span><span><b>1×</b>IPA</span><span><b>1×</b>papier 800 → 2000 + polish</span></div>
-<ol class="faire">
-<li>Ébavurez, puis dégraissez tout à l'alcool isopropylique.</li>
-<li><b>Lentille</b> : poncez puis polissez la face extérieure et les 12 petites bosses intérieures, jusqu'à ce qu'elles soient transparentes. Laissez la bande du bas mate.</li>
-<li>Présentez tout <b>à sec</b> : la lentille entre dans sa fente, le peigne et la carte dans le corps, le capot se ferme. Rien ne doit forcer.</li>
-</ol>
-<div class="badges"><span class="b astuce">💡 Le nylon est un peu moins précis : si la lentille force, poncez légèrement la fente, pas la lentille.</span></div>
-</div></div>
-
-<div class="etape"><div class="num">7</div><div>
-<h3>Coller la tige <span class="fois">×4</span></h3>
-<div class="pieces"><span><b>1×</b>tige M8 creuse</span><span><b>1×</b>Loctite 638 + activateur</span></div>
-<ol class="faire">
-<li>Activateur sur le filetage du corps, Loctite 638 sur la tige.</li>
-<li>Vissez jusqu'à ce qu'il dépasse <b>17 mm</b> de tige. Essuyez l'excès.</li>
-</ol>
-<div class="badges"><span class="b temps">⏱ 24 h de séchage</span></div>
-</div><div class="visuel"><img src="img/tige.png" alt="Visser la tige dans la bague"></div></div>
-
-<div class="etape"><div class="num">8</div><div>
-<h3>Coller la lentille <span class="fois">×4</span></h3>
-<div class="pieces"><span><b>1×</b>lentille <span class="av">avant</span> ou <span class="ar">arrière</span></span><span><b>1×</b>silicone 7091 noir</span><span><b>1×</b>ruban de masquage</span></div>
-<ol class="faire">
-<li>Un cordon fin de silicone sur les flancs de la lentille et sur le siège du dôme (joint de 0,25 mm).</li>
-<li>Posez-la <b>par l'avant</b>, bien à fleur du corps. Essuyez le surplus. Tenez-la avec du ruban.</li>
-</ol>
-<div class="badges"><span class="b temps">⏱ 24 h de séchage</span><span class="b att">⚠️ Pas de silicone sur les 12 bosses : il ferait des taches de lumière.</span></div>
-</div><div class="visuel"><img src="img/lentille.png" alt="Poser la lentille par l'avant"></div></div>
-
-<div class="etape"><div class="num">9</div><div>
-<h3>Poser le peigne <span class="fois">×4</span></h3>
-<div class="pieces"><span><b>1×</b>peigne blanc <span class="av">avant</span> ou <span class="ar">arrière</span></span></div>
-<ol class="faire"><li>Glissez le peigne <b>par l'arrière</b> du corps, en appui contre l'intérieur de la lentille. Les 6 cases face aux 6 segments.</li></ol>
-</div><div class="visuel"><img src="img/peigne.png" alt="Glisser le peigne par l'arrière"></div></div>
-
-<div class="etape"><div class="num">10</div><div>
-<h3>Poser la carte <span class="fois">×4</span></h3>
-<div class="pieces"><span><b>1×</b>carte A ou R</span><span><b>1×</b>pâte thermique</span><span><b>1×</b>gel thermique</span><span><b>1×</b>colle souple</span></div>
-<ol class="faire">
-<li>Passez les 3 fils dans la tige, de l'intérieur vers l'extérieur.</li>
-<li>Un peu de pâte thermique sur la marche du haut, un filet de gel sur les deux côtés plats du corps.</li>
-<li>Posez la carte, LED vers la lentille : chaque LED tombe dans une case du peigne.</li>
-<li>Un point de colle souple sur les fils, à moins de 3 mm des pastilles (sinon ils cassent avec les vibrations).</li>
-</ol>
-<div class="badges"><span class="b att">⚠️ Carte A dans un boîtier avant, carte R dans un boîtier arrière.</span></div>
-</div><div class="visuel"><img src="img/carte.png" alt="Poser la carte, fils dans la tige"></div></div>
-
-<div class="etape"><div class="num">11</div><div>
-<h3>Tester avant de fermer <span class="fois">×4</span></h3>
-<ol class="faire"><li>Refaites le test de l'étape 5 (12 à 14 V), la lampe encore ouverte : position, puis balayage.</li></ol>
-<div class="badges"><span class="b att">⚠️ Dernière chance : après l'étape 12, le boîtier ne s'ouvre plus.</span></div>
-</div></div>
-
-<div class="etape"><div class="num">12</div><div>
-<h3>Fermer le capot <span class="fois">×4</span></h3>
-<div class="pieces"><span><b>1×</b>capot</span><span><b>2×</b>bandes de pad 0,35 × 51,5 mm</span><span><b>1×</b>époxy DP490</span><span><b>1 %</b> billes de verre 0,12 mm</span><span><b>1×</b>pince de serrage</span></div>
-<ol class="faire">
-<li>Collez les 2 bandes de pad thermique sur les rails à l'intérieur du capot.</li>
-<li>Mélangez une pincée de billes de verre dans l'époxy (elles tiennent l'épaisseur du joint).</li>
-<li>Époxy sur les faces de joint du corps, posez le capot, serrez doucement, essuyez.</li>
-</ol>
-<div class="badges"><span class="b temps">⏱ 24 h à 20 °C, sous serrage</span><span class="b astuce">💡 C'est l'époxy qui rend la lampe solide : ne pas la remplacer par du silicone.</span></div>
-</div><div class="visuel"><img src="img/capot.png" alt="Fermer avec le capot"></div></div>
-
-<div class="etape"><div class="num">13</div><div>
-<h3>Boucher et tester l'étanchéité <span class="fois">×4</span></h3>
-<div class="pieces"><span><b>1×</b>silicone 7091</span><span><b>1×</b>bol d'eau à 60 °C</span></div>
-<ol class="faire">
-<li>Bouchez la sortie des fils dans la tige avec du silicone. 24 h.</li>
-<li>Plongez la lampe dans l'eau à 60 °C pendant 1 minute : <b>aucune bulle</b> ne doit sortir.</li>
-</ol>
-<div class="badges"><span class="b ok">✅ Pas de bulles : la lampe est étanche.</span><span class="b att">⚠️ Des bulles : repérez l'endroit et reprenez le joint au silicone.</span></div>
-</div><div class="visuel"><img src="img/fini.png" alt="Clignotant fini, feu de position allumé"></div></div>
-
-<!-- ============================== C ============================== -->
-<h2 class="partie" id="C"><span class="lettre">C</span>Sur la moto</h2>
-<p class="partie-sous">Exemple : Yamaha MT-07 2014-2020. Détails dans <a href="../recherche/mt07.md">recherche/mt07.md</a>. Batterie débranchée pendant le câblage.</p>
-
-<div class="etape"><div class="num">14</div><div>
-<h3>Changer le relais <span class="fois">×1</span></h3>
-<div class="pieces"><span><b>1×</b>relais compatible LED (2 broches)</span></div>
-<ol class="faire"><li>Débranchez le relais clignotant d'origine et branchez le relais LED à sa place.</li></ol>
-<div class="badges"><span class="b astuce">💡 Sans relais LED, les clignotants battent trop vite.</span></div>
-</div></div>
-
-<div class="etape"><div class="num">15</div><div>
-<h3>Fixer les clignotants <span class="fois">×4</span></h3>
-<div class="pieces"><span><b>1×</b>rondelle rigide</span><span><b>1×</b>écrou M8</span><span><b>1×</b>platine alu (avant)</span></div>
-<ol class="faire">
-<li>Passez les fils et la tige dans le trou de la platine (avant) ou du support de plaque (arrière).</li>
-<li>Rondelle côté lampe, écrou derrière. Tenez la lampe droite et serrez à <b>3-4 N·m</b> (un serrage ferme à la main avec une petite clé).</li>
-</ol>
-<div class="badges"><span class="b att">⚠️ Pas de platine imprimée en plastique : elle fait vibrer la lampe.</span></div>
-</div><div class="visuel"><img src="img/moto.png" alt="Fixation sur la platine avec rondelle et écrou"></div></div>
-
-<div class="etape"><div class="num">16</div><div>
-<h3>Brancher <span class="fois">×4</span></h3>
-<div class="pieces"><span><b>2×</b>paires de câbles adaptateurs</span><span><b>1×</b>prise en dérivation</span><span><b>1×</b>gaine thermo</span></div>
-</div>
-<div class="visuel">
-<svg viewBox="0 0 820 230" style="max-width:820px;width:100%" aria-label="Schéma de branchement">
- <rect x="20" y="70" width="150" height="90" rx="45" fill="#1b1b1f"/><rect x="40" y="100" width="110" height="10" rx="5" fill="#ffb040"/><text x="95" y="60" font-size="16" text-anchor="middle" font-weight="700">Clignotant</text>
- <path d="M170 95 H330" stroke="#ff8a00" stroke-width="6"/><path d="M170 115 H330" stroke="#1e6fd9" stroke-width="6"/><path d="M170 135 H330" stroke="#111" stroke-width="6"/>
- <rect x="330" y="80" width="70" height="70" rx="8" fill="#5e6b78"/><text x="365" y="170" font-size="13" text-anchor="middle" fill="#5e6b78">câble adaptateur</text>
- <path d="M400 95 H600" stroke="#ff8a00" stroke-width="6"/><path d="M400 135 H600" stroke="#111" stroke-width="6"/>
- <text x="610" y="100" font-size="15" font-weight="600">fil clignotant de la moto</text><text x="610" y="140" font-size="15" font-weight="600">masse de la moto</text>
- <path d="M300 115 V200 H600" stroke="#1e6fd9" stroke-width="6" fill="none"/>
- <rect x="560" y="186" width="36" height="28" rx="5" fill="#e9c400"/><text x="610" y="205" font-size="15" font-weight="600">+12 V du feu de position (prise en dérivation)</text>
-</svg>
-</div>
-<div style="grid-column:2">
-<ol class="faire">
-<li><b>Orange</b> → fil du clignotant de la moto, <b>noir</b> → masse, par le câble adaptateur (on ne coupe pas le faisceau).</li>
-<li><b>Bleu</b> → un fil qui a <b>+12 V quand le contact est mis</b> et 0 V coupé (feu de position ou feu arrière). Vérifiez au multimètre avant de piquer la prise en dérivation.</li>
-<li>Gaine thermo sur chaque raccord.</li>
-</ol>
-</div></div>
-
-<!-- ============================== D ============================== -->
-<h2 class="partie" id="D"><span class="lettre">D</span>Les essais</h2>
-<p class="partie-sous">Ces mesures vérifient ce que les simulations ont prédit. Notez les valeurs.</p>
-
-<div class="etape"><div class="num">17</div><div>
-<h3>Essais sur la moto</h3>
-<table>
-<tr><th>Quoi</th><th>Comment</th><th>Attendu</th></tr>
-<tr><td>Position</td><td>contact mis</td><td>blanc devant, rouge derrière, les 4 allumés</td></tr>
-<tr><td>Clignotant</td><td>gauche, droite, warnings</td><td>balayage de la tige vers le bout, ~90 éclats/min</td></tr>
-<tr><td>Relais au repos</td><td>clignotant coupé</td><td>ambre totalement éteint (pas de lueur)</td></tr>
-<tr><td>Intensité ambre</td><td>luxmètre à 1 m dans l'axe, de nuit (lux = cd)</td><td>≥ 90 avant, ≥ 50 arrière</td></tr>
-<tr><td>Balayage</td><td>vidéo au ralenti (240 i/s)</td><td>6 segments en ~120 ms</td></tr>
-<tr><td>Chaleur</td><td>thermocouple sur le dessus, 10 min de warnings à l'arrêt</td><td>~73 °C</td></tr>
-<tr><td>Vibrations</td><td>contrôle après 100 km puis 500 km</td><td>serrage tenu, rien ne bouge</td></tr>
-</table>
-<div class="badges"><span class="b att">⚠️ Non homologué (pas de marquage E) : gardez les clignotants d'origine pour le contrôle technique et la revente.</span></div>
-</div><div class="visuel"><img src="img/fini-arriere.png" alt="Clignotant arrière fini, feu rouge allumé"></div></div>
-
-<footer>Notice générée depuis les vraies pièces du projet (<code>docs/notice/rendu.html</code>) · <a href="../fabrication.md">guide détaillé</a> · <a href="../essais-et-risques.md">risques</a> · CC BY-SA 4.0</footer>
-</div></body></html>
+<div class="nav"><button id="bp">← Précédente</button><span id="pc">1 / 30</span><button id="bn">Suivante →</button></div>
+<script>
+const pages=[...document.querySelectorAll('.page')],N=pages.length;let cur=0,busy=false;
+const book=document.getElementById('book');
+function fit(){const s=Math.min(innerWidth/1700,(innerHeight-70)/1060);book.style.transform=`scale(${s})`;}addEventListener('resize',fit);fit();
+function show(){pages.forEach((p,i)=>{p.classList.toggle('hidden',i<cur-1||i>cur+1);p.classList.toggle('out',i<cur);p.style.zIndex=i<cur?100+i:N-i;});
+ document.getElementById('pc').textContent=`${cur+1} / ${N}`;document.getElementById('prog').style.width=`${(cur+1)/N*100}%`;history.replaceState(null,'',`#p${cur+1}`);}
+function go(d){const n=Math.max(0,Math.min(N-1,cur+d));if(n===cur||busy)return;busy=true;pages[n].classList.remove('hidden');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{cur=n;show();setTimeout(()=>busy=false,500);}));}
+const h=parseInt((location.hash.match(/p(\d+)/)||[])[1]||'1',10);cur=Math.max(0,Math.min(N-1,h-1));show();
+document.getElementById('bn').onclick=()=>go(1);document.getElementById('bp').onclick=()=>go(-1);
+document.getElementById('zr').onclick=()=>go(1);document.getElementById('zl').onclick=()=>go(-1);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(dx<0?1:-1);x0=null;});
+</script>
+</body></html>
