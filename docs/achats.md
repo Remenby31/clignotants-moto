@@ -16,7 +16,7 @@ Rien n'est commandé. Prix TTC indicatifs (paniers JLC à confirmer, frais de po
 ## 2. Mécanique
 | Quoi | Où | Prix estimé |
 |---|---|---|
-| Prototype : corps + capot en résine noire, peignes en résine blanche | JLC3DP | ~30-45 € |
+| Prototype : corps + capot en **nylon fritté MJF (PA12) noir** : solide, tient > 90 °C ; peignes en résine blanche | JLC3DP | ~30-45 € |
 | Prototype : lentilles en résine claire 8001 (avant ×2, arrière ×2, +2 de secours), à polir | JLC3DP | ~15-25 € |
 | Série : corps + capot alu 6061 usinés, anodisés noir mat (dur, type III) | JLCCNC | ~25-40 € la pièce → ~200-300 € les 8 |
 | Série : lentilles PMMA usinées + polies | JLCCNC ou atelier local (pièce petite, peut être refusée) | ~15-30 € la pièce |
@@ -34,6 +34,6 @@ Rien n'est commandé. Prix TTC indicatifs (paniers JLC à confirmer, frais de po
 Adaptateur USB-série + résistance 470 Ω (~8 €), fer à souder (~30 €), alimentation réglable 0-30 V (~35 €), multimètre avec thermocouple (~20 €).
 
 ## Total
-- **Prototype complet (boîtiers en résine) : ~350-450 €** pour 4 clignotants, outillage compris.
+- **Prototype complet : ~350-490 €** pour 4 clignotants, **hors outils** (~95 € de plus si vous n'avez rien).
 - **Version alu « premium » : +200-300 €.**
 - Pour comparer : Rizoma Vision ~185 € la paire (homologué, mais points de LED visibles).

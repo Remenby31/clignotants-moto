@@ -28,11 +28,14 @@ pièce par pièce sont dans [`NOTES.md`](../hardware/boitier/out/NOTES.md).
 
 | Pièce | Avant | Arrière | Prototype | Série |
 |---|---|---|---|---|
-| Corps | `body` | `body` | résine noire (JLC3DP) | alu 6061 anodisé noir mat |
-| Capot | `cover` | `cover` | résine noire | alu 6061 |
+| Corps | `body` | `body` | nylon MJF PA12 noir (JLC3DP) | alu 6061 anodisé noir mat |
+| Capot | `cover` | `cover` | nylon MJF PA12 noir | alu 6061 |
 | Lentille | `lens` | `lens_arriere` | résine claire, poncée puis polie | PMMA haute température usiné et poli |
 | Peigne | `comb` | `comb_arriere` | résine blanche | résine blanche |
 | Tige | `stem` | `stem` | tige M8 × 1,25 inox A2-70, percée Ø 4 | idem |
+
+Le nylon MJF est plus solide que la résine et tient la chaleur, mais il est moins précis (environ ±0,2 mm) : la lentille peut
+entrer juste dans sa fente. Prévoir un ponçage léger de la fente au montage.
 
 ## 3. Programmer chaque carte
 

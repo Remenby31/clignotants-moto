@@ -60,7 +60,7 @@ Au repos, la même bande sert de feu de position, blanc à l'avant et rouge à l
 
 | Pièce | Matière |
 |---|---|
-| Corps + capot | alu 6061 usiné, anodisé noir mat (prototype : résine noire) |
+| Corps + capot | alu 6061 usiné, anodisé noir mat (prototype : nylon MJF noir) |
 | Lentille | PMMA clair poli, 12 lentilles asphériques, une par LED |
 | Peigne + nervure | résine blanche : cloisons entre segments |
 | Carte | 4 couches, 51,5 × 8,4 × 1,0 mm |
@@ -134,11 +134,11 @@ un capot trop souple, et d'autres. Tous sont corrigés, et le [journal des déci
 ## Fabriquer les siens
 
 1. **Cartes** : envoyer `hardware/pcb/fab/avant/` et `hardware/pcb/fab/arriere/` à JLCPCB (Gerbers, BOM, positions déjà au bon format).
-2. **Boîtiers** : imprimer en résine les STL de `hardware/boitier/out/` pour le prototype, ou les usiner en alu pour la série.
+2. **Boîtiers** : faire imprimer les STL de `hardware/boitier/out/` (corps et capot en nylon MJF, lentille et peigne en résine) pour le prototype, ou les usiner en alu pour la série.
 3. **Programme** : une commande par carte avec un adaptateur USB-série à 5 € ([`firmware/README.md`](firmware/README.md)).
 4. **Montage et essais** : [docs/fabrication.md](docs/fabrication.md).
 
-Budget prototype : **~350-450 €** pour 4 clignotants, outillage compris ([docs/achats.md](docs/achats.md)).
+Budget prototype : **~350-490 €** pour 4 clignotants, hors outils ([docs/achats.md](docs/achats.md)).
 
 ## Adapter à sa moto
 

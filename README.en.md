@@ -48,11 +48,11 @@ One uniform line of light in 60 × 11 × 13 mm of matte black aluminium.
 ## Build your own
 
 1. Send `hardware/pcb/fab/avant/` (front) and `hardware/pcb/fab/arriere/` (rear) to JLCPCB. Gerbers, BOM and placement files are ready.
-2. Print the STL files in `hardware/boitier/out/` in resin for a prototype, or machine them in aluminium.
+2. Have the STL files in `hardware/boitier/out/` printed (body and cover in MJF nylon, lens and comb in resin) for a prototype, or machine them in aluminium.
 3. Flash each board with a $5 USB-serial adapter: `pio run -d firmware -e avant` or `-e arriere`.
 4. Fit an LED-compatible flasher relay and wire 3 wires: indicator, +12 V position, ground.
 
-Prototype budget: about €350-450 for 4 indicators, tools included. The step-by-step guide is in French: [docs/fabrication.md](docs/fabrication.md).
+Prototype budget: about €350-490 for 4 indicators, tools not included. The step-by-step guide is in French: [docs/fabrication.md](docs/fabrication.md).
 The integration example is the Yamaha MT-07 (2014-2020).
 
 ## Repository layout
