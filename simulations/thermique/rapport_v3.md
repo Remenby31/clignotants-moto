@@ -1,3 +1,6 @@
+<!-- capsule-fine:entete -->
+<a href="../../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../docs/brand/logo/logo-sombre.svg"><img src="../../docs/brand/logo/logo-clair.svg" alt="Capsule Fine" height="40"></picture></a>
+
 # Re-vérification thermique v3 (P2720, VLED 6,8 V, 85 mA, améliorations appliquées) · 2026-12-05
 ## TL;DR
 1. ✅ **Toutes les limites sont tenues, avec ou sans baisse du firmware.** Le composant le plus chaud est maintenant l'**abaisseur : 103-108 °C** (limite 125). Il passe devant le pilote (98-104 °C, limite 150) et les LED (96-99 °C, limite 125).

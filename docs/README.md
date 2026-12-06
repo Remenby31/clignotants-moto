@@ -1,8 +1,12 @@
+<!-- capsule-fine:entete -->
+<a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/logo/logo-sombre.svg"><img src="brand/logo/logo-clair.svg" alt="Capsule Fine" height="40"></picture></a>
+
 # Documentation
 
 | Document | Pour quoi |
 |---|---|
 | [notice](https://remenby31.github.io/clignotants-moto/docs/notice/) ([PDF](notice/notice.pdf)) | **Notice de montage illustrée**, étape par étape, quand tout est reçu |
+| [brand/](brand/README.md) ([en ligne](https://remenby31.github.io/clignotants-moto/docs/brand/)) | **Kit de marque** : logo, couleurs, polices, ton |
 | [fabrication.md](fabrication.md) | Commander, programmer, assembler, monter et mesurer |
 | [achats.md](achats.md) | Liste des achats, prix et délais |
 | [essais-et-risques.md](essais-et-risques.md) | Les 11 points à surveiller et l'essai qui vérifie chacun |

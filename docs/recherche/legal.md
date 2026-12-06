@@ -1,3 +1,6 @@
+<!-- capsule-fine:entete -->
+<a href="../../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../brand/logo/logo-sombre.svg"><img src="../brand/logo/logo-clair.svg" alt="Capsule Fine" height="40"></picture></a>
+
 # Clignotants LED DIY pour MT-07 (L3e) : cadre légal et technique
 
 Research date: 2026-12-05. Every claim has a source URL. "[UNVERIFIED]" marks inferences or

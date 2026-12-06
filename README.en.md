@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="docs/images/demo.gif" alt="Capsule Fine indicator: white position light, then amber sequential sweep; then rear version, red light and sweep" width="800">
-
-# Motorcycle turn signals · Capsule Fine
+<img src="docs/brand/banniere-readme.png" alt="Capsule Fine · open-source motorcycle turn signals" width="100%">
 
 **Open-source sequential LED turn signals for motorcycles, with a built-in position light.**<br>
 One uniform line of light in 60 × 11 × 13 mm of matte black aluminium.
 
-**[Open the 3D viewer](https://remenby31.github.io/clignotants-moto/)** · [Français](README.md)
+**[Open the 3D viewer](https://remenby31.github.io/clignotants-moto/)** · **[Assembly guide](https://remenby31.github.io/clignotants-moto/docs/notice/)** · [Brand kit](https://remenby31.github.io/clignotants-moto/docs/brand/) · [Français](README.md)
 
 </div>
+
+<p align="center"><img src="docs/images/demo.gif" alt="White position light, then amber sequential sweep; then rear version, red light and sweep" width="720"></p>
 
 ---
 

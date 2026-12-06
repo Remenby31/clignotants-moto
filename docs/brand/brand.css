@@ -1,0 +1,39 @@
+/* Capsule Fine · jetons de marque. À inclure avant le style propre de chaque page :
+   <link rel="stylesheet" href="…/docs/brand/brand.css">   (chemins des polices relatifs à ce fichier) */
+@font-face{font-family:"Archivo";src:url("fonts/Archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/Inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono.woff2") format("woff2");font-weight:100 800;font-display:swap}
+:root{
+  /* couleurs principales */
+  --cf-ink:#121418;        /* noir anodisé : le boîtier */
+  --cf-amber:#FF9A1F;      /* ambre : la lumière du clignotant, l'accent unique */
+  --cf-paper:#F4F6F8;      /* blanc position : fonds clairs */
+  /* couleurs de fonction (jamais décoratives) */
+  --cf-white-light:#FFFFFF;/* feu de position avant */
+  --cf-red:#E5342A;        /* feu de position arrière, alertes */
+  --cf-ok:#1F9D55;         /* conforme, vérifié */
+  /* neutres */
+  --cf-steel:#3A3F48;      /* alu, surfaces sombres secondaires */
+  --cf-graphite:#22262D;   /* cartes sur fond sombre */
+  --cf-mute:#5B6470;       /* texte secondaire sur clair */
+  --cf-mist:#9FB0C2;       /* texte secondaire sur sombre */
+  --cf-line:#DCE3EA;       /* filets sur clair */
+  --cf-sky:#DCEAF6;        /* fond « papier » de la notice */
+  /* typographie */
+  --cf-display:"Archivo",system-ui,sans-serif;   /* titres : font-stretch 125 %, graisse 800 */
+  --cf-text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cf-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  /* formes */
+  --cf-radius:14px; --cf-radius-lg:22px; --cf-pill:999px;
+}
+.cf-display{font-family:var(--cf-display);font-stretch:125%;font-weight:800;letter-spacing:-.01em;text-transform:uppercase}
+.cf-label{font-family:var(--cf-display);font-stretch:112%;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.78em}
+/* le motif de marque : 6 segments qui s'allument de l'intérieur vers l'extérieur */
+.cf-sweep{display:inline-flex;gap:.18em;vertical-align:middle}
+.cf-sweep i{display:block;width:1.1em;height:.32em;border-radius:1em;background:var(--cf-amber)}
+.cf-sweep i:nth-child(1){opacity:.38}.cf-sweep i:nth-child(2){opacity:.5}.cf-sweep i:nth-child(3){opacity:.63}
+.cf-sweep i:nth-child(4){opacity:.75}.cf-sweep i:nth-child(5){opacity:.88}
+.cf-sweep.anim i{animation:cf-sweep 1.33s infinite}
+.cf-sweep.anim i:nth-child(2){animation-delay:.024s}.cf-sweep.anim i:nth-child(3){animation-delay:.048s}
+.cf-sweep.anim i:nth-child(4){animation-delay:.072s}.cf-sweep.anim i:nth-child(5){animation-delay:.096s}.cf-sweep.anim i:nth-child(6){animation-delay:.12s}
+@keyframes cf-sweep{0%,50%{opacity:1}50.01%,100%{opacity:.12}}

@@ -1,3 +1,6 @@
+<!-- capsule-fine:entete -->
+<a href="../../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../brand/logo/logo-sombre.svg"><img src="../brand/logo/logo-clair.svg" alt="Capsule Fine" height="40"></picture></a>
+
 # Benchmark : clignotants moto minimalistes à lumière uniforme (DIY MT-07)
 
 Recherche web du 2026-12-05. Les numéros `[n]` renvoient aux sources en bas de page.

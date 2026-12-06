@@ -1,3 +1,6 @@
+<!-- capsule-fine:entete -->
+<a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/brand/logo/logo-sombre.svg"><img src="../docs/brand/logo/logo-clair.svg" alt="Capsule Fine" height="40"></picture></a>
+
 # Contrat PCB ↔ boîtier · v3 « Capsule Fine » (2026-12-05)
 
 Repère lampe : X le long (0 = face de la bague côté moto, +X vers l'extérieur), Y vers l'avant (face éclairée), Z haut. mm.

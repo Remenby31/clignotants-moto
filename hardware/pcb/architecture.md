@@ -1,3 +1,6 @@
+<!-- capsule-fine:entete -->
+<a href="../../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../docs/brand/logo/logo-sombre.svg"><img src="../../docs/brand/logo/logo-clair.svg" alt="Capsule Fine" height="40"></picture></a>
+
 # Architecture électronique · v3.3
 
 **Référence copiée :** TI [TIDA-01007](https://www.ti.com/tool/TIDA-01007) « EMC Compatible Automotive LED Rear Lamp

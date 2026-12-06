@@ -1,3 +1,6 @@
+<!-- capsule-fine:entete -->
+<a href="../../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../docs/brand/logo/logo-sombre.svg"><img src="../../docs/brand/logo/logo-clair.svg" alt="Capsule Fine" height="40"></picture></a>
+
 # Étude mécanique · Capsule Fine v2.1 sur MT-07 : vibrations, efforts, collages, carte, étanchéité
 
 *2026-12-05. Boîtier : instantané CAO v2.1 (`cad_snapshot/`, copié de `hardware/boitier/out` à 21:39). Tout est reproductible

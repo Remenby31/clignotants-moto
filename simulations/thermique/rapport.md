@@ -1,3 +1,6 @@
+<!-- capsule-fine:entete -->
+<a href="../../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../docs/brand/logo/logo-sombre.svg"><img src="../../docs/brand/logo/logo-clair.svg" alt="Capsule Fine" height="40"></picture></a>
+
 # Étude thermique · clignotant avant « Capsule Fine » v2.1
 
 *2026-12-05 · scripts et figures dans `simulations/thermique/` · lampe avant (la plus chargée ; l'arrière chauffe moins : 1,25 W en moyenne en clignotant, 1,15 W en position)*

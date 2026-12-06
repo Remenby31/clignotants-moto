@@ -1,3 +1,6 @@
+<!-- capsule-fine:entete -->
+<a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/brand/logo/logo-sombre.svg"><img src="../docs/brand/logo/logo-clair.svg" alt="Capsule Fine" height="40"></picture></a>
+
 # Design
 
 Comment on est passé d'une barre rectangulaire à la Capsule Fine. Chaque page HTML s'ouvre dans un navigateur

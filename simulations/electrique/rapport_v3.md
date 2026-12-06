@@ -1,3 +1,6 @@
+<!-- capsule-fine:entete -->
+<a href="../../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../docs/brand/logo/logo-sombre.svg"><img src="../../docs/brand/logo/logo-clair.svg" alt="Capsule Fine" height="40"></picture></a>
+
 # Électrique v3 · LED SYNIOS P2720, R3 221 Ω, VLED 6,8 V (2026-12-05)
 
 **TL;DR.** ❌ **6,8 V ne suffit pas** : une paire KY DMLQ31.FY monte à 7,0 V à −30 °C (groupe 8G) ; au pire 50 % des segments sortent de régulation à 25 °C, et cette LED à phosphore n'éclaire pas plus à froid (flux ×1,03 à −40 °C). ✅ **R1 = 100 kΩ (C25741, basic, même pièce que R4)** : VLED 8,04 / 8,42 / 8,78 V (min / nom / max), marge sur le coude ≥ +0,16 V de −30 à +100 °C (blanc ≥ +0,24 V, rouge ≥ 3,5 V). ⚠️ Prix : pilote jusqu'à 2,2 W en éclat (PWM 100 %) et 1,4 W en continu en position rouge ; abaisseur 613 mA au pire (558 typ.) pour 600 mA, comme avant. Courant LED : 20 V/221 Ω = **90,5 mA nominal** (82-99,5), pas 85 mA.

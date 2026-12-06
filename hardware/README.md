@@ -1,3 +1,6 @@
+<!-- capsule-fine:entete -->
+<a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/brand/logo/logo-sombre.svg"><img src="../docs/brand/logo/logo-clair.svg" alt="Capsule Fine" height="40"></picture></a>
+
 # Matériel
 
 Tout est généré par script. Ne modifiez pas les fichiers KiCad ou STEP à la main : modifiez le script qui les produit, puis relancez-le.

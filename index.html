@@ -1,11 +1,15 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Clignotants moto · Capsule Fine v3</title>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Capsule Fine · clignotants moto open source</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="docs/brand/logo/favicon.svg">
+<meta property="og:image" content="https://remenby31.github.io/clignotants-moto/docs/brand/social-preview.png">
+<link rel="stylesheet" href="docs/brand/brand.css">
 <style>
-:root{--a:#ffa21a;--bg:#0d0e11;--c:#15161b;--l:#25262d;--f:#ece9e2;--m:#8d8b86}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--f);font:16px/1.55 -apple-system,Inter,system-ui,sans-serif}
+:root{--a:var(--cf-amber);--bg:var(--cf-ink);--c:var(--cf-graphite);--l:#2c323b;--f:var(--cf-paper);--m:var(--cf-mist)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--f);font:16px/1.6 var(--cf-text)}
 .w{max-width:1200px;margin:0 auto;padding:0 28px}a{color:var(--a)}
-header{padding:34px 0 8px}h1{font-size:34px;margin:0;letter-spacing:-.02em}h1 span{color:var(--a)}
+header{padding:34px 0 8px}h1{font-family:var(--cf-display);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:34px;margin:0;letter-spacing:-.01em}h1 span{color:var(--a)}
 .lead{color:#bdbab3;font-size:18px;max-width:900px;margin:8px 0 0}
-h2{font-size:24px;margin:54px 0 6px}h2 small{display:block;color:var(--m);font-size:14px;font-weight:400;margin-top:3px}
+h2{font-family:var(--cf-display);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:23px;margin:54px 0 6px}h2 small{display:block;font-family:var(--cf-text);font-stretch:100%;text-transform:none;color:var(--m);font-size:14px;font-weight:400;margin-top:3px}
 p,li{color:#cfccc5}
 .viewer{position:relative;height:540px;border:1px solid var(--l);border-radius:14px;overflow:hidden;margin-top:20px;background:#0b0c0f}
 .viewer canvas{display:block;width:100%;height:100%}
@@ -15,7 +19,7 @@ p,li{color:#cfccc5}
 .tag{position:absolute;right:14px;top:12px;color:var(--m);font-size:12px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
 .card{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:15px 18px}
-.card .k{color:var(--m);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.card .v{font-size:19px;font-weight:600;margin:2px 0 4px}
+.card .k{font-family:var(--cf-display);font-stretch:112%;font-weight:600;color:var(--m);font-size:12px;text-transform:uppercase;letter-spacing:.12em}.card .v{font-size:19px;font-weight:600;margin:2px 0 4px}
 .ok{color:#7fd17f}.no{color:#ff7a6b}.wa{color:var(--a)}
 img.fig{width:100%;border-radius:10px;border:1px solid var(--l);background:#fff}img.dk{background:#0d0e11}
 .cap{font-size:13px;color:var(--m);margin:4px 0 0}
@@ -23,11 +27,12 @@ table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}th,td
 .tl{display:flex;gap:10px;overflow-x:auto;padding:6px 0}.tl div{min-width:170px;background:var(--c);border:1px solid var(--l);border-radius:10px;padding:10px 12px;font-size:14px}
 .tl b{display:block;color:var(--a);font-size:12px}
 .note{border-left:3px solid var(--a);background:#17181d;padding:10px 14px;border-radius:6px;margin:14px 0}
-code{background:#1c1d23;padding:1px 6px;border-radius:5px;font-size:13px}footer{color:var(--m);font-size:13px;padding:50px 0 60px}
+code{font-family:var(--cf-mono);background:#1c1f25;padding:1px 6px;border-radius:5px;font-size:13px}footer{color:var(--m);font-size:13px;padding:50px 0 60px}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.169.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.169.0/examples/jsm/"}}</script>
 </head><body><div class="w">
-<header><h1>Clignotants moto · <span>Capsule Fine v3</span></h1>
+<header><nav style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap"><img src="docs/brand/logo/logo-sombre.svg" alt="Capsule Fine" style="height:52px"><span style="display:flex;gap:18px;font-weight:600;font-size:15px"><a href="docs/notice/">Notice de montage</a><a href="docs/brand/">Kit de marque</a><a href="https://github.com/Remenby31/clignotants-moto">GitHub</a></span></nav>
+<h1 style="margin-top:30px">Clignotants moto · <span>v3</span></h1>
 <p class="lead">Clignotants LED séquentiels open source avec feu de position intégré : loi, forme, électronique, carte, boîtier, lentille, simulations. Tout est prêt à commander chez JLCPCB ; le prototype reste à fabriquer. <a href="https://github.com/Remenby31/clignotants-moto">Code source sur GitHub</a>.</p></header>
 
 <div class="viewer" id="view"><div class="tag" id="tag">vitesse réelle · 90 éclats/min</div>

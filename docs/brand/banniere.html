@@ -1,0 +1,29 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Capsule Fine · bannières</title>
+<!-- Gabarits des bannières (capturés en PNG par docs/brand/capture.py) : ?type=readme | social -->
+<link rel="stylesheet" href="brand.css">
+<style>
+html,body{margin:0;background:var(--cf-ink)}
+.b{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 72% 55%,#2a313b 0,var(--cf-ink) 70%);color:var(--cf-paper);font-family:var(--cf-text)}
+.b .logo{position:absolute}
+.b .lamp{position:absolute;filter:drop-shadow(0 30px 40px #000a)}
+.b .tag{position:absolute;font-family:var(--cf-display);font-stretch:112%;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cf-mist)}
+.b .glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#ff9a1f55,#ff9a1f00)}
+.b .facts{position:absolute;display:flex;gap:14px}
+.b .facts span{border:1.5px solid #ffffff26;border-radius:999px;padding:8px 16px;font-weight:600;font-size:19px;color:#dfe6ee}
+.b .facts b{color:var(--cf-amber)}
+</style></head><body>
+<div id="readme" class="b" style="width:1600px;height:560px;display:none">
+ <div class="glow" style="left:700px;top:20px;width:1000px;height:420px"></div>
+ <img class="lamp" src="../notice/img/fini_amb.png" style="left:720px;top:90px;width:900px;transform:rotate(-5deg)">
+ <img class="logo" src="logo/logo-sombre.svg" style="left:80px;top:150px;width:640px">
+ <div class="facts" style="left:80px;top:330px"><span><b>6</b> segments en <b>120 ms</b></span><span>position <b>intégrée</b></span></div>
+ <div class="facts" style="left:80px;top:390px"><span>KiCad · build123d · ATtiny402</span><span>open hardware</span></div>
+</div>
+<div id="social" class="b" style="width:1280px;height:640px;display:none">
+ <div class="glow" style="left:220px;top:250px;width:1000px;height:380px"></div>
+ <img class="logo" src="logo/logo-sombre.svg" style="left:90px;top:90px;width:760px">
+ <img class="lamp" src="../notice/img/fini_amb.png" style="left:240px;top:300px;width:940px;transform:rotate(-4deg)">
+</div>
+<script>const t=new URLSearchParams(location.search).get('type')||'readme';const el=document.getElementById(t);el.style.display='block';
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))).then(()=>window.__ready=true);</script>
+</body></html>

@@ -1,3 +1,6 @@
+<!-- capsule-fine:entete -->
+<a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/logo/logo-sombre.svg"><img src="brand/logo/logo-clair.svg" alt="Capsule Fine" height="40"></picture></a>
+
 # Achats, coût et délais · 4 clignotants « Capsule Fine » v3 · estimation du 2026-12-05
 
 Rien n'est commandé. Prix TTC indicatifs (paniers JLC à confirmer, frais de port, TVA import ~20 %).

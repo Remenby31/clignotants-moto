@@ -1,26 +1,26 @@
 <div align="center">
 
-<img src="docs/images/demo.gif" alt="Clignotant Capsule Fine : feu de position blanc, puis balayage ambre ; puis version arrière, feu rouge et balayage" width="800">
-
-# Clignotants moto · Capsule Fine
+<img src="docs/brand/banniere-readme.png" alt="Capsule Fine · clignotants moto open source" width="100%">
 
 **Clignotants LED séquentiels open source pour moto, avec feu de position intégré.**<br>
 Une seule ligne de lumière, uniforme, dans 60 × 11 × 13 mm d'alu noir mat.
 
-[![Matériel : CERN-OHL-S-2.0](https://img.shields.io/badge/mat%C3%A9riel-CERN--OHL--S--2.0-1f6feb)](LICENSES/CERN-OHL-S-2.0.txt)
-[![Logiciel : MIT](https://img.shields.io/badge/logiciel-MIT-2ea043)](LICENSES/MIT.txt)
-[![Docs : CC BY-SA 4.0](https://img.shields.io/badge/docs-CC%20BY--SA%204.0-ef9421)](LICENSES/CC-BY-SA-4.0.txt)
+[![Matériel : CERN-OHL-S-2.0](https://img.shields.io/badge/mat%C3%A9riel-CERN--OHL--S--2.0-FF9A1F?labelColor=121418)](LICENSES/CERN-OHL-S-2.0.txt)
+[![Logiciel : MIT](https://img.shields.io/badge/logiciel-MIT-FF9A1F?labelColor=121418)](LICENSES/MIT.txt)
+[![Docs : CC BY-SA 4.0](https://img.shields.io/badge/docs-CC%20BY--SA%204.0-FF9A1F?labelColor=121418)](LICENSES/CC-BY-SA-4.0.txt)
 [![firmware](https://github.com/Remenby31/clignotants-moto/actions/workflows/firmware.yml/badge.svg)](https://github.com/Remenby31/clignotants-moto/actions/workflows/firmware.yml)
 <br>
-![KiCad 10](https://img.shields.io/badge/KiCad-10-314cb0)
-![DRC 0](https://img.shields.io/badge/DRC-0%20erreur-2ea043)
-![ATtiny402](https://img.shields.io/badge/MCU-ATtiny402-555)
-![build123d](https://img.shields.io/badge/CAO-build123d-555)
-![Statut](https://img.shields.io/badge/statut-prototype%20%C3%A0%20fabriquer-ffa21a)
+![KiCad 10](https://img.shields.io/badge/KiCad-10-3A3F48?labelColor=121418)
+![DRC 0](https://img.shields.io/badge/DRC-0%20erreur-1F9D55?labelColor=121418)
+![ATtiny402](https://img.shields.io/badge/MCU-ATtiny402-3A3F48?labelColor=121418)
+![build123d](https://img.shields.io/badge/CAO-build123d-3A3F48?labelColor=121418)
+![Statut](https://img.shields.io/badge/statut-prototype%20%C3%A0%20fabriquer-FF9A1F?labelColor=121418)
 
-**[Voir en 3D dans le navigateur](https://remenby31.github.io/clignotants-moto/)** ·
+**[Voir en 3D](https://remenby31.github.io/clignotants-moto/)** ·
+**[Notice de montage](https://remenby31.github.io/clignotants-moto/docs/notice/)** ·
 [Fabriquer les siens](docs/fabrication.md) ·
 [Toutes les docs](docs/README.md) ·
+[Kit de marque](https://remenby31.github.io/clignotants-moto/docs/brand/) ·
 [English](README.en.md)
 
 </div>
@@ -36,6 +36,8 @@ Une seule ligne de lumière, uniforme, dans 60 × 11 × 13 mm d'alu noir mat.
 > les essais à mener sont listés dans [docs/essais-et-risques.md](docs/essais-et-risques.md).
 
 ## Pourquoi
+
+<p align="center"><img src="docs/images/demo.gif" alt="Feu de position blanc, puis balayage ambre ; puis version arrière, feu rouge et balayage" width="720"></p>
 
 La plupart des clignotants séquentiels du commerce montrent une rangée de points. Celui-ci vise l'inverse :
 une lentille à micro-optiques étale 12 LED en une seule bande continue, qui balaie de l'intérieur vers l'extérieur en 120 ms.

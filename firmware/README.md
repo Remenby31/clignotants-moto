@@ -1,3 +1,6 @@
+<!-- capsule-fine:entete -->
+<a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/brand/logo/logo-sombre.svg"><img src="../docs/brand/logo/logo-clair.svg" alt="Capsule Fine" height="40"></picture></a>
+
 # Programmer une carte (une fois par carte, ~1 min)
 
 Matériel : un adaptateur USB-série en **logique 3,3 V** (CH340 ou CP2102, ~5 €) et une résistance de 470 Ω.

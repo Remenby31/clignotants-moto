@@ -1,3 +1,6 @@
+<!-- capsule-fine:entete -->
+<a href="../../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../brand/logo/logo-sombre.svg"><img src="../brand/logo/logo-clair.svg" alt="Capsule Fine" height="40"></picture></a>
+
 # Inspirations de forme · clignotant MT-07 2018
 
 Recherche du 2026-12-05. But : sortir du rectangle « Lame 52 × 11 × 14 » avec une forme travaillée,

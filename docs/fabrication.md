@@ -1,3 +1,6 @@
+<!-- capsule-fine:entete -->
+<a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/logo/logo-sombre.svg"><img src="brand/logo/logo-clair.svg" alt="Capsule Fine" height="40"></picture></a>
+
 # Fabriquer ses clignotants
 
 Ce guide va de la commande au premier essai sur la moto. Comptez 2 à 3 semaines de délai de livraison et une soirée de montage

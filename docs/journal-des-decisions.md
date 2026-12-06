@@ -1,3 +1,6 @@
+<!-- capsule-fine:entete -->
+<a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/logo/logo-sombre.svg"><img src="brand/logo/logo-clair.svg" alt="Capsule Fine" height="40"></picture></a>
+
 # Journal des décisions
 
 Toutes les décisions du projet, dans l'ordre où elles ont été prises (5-6 décembre 2026).
