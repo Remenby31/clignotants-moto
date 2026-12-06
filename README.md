@@ -56,10 +56,7 @@ Au repos, la même bande sert de feu de position, blanc à l'avant et rouge à l
 
 ## Comment c'est fait
 
-<table>
-<tr>
-<td width="50%"><img src="docs/images/eclate.png" alt="Vue éclatée du boîtier"></td>
-<td>
+<p align="center"><img src="docs/images/eclate.png" alt="Vue éclatée du boîtier" width="720"></p>
 
 | Pièce | Matière |
 |---|---|
@@ -71,10 +68,6 @@ Au repos, la même bande sert de feu de position, blanc à l'avant et rouge à l
 
 Les cotes viennent de [`hardware/boitier/boitier_fine.py`](hardware/boitier/boitier_fine.py) (build123d).
 Le contrat carte ↔ boîtier est dans [`hardware/interface-carte-boitier.md`](hardware/interface-carte-boitier.md).
-
-</td>
-</tr>
-</table>
 
 ### L'électronique
 
@@ -111,14 +104,15 @@ Quatre études ont été faites avant la première commande, chacune avec ses sc
 | **Électrique** (ngspice, pics ISO 7637, Monte-Carlo) | ✅ Marge LED ≥ 0,16 V de −30 à +100 °C | [rapport_v3.md](simulations/electrique/rapport_v3.md) |
 | **Mécanique** (éléments finis 3D, vibrations) | ✅ 50 N au bout : marge ×3,6 ; 1re fréquence propre > 700 Hz | [rapport.md](simulations/mecanique/rapport.md) |
 
+<img src="simulations/optique/fig_v3_grilles.png" alt="Grilles photométriques R148">
+<sub>Intensité mesurée / minimum R148, point par point (vert = conforme). La 4e grille montre une LED rouge du lot le plus
+faible : non conforme. C'est pourquoi le lot rouge <code>-5L7L</code> est imposé à l'achat (5e grille).</sub>
+
 <table>
 <tr>
-<td><img src="simulations/optique/fig_v3_grilles.png" alt="Grille photométrique R148"></td>
-<td><img src="simulations/thermique/out/v3_carte_b_front.png" alt="Carte des températures"></td>
-</tr>
-<tr>
-<td><img src="simulations/mecanique/fig/fea_50N_base.png" alt="Contraintes sous 50 N"></td>
-<td><img src="simulations/electrique/fig/v3_marge.png" alt="Marge de tension des LED"></td>
+<td width="33%"><img src="simulations/thermique/out/v3_carte_b_front.png" alt="Carte des températures"><br><sub>Températures, warnings au soleil</sub></td>
+<td width="33%"><img src="simulations/mecanique/fig/fea_50N_base.png" alt="Contraintes sous 50 N"><br><sub>Contraintes, 50 N au bout</sub></td>
+<td width="33%"><img src="simulations/electrique/fig/v3_marge.png" alt="Marge de tension des LED"><br><sub>Marge de tension des LED</sub></td>
 </tr>
 </table>
 
