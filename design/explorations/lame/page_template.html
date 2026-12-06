@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>MT-07 · Clignotants · Concept</title>
+<style>
+  :root { --amber:#ffa21a; --bg:#0d0e11; --fg:#e9e6df; --mute:#8b8a86; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 -apple-system, "Inter", system-ui, sans-serif; }
+  header { padding:22px 32px 8px; }
+  h1 { margin:0; font-weight:600; font-size:24px; letter-spacing:-.01em; }
+  h1 span { color:var(--amber); }
+  .sub { color:var(--mute); margin-top:4px; }
+  main { display:grid; grid-template-columns: 1fr 360px; gap:0; height:calc(100vh - 86px); }
+  #view { position:relative; }
+  #view canvas { display:block; width:100%; height:100%; }
+  aside { padding:18px 26px; border-left:1px solid #222; overflow:auto; }
+  .tabs { display:flex; gap:8px; margin-bottom:16px; }
+  button { background:#1a1b20; color:var(--fg); border:1px solid #2b2c33; border-radius:8px; padding:7px 12px; cursor:pointer; font:inherit; font-size:14px; }
+  button.on { border-color:var(--amber); color:var(--amber); }
+  .row { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 14px; }
+  label.small { color:var(--mute); font-size:12px; text-transform:none; display:block; margin-top:10px; }
+  input[type=range] { width:100%; accent-color:var(--amber); }
+  h2 { font-size:15px; margin:18px 0 6px; font-weight:600; }
+  p, li { color:#c9c6bf; font-size:14px; }
+  ul { padding-left:18px; margin:6px 0; }
+  .dim { position:absolute; left:20px; bottom:16px; color:var(--mute); font-size:13px; }
+  .badge { position:absolute; right:20px; top:16px; color:var(--mute); font-size:12px; border:1px solid #2b2c33; border-radius:20px; padding:3px 10px; }
+  .note { border-left:3px solid var(--amber); padding:6px 10px; background:#16171b; border-radius:4px; }
+  .legend span { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:middle; }
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.169.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.169.0/examples/jsm/"}}</script>
+</head><body>
+<header>
+  <h1>Clignotants MT-07 · <span>concept</span></h1>
+  <div class="sub">Premier jet visuel, à l'échelle réelle. Tourne la pièce à la souris, molette pour zoomer.</div>
+</header>
+<main>
+  <div id="view"><div class="badge" id="badge"></div><div class="dim" id="dim"></div></div>
+  <aside>
+    <div class="tabs">
+      <button id="tA" class="on">A · Lame</button>
+      <button id="tB">B · Pin</button>
+    </div>
+    <div>Allumage</div>
+    <div class="row" id="modes">
+      <button data-m="seq" class="on">Balayage</button>
+      <button data-m="fade">Fondu</button>
+      <button data-m="on">Fixe</button>
+      <button data-m="off">Éteint</button>
+    </div>
+    <div class="row"><button id="slow">Ralenti ×5</button><button id="xray">Voir dedans</button></div>
+    <label class="small" id="explL">Vue éclatée</label>
+    <input type="range" id="expl" min="0" max="1" step="0.01" value="0">
+    <div id="info"></div>
+  </aside>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const STL = __STL_DATA__;
+const view = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.75;
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0d0e11);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.45;
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 2000);
+camera.position.set(45, 55, -100);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.55, 0.35, 1.0);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// sol sombre pour l'ambiance
+const floor = new THREE.Mesh(new THREE.CircleGeometry(120, 64),
+  new THREE.MeshStandardMaterial({ color:0x0b0c0f, roughness:0.95 }));
+floor.rotation.x = -Math.PI/2; floor.position.y = -12; scene.add(floor);
+const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(40, 80, 60); scene.add(key);
+
+const loader = new STLLoader();
+function geo(name) {
+  const bin = Uint8Array.from(atob(STL[name]), c => c.charCodeAt(0));
+  const g = loader.parse(bin.buffer); g.computeVertexNormals();
+  // repère CAO (Z haut) -> three (Y haut) : on tourne de -90° autour de X
+  g.rotateX(-Math.PI/2);
+  return g;
+}
+
+// Lentille : verre fumé éteint, ambre allumé ; la lumière progresse le long de X
+const lensMat = new THREE.ShaderMaterial({
+  uniforms: { front:{value:0}, level:{value:0}, x0:{value:4}, x1:{value:52} },
+  vertexShader:`varying vec3 vP; varying vec3 vN;
+    void main(){ vP=position; vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader:`uniform float front, level, x0, x1; varying vec3 vP; varying vec3 vN;
+    void main(){
+      float u = clamp((vP.x - x0)/(x1 - x0), 0., 1.);
+      float lit = level * (1. - smoothstep(front - 0.04, front, u));
+      vec3 off = vec3(0.06,0.055,0.05) + 0.10*pow(max(dot(vN, normalize(vec3(.3,.8,.5))),0.),8.);
+      vec3 amber = vec3(1.0, 0.52, 0.06) * 2.2;
+      gl_FragColor = vec4(mix(off, amber, lit), 1.);
+    }`
+});
+const alu = new THREE.MeshStandardMaterial({ color:0x1b1c1f, metalness:0.7, roughness:0.38, transparent:true });
+const steel = new THREE.MeshStandardMaterial({ color:0x2a2b2e, metalness:0.9, roughness:0.3 });
+const rubber = new THREE.MeshStandardMaterial({ color:0x0a0a0a, roughness:0.95 });
+const pcbMat = new THREE.MeshStandardMaterial({ color:0x0d3b24, roughness:0.6 });
+const ledMat = new THREE.MeshStandardMaterial({ color:0xf3efe6, roughness:0.4, emissive:0x000000 });
+
+function build(prefix, parts) {
+  const g = new THREE.Group();
+  const meshes = {};
+  for (const [part, mat] of parts) {
+    const m = new THREE.Mesh(geo(`${prefix}_${part}`), mat);
+    meshes[part] = m; g.add(m);
+  }
+  g.userData.meshes = meshes;
+  return g;
+}
+const A = build('lame', [['body',alu],['lens',lensMat],['stem',steel],['washer',rubber],['pcb',pcbMat],['leds',ledMat]]);
+const B = build('pin', [['body',alu],['lens',lensMat],['stem',steel]]);
+for (const g of [A,B]) { g.position.x = -24; scene.add(g); }
+// pièce de 2 € pour l'échelle
+const coin = new THREE.Mesh(new THREE.CylinderGeometry(12.875, 12.875, 2.2, 64),
+  new THREE.MeshStandardMaterial({ color:0x8f7f52, metalness:0.6, roughness:0.55 }));
+coin.position.set(-52, -10.9, -22); scene.add(coin);
+
+const INFO = {
+  A: { dim:'52 × 11 × 14 mm · fenêtre lumineuse 48 × 4 mm · ~35 g',
+       x0:4, x1:52,
+       html:`<h2>A · « Lame »</h2>
+       <p>Une barre fine en aluminium noir. Une seule ligne de lumière court sur l'avant et s'enroule sur le bout, pour être vue de face et de côté.</p>
+       <ul><li><b>Balayage</b> : la ligne se remplit de la moto vers l'extérieur, puis s'éteint d'un coup.</li>
+       <li><b>Lumière uniforme</b> : 12 LED ambre derrière un barreau de PMMA diffusant de 6 mm, pas de points visibles.</li>
+       <li>Éteint, la fenêtre est <b>fumée</b> : la pièce reste noire et discrète.</li></ul>
+       <h2>Ce qu'il y a dedans</h2>
+       <p class="legend"><span style="background:#1b1c1f;border:1px solid #444"></span>Corps alu usiné (ou imprimé ASA)<br>
+       <span style="background:#ffa21a"></span>Lentille PMMA diffusante (le « néon »)<br>
+       <span style="background:#0d3b24"></span>Petit circuit : 12 LED + un micro-contrôleur pour l'animation<br>
+       <span style="background:#2a2b2e"></span>Tige filetée creuse (les fils passent dedans)</p>`},
+  B: { dim:'Ø 14 × 34 mm · bout lumineux 7 mm · ~20 g',
+       x0:27, x1:34,
+       html:`<h2>B · « Pin »</h2>
+       <p>Un petit cylindre, dans l'esprit des plus petits clignotants du marché. Le bout entier s'allume.</p>
+       <ul><li>Trop court et trop rond pour un balayage : la règle impose une forme au moins 1,7 fois plus large que haute. Il ne resterait que le <b>fondu</b>, que le règlement ne prévoit pas (zone grise).</li>
+       <li>Encore plus discret, mais moins de surface éclairante, donc plus dur à rendre assez lumineux pour la loi.</li></ul>`}
+};
+const NOTE = `<h2>Ce que dit la règle (UN R148 / R53)</h2>
+  <ul><li><b>Balayage autorisé</b> sur moto : de l'intérieur vers l'extérieur, fini en moins de 200 ms, forme au moins 1,7× plus large que haute. La Lame coche tout (48 × 4 mm).</li>
+  <li><b>Fondu</b> : aucun texte ne l'autorise. Je le garde ici pour que tu voies l'effet, je ne le recommande pas.</li>
+  <li>90 éclats/min ± 30, au moins 90 cd de face (plus si près du phare), 24 cm minimum entre les deux clignotants avant.</li></ul>
+  <h2>Ta MT-07 2018</h2>
+  <p>Clignotants d'origine à ampoule 10 W, relais séparé sous le cache gauche : un relais LED à brancher (≈ 15 €) évite le clignotement trop rapide. Fixation d'origine en M8, comme sur ce concept.</p>
+  <p class="note">Premier jet : formes et tailles bougeront. Sources dans <code>docs/recherche/</code>.</p>`;
+
+let cur = 'A', mode = 'seq', slow = 1, xray = false;
+function select(k) {
+  cur = k; A.visible = k === 'A'; B.visible = k === 'B';
+  document.getElementById('tA').classList.toggle('on', k === 'A');
+  document.getElementById('tB').classList.toggle('on', k === 'B');
+  document.getElementById('dim').textContent = INFO[k].dim;
+  document.getElementById('info').innerHTML = INFO[k].html + NOTE;
+  lensMat.uniforms.x0.value = INFO[k].x0; lensMat.uniforms.x1.value = INFO[k].x1;
+  document.getElementById('expl').style.display = document.getElementById('explL').style.display = k === 'A' ? '' : 'none';
+  if (k === 'B' && mode === 'seq') setMode('fade');
+}
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+}
+document.getElementById('tA').onclick = () => select('A');
+document.getElementById('tB').onclick = () => select('B');
+document.querySelectorAll('#modes button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+document.getElementById('slow').onclick = e => { slow = slow === 1 ? 5 : 1; e.target.classList.toggle('on', slow === 5); };
+document.getElementById('xray').onclick = e => { xray = !xray; e.target.classList.toggle('on', xray); };
+document.getElementById('expl').oninput = e => {
+  const t = +e.target.value, m = A.userData.meshes;
+  m.lens.position.set(0, 0, 16*t);        // vers l'avant (Y CAO -> Z three... après rotation, +Y CAO = -Z three)
+  m.lens.position.z = -16*t;
+  m.pcb.position.set(0, 0, 10*t); m.leds.position.set(0, 0, 10*t);
+  m.pcb.position.y = m.leds.position.y = 14*t;
+  m.stem.position.x = -14*t; m.washer.position.x = -7*t;
+};
+
+// Cycle : 90 éclats/min -> période 667 ms, 50 % allumé. Balayage rempli en 150 ms.
+const PERIOD = 667, ON = 333, SWEEP = 150, FADE = 90;
+function resize() {
+  const w = view.clientWidth, h = view.clientHeight;
+  renderer.setSize(w, h); composer.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+const t0 = performance.now();
+function frame(now) {
+  const t = ((now - t0) / slow) % PERIOD;
+  let front = 0, level = 0;
+  if (mode === 'on') { front = 1.1; level = 1; }
+  else if (mode === 'seq') { level = t < ON ? 1 : 0; front = Math.min(t / SWEEP, 1) * 1.1; }
+  else if (mode === 'fade') { front = 1.1; level = t < ON ? Math.min(t / FADE, 1) ** 0.6 * (t > ON - 40 ? (ON - t)/40 : 1) : 0; }
+  lensMat.uniforms.front.value = front; lensMat.uniforms.level.value = level;
+  ledMat.emissive.setRGB(level * 0.6, level * 0.28, 0);
+  alu.opacity = xray ? 0.18 : 1; alu.depthWrite = !xray;
+  document.getElementById('badge').textContent = slow === 5 ? 'ralenti ×5' : 'vitesse réelle · 90 éclats/min';
+  controls.update(); composer.render();
+  requestAnimationFrame(frame);
+}
+select('A'); requestAnimationFrame(frame);
+window.__ready = true;
+</script>
+</body></html>

@@ -1,0 +1,116 @@
+{
+ "lamp_mass_g": 11.977085902893547,
+ "lamp_cg_x": 23.446798770966772,
+ "J_cg_gmm2": 4663.9123823771,
+ "k_thread_Nm_per_rad": [
+  106.34715000000001,
+  212.69430000000003,
+  425.38860000000005
+ ],
+ "k_stem_Nm_per_rad": 3300.8652947821392,
+ "f1_platine_infinie_caoutchouc": 642.9319076343996,
+ "f1_platine_infinie_rigide": 41663.70906277187,
+ "cases": [
+  {
+   "plate": "alu 5 mm",
+   "k_plate_Nm": 718.75,
+   "rondelle caoutchouc": [
+    422.6642681231271,
+    541.0874361410545,
+    655.5617456662216
+   ],
+   "rondelle rigide": [
+    1013.2006135539121
+   ]
+  },
+  {
+   "plate": "alu 3 mm",
+   "k_plate_Nm": 155.25,
+   "rondelle caoutchouc": [
+    340.02248450182014,
+    393.02125862729986,
+    430.7612085878237
+   ],
+   "rondelle rigide": [
+    493.23933422071957
+   ]
+  },
+  {
+   "plate": "acier 2 mm (tôle pliée)",
+   "k_plate_Nm": 106.66666666666666,
+   "rondelle caoutchouc": [
+    312.8469097602258,
+    352.64245131366135,
+    379.16736408928114
+   ],
+   "rondelle rigide": [
+    418.54828517197916
+   ]
+  },
+  {
+   "plate": "PETG imprimé 5 mm",
+   "k_plate_Nm": 20.833333333333336,
+   "rondelle caoutchouc": [
+    161.9101987950032,
+    166.66034779469157,
+    169.1930857371495
+   ],
+   "rondelle rigide": [
+    172.53488979118947
+   ]
+  }
+ ],
+ "frf_1g": {
+  "alu 5 mm": {
+   "M_nut_peak": 60.83143693181752,
+   "f_peak": 539.4672973481413,
+   "M_thr_peak": 49.7111362876467,
+   "Q": 10.969538709262125,
+   "M_nut_quasistatic": 3.9787729679861767
+  },
+  "alu 3 mm": {
+   "M_nut_peak": 59.53382022190707,
+   "f_peak": 391.7030106247712,
+   "M_thr_peak": 50.64347572342427,
+   "Q": 11.411037408409673,
+   "M_nut_quasistatic": 3.69991693575805
+  },
+  "PETG imprimé 5 mm": {
+   "M_nut_peak": 65.08736462419483,
+   "f_peak": 165.71901241341797,
+   "M_thr_peak": 52.41123708948978,
+   "Q": 12.353471247133076,
+   "M_nut_quasistatic": 3.9820146909696046
+  }
+ },
+ "fatigue_tige": {
+  "Kf": 4.0,
+  "sigma_a_admissible_nominale": 40.0,
+  "cas": {
+   "alu 5 mm": {
+    "sigma_10g_quasistatic": 1.7563640252106598,
+    "sigma_3g_resonance": 8.055911831756967,
+    "marge_10g": 22.77432208007242,
+    "marge_3g_res": 4.965297639221572
+   },
+   "alu 3 mm": {
+    "sigma_10g_quasistatic": 1.6332676065008584,
+    "sigma_3g_resonance": 7.884068351910028,
+    "marge_10g": 24.490781449891553,
+    "marge_3g_res": 5.0735227314853795
+   },
+   "PETG imprimé 5 mm": {
+    "sigma_10g_quasistatic": 1.757795030617001,
+    "sigma_3g_resonance": 8.619524660606514,
+    "marge_10g": 22.755781705651803,
+    "marge_3g_res": 4.640627131425296
+   }
+  }
+ },
+ "bague": {
+  "M_10g_Nmm": 28.60632300338658,
+  "sigma_nom": 0.21268641638205638,
+  "sigma_loc_Kt3": 0.6380592491461692,
+  "pression_filet_10g": 1.216255229735824
+ }
+}

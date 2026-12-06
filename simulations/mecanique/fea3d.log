@@ -1,0 +1,39 @@
+voxels 0.2 s ; volumes {'body': 1310.9120000000003, 'cover': 1120.4480000000003, 'stem (x>-9,3)': 389.3760000000001}
+rondelle_rigide: colle_rigide rigide filet 0.5 ndof 180342 masse 13.12 g  f = [1254. 2118. 4848. 4910. 6129. 8326.] Hz (['Z', 'Y', 'Y', 'Z', 'Z', 'Y'])  109 s
+base: colle_rigide caoutchouc filet 0.5 ndof 181170 masse 13.12 g  f = [1046. 1403. 3735. 4798. 5839. 7984.] Hz (['Z', 'Y', 'Y', 'Y', 'Z', 'Y'])  101 s
+   50 N Y (avant-arrière): flèche bout 0.231 mm ; σVM p99 / max :
+      tige entre écrou et bague (x -8,5..-3)           86.3 /   312.8 MPa
+      bague alu x -3..0 (paroi filetée)                85.3 /   260.7 MPa
+      col x 0..1,2 (bague -> coque, gorge)             32.1 /    37.1 MPa
+      corps x 1,2..6 (départ coque)                    40.1 /    57.1 MPa
+      corps x 6..40                                    34.7 /    45.5 MPa
+      capot x 0..10                                    27.9 /    31.2 MPa
+      couche filet (contrainte de contact équiv.)      11.3 /    12.9 MPa
+      joint capot (colle rigide) : {'sigma_yy_max': 7.832380023866859, 'tau_max': 7.340017478707305, 'area_mm2': 150.56000000000003}
+   50 N Z (vertical): flèche bout 0.406 mm ; σVM p99 / max :
+      tige entre écrou et bague (x -8,5..-3)           87.1 /   330.8 MPa
+      bague alu x -3..0 (paroi filetée)                96.8 /   279.5 MPa
+      col x 0..1,2 (bague -> coque, gorge)             45.3 /    47.2 MPa
+      corps x 1,2..6 (départ coque)                    76.5 /   113.8 MPa
+      corps x 6..40                                    44.9 /    77.6 MPa
+      capot x 0..10                                    41.4 /    53.6 MPa
+      couche filet (contrainte de contact équiv.)      12.0 /    13.5 MPa
+      joint capot (colle rigide) : {'sigma_yy_max': 19.018412960230048, 'tau_max': 25.50157087654031, 'area_mm2': 150.56000000000003}
+capot_non_porteur: non_porteur caoutchouc filet 0.5 ndof 108714 masse 13.21 g  f = [ 391.  677. 1154. 1408. 1936. 2832.] Hz (['Z', 'Y', 'Y', 'Z', 'Z', 'Y'])  175 s
+   50 N Y (avant-arrière): flèche bout 1.091 mm ; σVM p99 / max :
+      tige entre écrou et bague (x -8,5..-3)          104.8 /   538.8 MPa
+      bague alu x -3..0 (paroi filetée)               145.8 /   448.1 MPa
+      col x 0..1,2 (bague -> coque, gorge)            233.7 /   358.7 MPa
+      corps x 1,2..6 (départ coque)                   150.0 /   187.7 MPa
+      corps x 6..40                                   118.5 /   144.1 MPa
+      capot x 0..10                                     nan /     nan MPa
+      couche filet (contrainte de contact équiv.)      20.2 /    27.6 MPa
+   50 N Z (vertical): flèche bout 3.064 mm ; σVM p99 / max :
+      tige entre écrou et bague (x -8,5..-3)           92.3 /   429.3 MPa
+      bague alu x -3..0 (paroi filetée)               101.0 /   363.1 MPa
+      col x 0..1,2 (bague -> coque, gorge)            130.1 /   154.9 MPa
+      corps x 1,2..6 (départ coque)                   327.6 /   459.8 MPa
+      corps x 6..40                                   238.4 /   353.1 MPa
+      capot x 0..10                                     nan /     nan MPa
+      couche filet (contrainte de contact équiv.)      15.7 /    24.4 MPa
+total 398 s

@@ -1,0 +1,25 @@
+0 · v2.1 actuel                                            (b) sans baisse LED 125 pilote 133 | avec : LED 111 pilote 117 ATtiny 107 boîtier 93 niveau 73 % lumière 42 % | (b 1 h) LED 111 | (c) LED pos 97 pilote 107 | (e) niveau 97 % lumière 59 %
+1 · carte : cuivre à 0,2 du bord, sans vernis sous le pad  (b) sans baisse LED 121 pilote 127 | avec : LED 110 pilote 115 ATtiny 105 boîtier 95 niveau 78 % lumière 45 % | (b 1 h) LED 111 | (c) LED pos 96 pilote 105 | (e) niveau 100 % lumière 62 %
+2 · 1 + rails 0,6 + graisse épaulement + gel en tranche    (b) sans baisse LED 114 pilote 116 | avec : LED 109 pilote 110 ATtiny 101 boîtier 98 niveau 85 % lumière 50 % | (b 1 h) LED 110 | (c) LED pos 92 pilote 97 | (e) niveau 100 % lumière 66 %
+2b · 1 + graisse épaulement + gel en tranche (rails inchangés) (b) sans baisse LED 115 pilote 117 | avec : LED 109 pilote 111 ATtiny 102 boîtier 97 niveau 84 % lumière 49 % | (b 1 h) LED 110 | (c) LED pos 93 pilote 98 | (e) niveau 100 % lumière 65 %
+3 · 2 + tranche métallisée                                 (b) sans baisse LED 112 pilote 111 | avec : LED 108 pilote 108 ATtiny 100 boîtier 99 niveau 88 % lumière 51 % | (b 1 h) LED 109 | (c) LED pos 91 pilote 94 | (e) niveau 100 % lumière 67 %
+4 · VLED 6,36 → 5,9 V (pilote −0,26 W)                     (b) sans baisse LED 121 pilote 126 | avec : LED 110 pilote 113 ATtiny 106 boîtier 92 niveau 77 % lumière 44 % | (b 1 h) LED 111 | (c) LED pos 95 pilote 104 | (e) niveau 100 % lumière 62 %
+5 · pilote au milieu de la carte (X 28,7)                  (b) sans baisse LED 125 pilote 130 | avec : LED 111 pilote 115 ATtiny 107 boîtier 93 niveau 74 % lumière 42 % | (b 1 h) LED 112 | (c) LED pos 97 pilote 104 | (e) niveau 98 % lumière 59 %
+6 · firmware : baisse 85 → 105 °C, plancher 50 %           (b) sans baisse LED 125 pilote 133 | avec : LED 104 pilote 109 ATtiny 101 boîtier 89 niveau 63 % lumière 38 % | (b 1 h) LED 105 | (c) LED pos 92 pilote 101 | (e) niveau 87 % lumière 56 %
+7 · courant LED 94 → 75 mA (−20 % de lumière)              (b) sans baisse LED 112 pilote 119 | avec : LED 106 pilote 111 ATtiny 103 boîtier 90 niveau 84 % lumière 50 % | (b 1 h) LED 107 | (c) LED pos 91 pilote 100 | (e) niveau 100 % lumière 67 %
+R · recommandé = 2b + 4 + 6                                (b) sans baisse LED 112 pilote 111 | avec : LED 102 pilote 102 ATtiny 95 boîtier 92 niveau 76 % lumière 46 % | (b 1 h) LED 103 | (c) LED pos 89 pilote 93 | (e) niveau 100 % lumière 67 %
+capteur -10 K : (b) LED 117  pilote 124  niveau fin 83 %
+capteur -5 K : (b) LED 114  pilote 120  niveau fin 78 %
+capteur +0 K : (b) LED 111  pilote 117  niveau fin 73 %
+capteur +5 K : (b) LED 107  pilote 113  niveau fin 68 %
+capteur +10 K : (b) LED 104  pilote 109  niveau fin 63 %
+référence (b) sans baisse : LED 124.9 pilote 133.5 boîtier 101.0
+  rendement abaisseur 80 % (au lieu de 85)             ΔLED +3.5  Δpilote +3.6  Δboîtier +2.6 K
+  VF ambre 2,10 V (bas de classe)                      ΔLED -0.5  Δpilote +2.5  Δboîtier +0.1 K
+  cordon de colle capot 0,3 mm (au lieu de 0,1)        ΔLED +0.2  Δpilote +0.2  Δboîtier +0.8 K
+  chemins parallèles (air, peigne) ×0                  ΔLED +1.3  Δpilote +1.3  Δboîtier -0.0 K
+  RthJS 50 → 40 K/W                                    ΔLED -1.0  Δpilote -0.0  Δboîtier -0.0 K
+  Rjc pilote 4 → 8 K/W                                 ΔLED -0.0  Δpilote +2.7  Δboîtier -0.0 K
+  soleil 800 W/m²                                      ΔLED -3.0  Δpilote -3.2  Δboîtier -3.1 K
+  ambiance 40 °C                                       ΔLED +4.1  Δpilote +4.3  Δboîtier +4.2 K
+-> simulations/thermique/out/recos_cas_b.png

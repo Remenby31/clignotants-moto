@@ -1,0 +1,151 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Clignotants moto · Capsule Fine v3</title>
+<style>
+:root{--a:#ffa21a;--bg:#0d0e11;--c:#15161b;--l:#25262d;--f:#ece9e2;--m:#8d8b86}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--f);font:16px/1.55 -apple-system,Inter,system-ui,sans-serif}
+.w{max-width:1200px;margin:0 auto;padding:0 28px}a{color:var(--a)}
+header{padding:34px 0 8px}h1{font-size:34px;margin:0;letter-spacing:-.02em}h1 span{color:var(--a)}
+.lead{color:#bdbab3;font-size:18px;max-width:900px;margin:8px 0 0}
+h2{font-size:24px;margin:54px 0 6px}h2 small{display:block;color:var(--m);font-size:14px;font-weight:400;margin-top:3px}
+p,li{color:#cfccc5}
+.viewer{position:relative;height:540px;border:1px solid var(--l);border-radius:14px;overflow:hidden;margin-top:20px;background:#0b0c0f}
+.viewer canvas{display:block;width:100%;height:100%}
+.ctrl{position:absolute;left:14px;bottom:14px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.ctrl button{background:#1a1b21dd;color:var(--f);border:1px solid #2e2f37;border-radius:8px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer}
+.ctrl button.on{border-color:var(--a);color:var(--a)}.ctrl label{font-size:13px;color:var(--m);display:flex;gap:6px;align-items:center}
+.tag{position:absolute;right:14px;top:12px;color:var(--m);font-size:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.card{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:15px 18px}
+.card .k{color:var(--m);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.card .v{font-size:19px;font-weight:600;margin:2px 0 4px}
+.ok{color:#7fd17f}.no{color:#ff7a6b}.wa{color:var(--a)}
+img.fig{width:100%;border-radius:10px;border:1px solid var(--l);background:#fff}img.dk{background:#0d0e11}
+.cap{font-size:13px;color:var(--m);margin:4px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--l);vertical-align:top}th{color:var(--m);font-weight:500}
+.tl{display:flex;gap:10px;overflow-x:auto;padding:6px 0}.tl div{min-width:170px;background:var(--c);border:1px solid var(--l);border-radius:10px;padding:10px 12px;font-size:14px}
+.tl b{display:block;color:var(--a);font-size:12px}
+.note{border-left:3px solid var(--a);background:#17181d;padding:10px 14px;border-radius:6px;margin:14px 0}
+code{background:#1c1d23;padding:1px 6px;border-radius:5px;font-size:13px}footer{color:var(--m);font-size:13px;padding:50px 0 60px}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.169.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.169.0/examples/jsm/"}}</script>
+</head><body><div class="w">
+<header><h1>Clignotants moto · <span>Capsule Fine v3</span></h1>
+<p class="lead">Clignotants LED séquentiels open source avec feu de position intégré : loi, forme, électronique, carte, boîtier, lentille, simulations. Tout est prêt à commander chez JLCPCB ; le prototype reste à fabriquer. <a href="https://github.com/Remenby31/clignotants-moto">Code source sur GitHub</a>.</p></header>
+
+<div class="viewer" id="view"><div class="tag" id="tag">vitesse réelle · 90 éclats/min</div>
+<div class="ctrl">
+<button id="bF" class="on">Avant (blanc)</button><button id="bR">Arrière (rouge)</button>
+<button id="bP" class="on">Position</button><button id="bT">Clignotant</button><button id="bO">Éteint</button>
+<button id="bS">Ralenti ×5</button><button id="bX">Voir dedans</button><label>Éclaté <input type="range" id="ex" min="0" max="1" step="0.01" value="0"></label></div></div>
+<p class="cap">Les vraies pièces (CAO en code) et la vraie carte (KiCad), à l'échelle. Tourne à la souris. Les « perles » de lumière sont celles de la simulation optique.</p>
+
+<h2>En 30 secondes</h2>
+<div class="g3">
+<div class="card"><div class="k">Forme</div><div class="v">Capsule Fine 60 × 11 × 13</div>Alu noir mat, un seul rayon (5,5 mm), lentille fumée claire, bague noire.</div>
+<div class="card"><div class="k">Lumière</div><div class="v">12 perles ambre + 6 position</div>Balayage en 120 ms, 6 segments ; blanc devant, rouge derrière, toujours allumés.</div>
+<div class="card"><div class="k">Loi (lumière)</div><div class="v ok">R148 passée en simulation</div>Avant 90 cd ×1,2 au pire cas à chaud ; arrière 50 cd ; position 4-17 cd.</div>
+<div class="card"><div class="k">Électronique</div><div class="v">2 cartes 4 couches</div>51,5 × 8,4 mm, avant/arrière, routées à 100 %, 0 erreur.</div>
+<div class="card"><div class="k">Simulations</div><div class="v">4 études + 3 relectures</div>Optique, thermique, électrique, mécanique ; 6 défauts trouvés et corrigés avant fabrication.</div>
+<div class="card"><div class="k">Coût prototype</div><div class="v">~350-450 €</div>4 clignotants, outillage compris ; +200-300 € en alu usiné.</div>
+</div>
+
+<h2>Le chemin parcouru<small>Toutes les décisions sont datées et expliquées dans docs/journal-des-decisions.md</small></h2>
+<div class="tl">
+<div><b>1 · Cadrage</b>MT-07 2018, relais séparé, M8</div><div><b>2 · Concept</b>Lame rectangulaire</div>
+<div><b>3 · Formes</b>Prisme, Fuseau, Capsule, Tron</div><div><b>4 · Capsule</b>5 dérivés, puis croquis 2D</div>
+<div><b>5 · Pure → Fine</b>F choisie, 8 règles de design</div><div><b>6 · Simulations</b>15-27 cd : trop faible</div>
+<div><b>7 · Perles</b>LED PC-ambre + micro-optiques</div><div><b>8 · Relecture</b>rouge inversé → carte arrière</div></div>
+
+<h2>1 · La loi, honnêtement<small>docs/recherche/legal.md · UN R148, R53, Code de la route, contrôle technique moto</small></h2>
+<div class="g2"><div class="card"><b class="ok">Ce que la conception respecte</b><ul>
+<li>Balayage séquentiel autorisé : de l'intérieur vers l'extérieur, plein en 120 ms (&lt; 200 ms), forme 13:1.</li>
+<li>Intensités et angles de la grille R148 (simulés), 90 éclats/min, blanc invisible de derrière.</li></ul></div>
+<div class="card"><b class="no">Ce qui reste vrai</b><ul><li>Pas de marquage E : non homologué sur route (amende 68 €), contre-visite possible au contrôle technique, assureur à prévenir.</li>
+<li>Garder les clignotants d'origine pour le CT et la revente.</li></ul></div></div>
+
+<h2>2 · Les simulations<small>simulations/ : scripts relançables + rapports ; ce que le prototype doit confirmer est listé dans docs/essais-et-risques.md</small></h2>
+<div class="g2">
+<div><img class="fig" src="simulations/optique/fig_v3_perles.png"><p class="cap">Optique : aspect « perles » (±15 %) de la lentille v3.</p></div>
+<div><img class="fig" src="simulations/optique/fig_v3_grilles.png"><p class="cap">Optique : grille R148 (vert = passe), avant et arrière.</p></div>
+<div><img class="fig" src="simulations/thermique/out/v3_carte_b_front.png"><p class="cap">Thermique : warnings 10 min au soleil à 35 °C — pièce la plus chaude 108 °C (limite 125).</p></div>
+<div><img class="fig" src="simulations/mecanique/fig/fea_50N_base.png"><p class="cap">Mécanique : 50 N au bout, capot époxy : marge ×3,6 ; 1re vibration &gt; 700 Hz.</p></div>
+</div>
+<table><tr><th>Étude</th><th>Défaut trouvé avant fabrication</th><th>Correction</th></tr>
+<tr><td>Optique</td><td>Bande diffusante : 15-27 cd au lieu de 90</td><td>LED PC-ambre P2720 + lentille à micro-optiques (perles)</td></tr>
+<tr><td>Électrique</td><td>Ambre bloqué allumé (fuite sur fil flottant) · tension LED trop basse</td><td>1N4007W + rappel 10 k · VLED 8,4 V + 10 Ω par paire</td></tr>
+<tr><td>Thermique</td><td>131 °C sans protection en warnings au soleil</td><td>cuivre aux bords + gel + protection dès 85 °C</td></tr>
+<tr><td>Mécanique</td><td>Capot au silicone = coque molle, résonance moteur</td><td>capot collé à l'époxy structurale</td></tr>
+<tr><td>Relecture</td><td>LED rouge à polarité inversée · carte trop petite pour JLC</td><td>carte arrière dédiée · panneau à attaches</td></tr>
+<tr><td>Collision 3D</td><td>Résistances sous les cloisons du peigne</td><td>déplacées + encoches</td></tr></table>
+
+<h2>3 · L'électronique<small>Référence copiée : TI TIDA-01007. Fait maison : abaisseur 8,4 V (rendement) + micro-contrôleur (place)</small></h2>
+<img class="fig" src="docs/images/carte/pcb_avant_top.png"><p class="cap">Carte avant, face LED : 12 ambre + 6 blanches (+ 3 résistances de paire).</p>
+<img class="fig" src="docs/images/carte/pcb_avant_bottom.png" style="margin-top:10px"><p class="cap">Face arrière : protections, abaisseur, 3,3 V, ATtiny402, pilote 16 voies.</p>
+<div class="g2"><div><img class="fig" src="docs/images/carte/couches_avant.png"><p class="cap">Les 4 couches routées (0 erreur, 0 liaison manquante).</p></div>
+<div><img class="fig" src="docs/images/carte/panneau_avant.png"><p class="cap">Le panneau pour JLC : attaches sur les petits côtés seulement.</p></div></div>
+<img class="fig" src="docs/images/carte/schema.png" style="margin-top:12px"><p class="cap">Schéma (KiCad).</p>
+
+<h2>4 · Le boîtier<small>hardware/boitier/boitier_fine.py (build123d) → STEP/STL ; notes de fabrication et montage : hardware/boitier/out/NOTES.md</small></h2>
+<div class="g2"><div><img class="fig dk" src="hardware/boitier/out/eclate.png"></div>
+<div class="card"><ul><li><b>Corps + capot</b> : alu 6061 anodisé noir mat (dur), capot collé époxy. Prototype : résine.</li>
+<li><b>Lentille</b> : PMMA haute température, 12 micro-lentilles polies ; version arrière à bande rouge plus haute.</li>
+<li><b>Peigne blanc</b> : 6 cases + nervure, sépare ambre et position.</li><li><b>Tige M8 A2-70</b> creuse, rondelle rigide, 3-4 N·m.</li>
+<li>Étanche sans évent, test dans l'eau à 60 °C pour chaque lampe.</li></ul></div></div>
+
+<h2>5 · Commander et fabriquer<small>docs/achats.md · budget, fournisseurs et délais</small></h2>
+<table><tr><th>Quoi</th><th>Fichiers</th><th>Prix estimé</th></tr>
+<tr><td>2 cartes AVANT assemblées (panneau)</td><td><code>hardware/pcb/fab/avant/</code> gerbers.zip + bom.csv + pos.csv</td><td rowspan="2">~165-215 € (devis JLC à faire)</td></tr>
+<tr><td>3 cartes ARRIÈRE assemblées (dont 1 de secours)</td><td><code>hardware/pcb/fab/arriere/</code></td></tr>
+<tr><td>Boîtiers, lentilles, peignes (prototype résine)</td><td><code>hardware/boitier/out/*.stl</code> (avant + arrière)</td><td>~45-70 €</td></tr>
+<tr><td>Relais LED, câbles adaptateurs, platines alu, colles, visserie</td><td>docs/achats.md §3</td><td>~140-200 €</td></tr></table>
+<div class="note"><b>À vérifier au moment de commander :</b> stock de la LED blanche (16 en stock, il en faut 12) et lot rouge -5L7L ; sur l'aperçu JLC, la petite pastille de chaque LED doit être côté bord haut de la carte.</div>
+
+<h2>6 · Ce qui reste<small>ce qu'aucune simulation ne remplace</small></h2>
+<ol><li>Commander les cartes et les boîtiers → ~2-3 semaines.</li><li>Programmer chaque carte (1 commande, firmware/README.md), test à 12 V.</li>
+<li>Prototype : luxmètre à 1 m (lux = cd), thermocouple 10 min, test d'eau à 60 °C, mesure du fil clignotant relais ouvert sur la moto.</li>
+<li>Montage : relais LED, câbles adaptateurs, prise position, platines alu.</li></ol>
+<footer>Clignotants moto · Capsule Fine v3 · décembre 2026 · matériel CERN-OHL-S-2.0, logiciel MIT, docs CC BY-SA 4.0</footer>
+</div>
+<script type="module">
+import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const v=document.getElementById('view');const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.8;v.appendChild(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0x0b0c0f);S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.45;
+const C=new THREE.PerspectiveCamera(26,1,1,2000);C.position.set(55,45,-120);const O=new OrbitControls(C,R.domElement);O.enableDamping=true;O.target.set(4,0,0);window.__C=C;window.__O=O;
+const comp=new EffectComposer(R);comp.addPass(new RenderPass(S,C));comp.addPass(new UnrealBloomPass(new THREE.Vector2(512,512),.5,.35,1));comp.addPass(new OutputPass());
+const k=new THREE.DirectionalLight(0xffffff,1.1);k.position.set(40,80,-60);S.add(k);
+const root=new THREE.Group();root.rotation.x=-Math.PI/2;root.position.x=-26;S.add(root);
+const alu=new THREE.MeshStandardMaterial({color:0x151518,metalness:.55,roughness:.55,transparent:true});
+const blk=new THREE.MeshStandardMaterial({color:0x202124,metalness:.6,roughness:.45});const wh=new THREE.MeshStandardMaterial({color:0xf2f0ea,roughness:.7});
+const U={mode:{value:0},lit:{value:0},lvl:{value:0},rear:{value:0}};
+const lens=new THREE.ShaderMaterial({uniforms:U,transparent:false,
+ vertexShader:`varying vec3 p;varying vec3 n;void main(){p=position;n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform float mode,lit,lvl,rear;varying vec3 p;varying vec3 n;
+ void main(){vec3 off=vec3(.10,.10,.105)+.13*pow(max(dot(n,normalize(vec3(.3,.8,-.5))),0.),8.);
+  float s=clamp((p.x-2.85)/8.6,0.,5.999);float pearl=.85+.15*cos(6.2832*(p.x-5.)/4.3);vec3 col=off;
+  if(mode<.5){ if(p.z<-1.2){col=rear>.5?vec3(1.,.025,.015)*2.2:vec3(1.,.97,.93)*1.05;} }
+  else if(mode<1.5){float o=lvl*(1.-smoothstep(lit-.05,lit+.05,s));if(p.z>-1.4) col=mix(off,vec3(1.,.55,.08)*2.3*pearl,o);}
+  gl_FragColor=vec4(col,1.);}`});
+const ld=new STLLoader();const parts={};
+async function stl(n,m){const r=await fetch('hardware/boitier/out/'+n+'.stl');if(!r.ok)return null;const g=ld.parse(await r.arrayBuffer());g.computeVertexNormals();const me=new THREE.Mesh(g,m);root.add(me);return me;}
+for(const [n,m] of [['body',alu],['cover',alu],['lens',lens],['lens_arriere',lens],['comb',wh],['comb_arriere',wh],['stem',blk],['washer',blk]]) parts[n]=await stl(n,m);
+try{const g=await new GLTFLoader().loadAsync('docs/images/carte/carte.glb');const h=new THREE.Group();g.scene.scale.setScalar(1000);g.scene.position.set(-97,-0.91,-104.2);h.add(g.scene);
+ const am=new THREE.MeshStandardMaterial({color:0xf0e6c8,roughness:.4}),pm=new THREE.MeshStandardMaterial({color:0xf5f5f5,roughness:.4});
+ for(let i=0;i<12;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(2,.6,2.75),am);m.position.set(5+4.3*i,.3,1.5);h.add(m);}
+ for(let k=0;k<6;k++){const m=new THREE.Mesh(new THREE.BoxGeometry(2,.6,2.75),pm);m.position.set(5+(2*k+.5)*4.3,.3,-2.5);h.add(m);}
+ root.add(h);parts.pcb=h;}catch(e){}
+let rear=0,mode=0,slow=1,xr=false;
+function variant(){U.rear.value=rear;if(parts.lens)parts.lens.visible=!rear;if(parts.lens_arriere)parts.lens_arriere.visible=!!rear;if(parts.comb)parts.comb.visible=!rear;if(parts.comb_arriere)parts.comb_arriere.visible=!!rear;
+ bF.classList.toggle('on',!rear);bR.classList.toggle('on',!!rear);}
+const [bF,bR,bP,bT,bO,bS,bX]=['bF','bR','bP','bT','bO','bS','bX'].map(i=>document.getElementById(i));
+bF.onclick=()=>{rear=0;variant()};bR.onclick=()=>{rear=1;variant()};
+const setM=m=>{mode=m;[bP,bT,bO].forEach((b,i)=>b.classList.toggle('on',i===m))};bP.onclick=()=>setM(0);bT.onclick=()=>setM(1);bO.onclick=()=>setM(2);
+bS.onclick=()=>{slow=slow===1?5:1;bS.classList.toggle('on',slow===5)};bX.onclick=()=>{xr=!xr;bX.classList.toggle('on',xr)};variant();
+const OFF={lens:[0,9,0],lens_arriere:[0,9,0],comb:[0,5,0],comb_arriere:[0,5,0],pcb:[0,-5,0],cover:[0,-14,0],stem:[-12,0,0],washer:[-6,0,0]};
+document.getElementById('ex').oninput=e=>{const t=+e.target.value;for(const[n,o]of Object.entries(OFF))if(parts[n])parts[n].position.set(o[0]*t,o[1]*t,o[2]*t)};
+function rs(){const w=v.clientWidth,h=v.clientHeight;R.setSize(w,h);comp.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();}addEventListener('resize',rs);rs();
+const t0=performance.now();(function fr(now){const t=((now-t0)/slow)%667,on=t<333;U.mode.value=mode;U.lvl.value=on?1:0;U.lit.value=on?Math.min(1+Math.floor(t/24),6):0;
+ alu.opacity=xr?.15:1;alu.depthWrite=!xr;document.getElementById('tag').textContent=slow===5?'ralenti ×5':'vitesse réelle · 90 éclats/min';O.update();comp.render();requestAnimationFrame(fr);})(t0);
+window.__ready=true;
+</script></body></html>

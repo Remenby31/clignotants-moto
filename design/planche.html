@@ -1,0 +1,153 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Croquis 2D · Capsule</title>
+<style>
+:root{--a:#ffa21a;--bg:#0d0e11;--c:#15161b;--l:#26272e;--f:#ece9e2;--m:#8d8b86}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--f);font:15px/1.5 -apple-system,Inter,system-ui,sans-serif;padding:22px 28px 60px}
+h1{margin:0;font-size:24px;font-weight:650}h1 span{color:var(--a)}.sub{color:var(--m);margin:4px 0 14px}
+.bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+button{background:#1a1b21;color:var(--f);border:1px solid #2e2f37;border-radius:8px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+button.on{border-color:var(--a);color:var(--a)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:14px 18px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.head b{font-size:18px}.head span{color:var(--m);font-size:13px}
+.views{display:flex;gap:18px;align-items:flex-end;margin:8px 0}.views small{display:block;color:var(--m);font-size:11px;margin-bottom:2px}
+p{margin:6px 0 2px;color:#cfccc5}ul{margin:4px 0 0;padding-left:18px;color:var(--m);font-size:13px}
+svg .stem{fill:#8f9196} svg .ferrule{fill:#26272d} svg .ring{fill:#9da0a6}
+svg .outline{fill:none;stroke:#5a5b63;stroke-width:.18}
+svg .tick{stroke:#55565d;stroke-width:.15} svg .dim{fill:#77767a;font-size:1.6px;text-anchor:middle}
+svg .lens{fill:#1c1c21;transition:fill .15s} svg .sweep{fill:transparent}
+body.w svg .lens{fill:#fffaf2;filter:drop-shadow(0 0 1.2px #fff8)}
+body.r svg .lens{fill:#ff1e12;filter:drop-shadow(0 0 1.2px #f008)}
+body.t svg .lens{fill:#1c1c21}
+body.t svg .sweep{fill:#ffa21a;filter:drop-shadow(0 0 1.2px #ffa21a99);transform-box:fill-box;transform-origin:left;animation:sw .667s steps(1) infinite}
+@keyframes sw{0%{transform:scaleX(.2)}4.5%{transform:scaleX(.4)}9%{transform:scaleX(.6)}13.5%{transform:scaleX(.8)}18%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(0)}}
+.rules{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:12px 18px;margin-bottom:16px;font-size:14px;color:#cfccc5}
+.rules b{color:var(--a)}
+</style></head><body class="o">
+<h1>Croquis 2D · <span>la Capsule et 6 silhouettes</span></h1>
+<div class="sub">À l'échelle (même échelle pour toutes). Lentille fumée partout. Compare d'abord les silhouettes de face, c'est ce que les gens voient.</div>
+<div class="rules"><b>Règles :</b> 1 une seule idée forte · 2 la silhouette d'abord · 3 proportions franches · 4 poids visuel près de la fixation ·
+5 une seule famille de rayons · 6 la lumière fait partie de la forme · 7 joints sur une ligne · 8 éteint, ça disparaît</div>
+<div class="bar"><button data-s="o" class="on">Éteint (fumé)</button><button data-s="w">Avant · position blanche</button><button data-s="r">Arrière · position rouge</button><button data-s="t">Clignotant</button></div>
+<div class="grid"><div class="card">
+  <div class="head"><b>P · Pure</b><span>54 × 13 × 15 mm · L/H = 4.2 · bande 50 × 13 mm</span></div>
+  <div class="views"><div><small>vue de face (ce que voient les autres)</small><svg viewBox="-18 -10.5 76 21" width="456.0" height="126.0">
+  <defs><clipPath id="cP"><path d="M0,-6.5 L47.5,-6.5 A6.5,6.5 0 0 1 47.5,6.5 L0,6.5 Z"/></clipPath>
+  <linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3b42"/><stop offset=".45" stop-color="#17181c"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient></defs>
+  <rect x="-16" y="-4" width="11" height="8" class="stem"/>
+  <rect x="-5" y="-7" width="5" height="14" rx=".6" class="ferrule"/>
+  <path d="M0,-6.5 L47.5,-6.5 A6.5,6.5 0 0 1 47.5,6.5 L0,6.5 Z" fill="url(#gP)" class="body"/>
+  
+  <g clip-path="url(#cP)"><rect x="4" y="-6.5" width="54" height="13" class="lens"/>
+    <rect x="4" y="-6.5" width="54" height="13" class="sweep"/></g>
+  <path d="M0,-6.5 L47.5,-6.5 A6.5,6.5 0 0 1 47.5,6.5 L0,6.5 Z" class="outline"/>
+  <line x1="0" y1="9.0" x2="0" y2="10.3" class="tick"/><line x1="5" y1="9.0" x2="5" y2="9.7" class="tick"/><line x1="10" y1="9.0" x2="10" y2="10.3" class="tick"/><line x1="15" y1="9.0" x2="15" y2="9.7" class="tick"/><line x1="20" y1="9.0" x2="20" y2="10.3" class="tick"/><line x1="25" y1="9.0" x2="25" y2="9.7" class="tick"/><line x1="30" y1="9.0" x2="30" y2="10.3" class="tick"/><line x1="35" y1="9.0" x2="35" y2="9.7" class="tick"/><line x1="40" y1="9.0" x2="40" y2="10.3" class="tick"/><line x1="45" y1="9.0" x2="45" y2="9.7" class="tick"/><line x1="50" y1="9.0" x2="50" y2="10.3" class="tick"/><text x="27.0" y="9.9" class="dim">54 mm</text>
+</svg></div><div><small>coupe</small><svg viewBox="-9.5 -8.5 19 17" width="102.60000000000001" height="91.8">
+  <defs><clipPath id="sP"><path d="M-1.0,-6.5 L1.0,-6.5 A6.5,6.5 0 0 1 1.0,6.5 L-1.0,6.5 A6.5,6.5 0 0 1 -1.0,-6.5 Z"/></clipPath></defs>
+  <path d="M-1.0,-6.5 L1.0,-6.5 A6.5,6.5 0 0 1 1.0,6.5 L-1.0,6.5 A6.5,6.5 0 0 1 -1.0,-6.5 Z" class="body" fill="#17181c"/>
+  <g clip-path="url(#sP)"><rect x="0.3" y="-6.5" width="15" height="13" class="lens"/></g>
+  <path d="M-1.0,-6.5 L1.0,-6.5 A6.5,6.5 0 0 1 1.0,6.5 L-1.0,6.5 A6.5,6.5 0 0 1 -1.0,-6.5 Z" class="outline"/>
+  <text x="0" y="8.2" class="dim">15 × 13</text>
+</svg></div></div>
+  <p>L'originale. Rapport L/H ≈ 4. Toute la face avant est lumineuse.</p><ul><li>1 · une idée : la gélule entière s'allume</li><li>8 · éteinte : un galet noir</li></ul></div><div class="card">
+  <div class="head"><b>F · Fine</b><span>60 × 11 × 13 mm · L/H = 5.5 · bande 56 × 4.4 mm</span></div>
+  <div class="views"><div><small>vue de face (ce que voient les autres)</small><svg viewBox="-18 -9.5 82 19" width="492.0" height="114.0">
+  <defs><clipPath id="cF"><path d="M0,-5.5 L54.5,-5.5 A5.5,5.5 0 0 1 54.5,5.5 L0,5.5 Z"/></clipPath>
+  <linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3b42"/><stop offset=".45" stop-color="#17181c"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient></defs>
+  <rect x="-16" y="-4" width="11" height="8" class="stem"/>
+  <rect x="-5" y="-7" width="5" height="14" rx=".6" class="ferrule"/>
+  <path d="M0,-5.5 L54.5,-5.5 A5.5,5.5 0 0 1 54.5,5.5 L0,5.5 Z" fill="url(#gF)" class="body"/>
+  
+  <g clip-path="url(#cF)"><rect x="4" y="-2.2" width="60" height="4.4" class="lens"/>
+    <rect x="4" y="-2.2" width="60" height="4.4" class="sweep"/></g>
+  <path d="M0,-5.5 L54.5,-5.5 A5.5,5.5 0 0 1 54.5,5.5 L0,5.5 Z" class="outline"/>
+  <line x1="0" y1="8.0" x2="0" y2="9.3" class="tick"/><line x1="5" y1="8.0" x2="5" y2="8.7" class="tick"/><line x1="10" y1="8.0" x2="10" y2="9.3" class="tick"/><line x1="15" y1="8.0" x2="15" y2="8.7" class="tick"/><line x1="20" y1="8.0" x2="20" y2="9.3" class="tick"/><line x1="25" y1="8.0" x2="25" y2="8.7" class="tick"/><line x1="30" y1="8.0" x2="30" y2="9.3" class="tick"/><line x1="35" y1="8.0" x2="35" y2="8.7" class="tick"/><line x1="40" y1="8.0" x2="40" y2="9.3" class="tick"/><line x1="45" y1="8.0" x2="45" y2="8.7" class="tick"/><line x1="50" y1="8.0" x2="50" y2="9.3" class="tick"/><line x1="55" y1="8.0" x2="55" y2="8.7" class="tick"/><line x1="60" y1="8.0" x2="60" y2="9.3" class="tick"/><text x="30.0" y="8.9" class="dim">60 mm</text>
+</svg></div><div><small>coupe</small><svg viewBox="-8.5 -7.5 17 15" width="91.8" height="81.0">
+  <defs><clipPath id="sF"><path d="M-1.0,-5.5 L1.0,-5.5 A5.5,5.5 0 0 1 1.0,5.5 L-1.0,5.5 A5.5,5.5 0 0 1 -1.0,-5.5 Z"/></clipPath></defs>
+  <path d="M-1.0,-5.5 L1.0,-5.5 A5.5,5.5 0 0 1 1.0,5.5 L-1.0,5.5 A5.5,5.5 0 0 1 -1.0,-5.5 Z" class="body" fill="#17181c"/>
+  <g clip-path="url(#sF)"><rect x="0.3" y="-2.2" width="13" height="4.4" class="lens"/></g>
+  <path d="M-1.0,-5.5 L1.0,-5.5 A5.5,5.5 0 0 1 1.0,5.5 L-1.0,5.5 A5.5,5.5 0 0 1 -1.0,-5.5 Z" class="outline"/>
+  <text x="0" y="7.2" class="dim">13 × 11</text>
+</svg></div></div>
+  <p>Plus élancée. Un trait de 4,4 mm au milieu qui file et tourne autour du bout.</p><ul><li>3 · L/H ≈ 5,5 · bande H/2,5</li><li>6 · la bande suit l'axe et s'enroule au bout</li></ul></div><div class="card">
+  <div class="head"><b>E · Effilée</b><span>58 × 13 × 15 mm · L/H = 4.5 · bande 54 × 4.0 mm</span></div>
+  <div class="views"><div><small>vue de face (ce que voient les autres)</small><svg viewBox="-18 -10.5 80 21" width="480.0" height="126.0">
+  <defs><clipPath id="cE"><path d="M0,-6.5 L53.5,-4.5 A4.5,4.5 0 0 1 53.5,4.5 L0,6.5 Z"/></clipPath>
+  <linearGradient id="gE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3b42"/><stop offset=".45" stop-color="#17181c"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient></defs>
+  <rect x="-16" y="-4" width="11" height="8" class="stem"/>
+  <rect x="-5" y="-7" width="5" height="14" rx=".6" class="ferrule"/>
+  <path d="M0,-6.5 L53.5,-4.5 A4.5,4.5 0 0 1 53.5,4.5 L0,6.5 Z" fill="url(#gE)" class="body"/>
+  
+  <g clip-path="url(#cE)"><rect x="4" y="-2.0" width="58" height="4.0" class="lens"/>
+    <rect x="4" y="-2.0" width="58" height="4.0" class="sweep"/></g>
+  <path d="M0,-6.5 L53.5,-4.5 A4.5,4.5 0 0 1 53.5,4.5 L0,6.5 Z" class="outline"/>
+  <line x1="0" y1="9.0" x2="0" y2="10.3" class="tick"/><line x1="5" y1="9.0" x2="5" y2="9.7" class="tick"/><line x1="10" y1="9.0" x2="10" y2="10.3" class="tick"/><line x1="15" y1="9.0" x2="15" y2="9.7" class="tick"/><line x1="20" y1="9.0" x2="20" y2="10.3" class="tick"/><line x1="25" y1="9.0" x2="25" y2="9.7" class="tick"/><line x1="30" y1="9.0" x2="30" y2="10.3" class="tick"/><line x1="35" y1="9.0" x2="35" y2="9.7" class="tick"/><line x1="40" y1="9.0" x2="40" y2="10.3" class="tick"/><line x1="45" y1="9.0" x2="45" y2="9.7" class="tick"/><line x1="50" y1="9.0" x2="50" y2="10.3" class="tick"/><line x1="55" y1="9.0" x2="55" y2="9.7" class="tick"/><text x="29.0" y="9.9" class="dim">58 mm</text>
+</svg></div><div><small>coupe</small><svg viewBox="-9.5 -8.5 19 17" width="102.60000000000001" height="91.8">
+  <defs><clipPath id="sE"><path d="M-1.0,-6.5 L1.0,-6.5 A6.5,6.5 0 0 1 1.0,6.5 L-1.0,6.5 A6.5,6.5 0 0 1 -1.0,-6.5 Z"/></clipPath></defs>
+  <path d="M-1.0,-6.5 L1.0,-6.5 A6.5,6.5 0 0 1 1.0,6.5 L-1.0,6.5 A6.5,6.5 0 0 1 -1.0,-6.5 Z" class="body" fill="#17181c"/>
+  <g clip-path="url(#sE)"><rect x="0.3" y="-2.0" width="15" height="4.0" class="lens"/></g>
+  <path d="M-1.0,-6.5 L1.0,-6.5 A6.5,6.5 0 0 1 1.0,6.5 L-1.0,6.5 A6.5,6.5 0 0 1 -1.0,-6.5 Z" class="outline"/>
+  <text x="0" y="8.2" class="dim">15 × 13</text>
+</svg></div></div>
+  <p>La gélule s'affine vers l'extérieur : elle a l'air de bouger même à l'arrêt.</p><ul><li>4 · poids près de la fixation : 13 → 9 mm</li><li>5 · un seul rayon de bout R 4,5</li></ul></div><div class="card">
+  <div class="head"><b>B · Biseau</b><span>56 × 12 × 14 mm · L/H = 4.7 · bande 52 × 4.4 mm</span></div>
+  <div class="views"><div><small>vue de face (ce que voient les autres)</small><svg viewBox="-18 -10.0 78 20" width="468.0" height="120.0">
+  <defs><clipPath id="cB"><path d="M0,-6.0 L56,-6.0 L51.15168528997812,6.0 L0,6.0 Z"/></clipPath>
+  <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3b42"/><stop offset=".45" stop-color="#17181c"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient></defs>
+  <rect x="-16" y="-4" width="11" height="8" class="stem"/>
+  <rect x="-5" y="-7" width="5" height="14" rx=".6" class="ferrule"/>
+  <path d="M0,-6.0 L56,-6.0 L51.15168528997812,6.0 L0,6.0 Z" fill="url(#gB)" class="body"/>
+  
+  <g clip-path="url(#cB)"><rect x="4" y="-2.2" width="56" height="4.4" class="lens"/>
+    <rect x="4" y="-2.2" width="56" height="4.4" class="sweep"/></g>
+  <path d="M0,-6.0 L56,-6.0 L51.15168528997812,6.0 L0,6.0 Z" class="outline"/>
+  <line x1="0" y1="8.5" x2="0" y2="9.8" class="tick"/><line x1="5" y1="8.5" x2="5" y2="9.2" class="tick"/><line x1="10" y1="8.5" x2="10" y2="9.8" class="tick"/><line x1="15" y1="8.5" x2="15" y2="9.2" class="tick"/><line x1="20" y1="8.5" x2="20" y2="9.8" class="tick"/><line x1="25" y1="8.5" x2="25" y2="9.2" class="tick"/><line x1="30" y1="8.5" x2="30" y2="9.8" class="tick"/><line x1="35" y1="8.5" x2="35" y2="9.2" class="tick"/><line x1="40" y1="8.5" x2="40" y2="9.8" class="tick"/><line x1="45" y1="8.5" x2="45" y2="9.2" class="tick"/><line x1="50" y1="8.5" x2="50" y2="9.8" class="tick"/><line x1="55" y1="8.5" x2="55" y2="9.2" class="tick"/><text x="28.0" y="9.4" class="dim">56 mm</text>
+</svg></div><div><small>coupe</small><svg viewBox="-9.0 -8.0 18 16" width="97.2" height="86.4">
+  <defs><clipPath id="sB"><path d="M-1.0,-6.0 L1.0,-6.0 A6.0,6.0 0 0 1 1.0,6.0 L-1.0,6.0 A6.0,6.0 0 0 1 -1.0,-6.0 Z"/></clipPath></defs>
+  <path d="M-1.0,-6.0 L1.0,-6.0 A6.0,6.0 0 0 1 1.0,6.0 L-1.0,6.0 A6.0,6.0 0 0 1 -1.0,-6.0 Z" class="body" fill="#17181c"/>
+  <g clip-path="url(#sB)"><rect x="0.3" y="-2.2" width="14" height="4.4" class="lens"/></g>
+  <path d="M-1.0,-6.0 L1.0,-6.0 A6.0,6.0 0 0 1 1.0,6.0 L-1.0,6.0 A6.0,6.0 0 0 1 -1.0,-6.0 Z" class="outline"/>
+  <text x="0" y="7.7" class="dim">14 × 12</text>
+</svg></div></div>
+  <p>Bout coupé en biais, plus long en haut : reprend la ligne de la moto.</p><ul><li>Angle de coupe = angle du cache de radiateur MT (≈ 22°)</li><li>6 · la coupe s'allume aussi</li></ul></div><div class="card">
+  <div class="head"><b>Lb · Ligne basse</b><span>56 × 12 × 14 mm · L/H = 4.7 · bande 52 × 3.0 mm</span></div>
+  <div class="views"><div><small>vue de face (ce que voient les autres)</small><svg viewBox="-18 -10.0 78 20" width="468.0" height="120.0">
+  <defs><clipPath id="cLb"><path d="M0,-6.0 L50.0,-6.0 A6.0,6.0 0 0 1 50.0,6.0 L0,6.0 Z"/></clipPath>
+  <linearGradient id="gLb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3b42"/><stop offset=".45" stop-color="#17181c"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient></defs>
+  <rect x="-16" y="-4" width="11" height="8" class="stem"/>
+  <rect x="-5" y="-7" width="5" height="14" rx=".6" class="ferrule"/>
+  <path d="M0,-6.0 L50.0,-6.0 A6.0,6.0 0 0 1 50.0,6.0 L0,6.0 Z" fill="url(#gLb)" class="body"/>
+  
+  <g clip-path="url(#cLb)"><rect x="4" y="0.7000000000000002" width="56" height="3.0" class="lens"/>
+    <rect x="4" y="0.7000000000000002" width="56" height="3.0" class="sweep"/></g>
+  <path d="M0,-6.0 L50.0,-6.0 A6.0,6.0 0 0 1 50.0,6.0 L0,6.0 Z" class="outline"/>
+  <line x1="0" y1="8.5" x2="0" y2="9.8" class="tick"/><line x1="5" y1="8.5" x2="5" y2="9.2" class="tick"/><line x1="10" y1="8.5" x2="10" y2="9.8" class="tick"/><line x1="15" y1="8.5" x2="15" y2="9.2" class="tick"/><line x1="20" y1="8.5" x2="20" y2="9.8" class="tick"/><line x1="25" y1="8.5" x2="25" y2="9.2" class="tick"/><line x1="30" y1="8.5" x2="30" y2="9.8" class="tick"/><line x1="35" y1="8.5" x2="35" y2="9.2" class="tick"/><line x1="40" y1="8.5" x2="40" y2="9.8" class="tick"/><line x1="45" y1="8.5" x2="45" y2="9.2" class="tick"/><line x1="50" y1="8.5" x2="50" y2="9.8" class="tick"/><line x1="55" y1="8.5" x2="55" y2="9.2" class="tick"/><text x="28.0" y="9.4" class="dim">56 mm</text>
+</svg></div><div><small>coupe</small><svg viewBox="-9.0 -8.0 18 16" width="97.2" height="86.4">
+  <defs><clipPath id="sLb"><path d="M-1.0,-6.0 L1.0,-6.0 A6.0,6.0 0 0 1 1.0,6.0 L-1.0,6.0 A6.0,6.0 0 0 1 -1.0,-6.0 Z"/></clipPath></defs>
+  <path d="M-1.0,-6.0 L1.0,-6.0 A6.0,6.0 0 0 1 1.0,6.0 L-1.0,6.0 A6.0,6.0 0 0 1 -1.0,-6.0 Z" class="body" fill="#17181c"/>
+  <g clip-path="url(#sLb)"><rect x="0.3" y="0.7000000000000002" width="14" height="3.0" class="lens"/></g>
+  <path d="M-1.0,-6.0 L1.0,-6.0 A6.0,6.0 0 0 1 1.0,6.0 L-1.0,6.0 A6.0,6.0 0 0 1 -1.0,-6.0 Z" class="outline"/>
+  <text x="0" y="7.7" class="dim">14 × 12</text>
+</svg></div></div>
+  <p>Trait fin dans le tiers bas, comme un regard. Très sobre, look premium.</p><ul><li>7 · joint sur une ligne : la bande est sous une « paupière »</li><li>2 · silhouette pure, lumière en retrait</li></ul></div><div class="card">
+  <div class="head"><b>Ba · Bague</b><span>56 × 12 × 14 mm · L/H = 4.7 · bande 47 × 5.0 mm</span></div>
+  <div class="views"><div><small>vue de face (ce que voient les autres)</small><svg viewBox="-18 -10.0 78 20" width="468.0" height="120.0">
+  <defs><clipPath id="cBa"><path d="M0,-6.0 L50.0,-6.0 A6.0,6.0 0 0 1 50.0,6.0 L0,6.0 Z"/></clipPath>
+  <linearGradient id="gBa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3b42"/><stop offset=".45" stop-color="#17181c"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient></defs>
+  <rect x="-16" y="-4" width="11" height="8" class="stem"/>
+  <rect x="-5" y="-7" width="5" height="14" rx=".6" class="ferrule"/>
+  <path d="M0,-6.0 L50.0,-6.0 A6.0,6.0 0 0 1 50.0,6.0 L0,6.0 Z" fill="url(#gBa)" class="body"/>
+  <rect x="0" y="-6.0" width="5" height="12" class="ring" clip-path="url(#cBa)"/>
+  <g clip-path="url(#cBa)"><rect x="9" y="-2.5" width="56" height="5.0" class="lens"/>
+    <rect x="9" y="-2.5" width="56" height="5.0" class="sweep"/></g>
+  <path d="M0,-6.0 L50.0,-6.0 A6.0,6.0 0 0 1 50.0,6.0 L0,6.0 Z" class="outline"/>
+  <line x1="0" y1="8.5" x2="0" y2="9.8" class="tick"/><line x1="5" y1="8.5" x2="5" y2="9.2" class="tick"/><line x1="10" y1="8.5" x2="10" y2="9.8" class="tick"/><line x1="15" y1="8.5" x2="15" y2="9.2" class="tick"/><line x1="20" y1="8.5" x2="20" y2="9.8" class="tick"/><line x1="25" y1="8.5" x2="25" y2="9.2" class="tick"/><line x1="30" y1="8.5" x2="30" y2="9.8" class="tick"/><line x1="35" y1="8.5" x2="35" y2="9.2" class="tick"/><line x1="40" y1="8.5" x2="40" y2="9.8" class="tick"/><line x1="45" y1="8.5" x2="45" y2="9.2" class="tick"/><line x1="50" y1="8.5" x2="50" y2="9.8" class="tick"/><line x1="55" y1="8.5" x2="55" y2="9.2" class="tick"/><text x="28.0" y="9.4" class="dim">56 mm</text>
+</svg></div><div><small>coupe</small><svg viewBox="-9.0 -8.0 18 16" width="97.2" height="86.4">
+  <defs><clipPath id="sBa"><path d="M-1.0,-6.0 L1.0,-6.0 A6.0,6.0 0 0 1 1.0,6.0 L-1.0,6.0 A6.0,6.0 0 0 1 -1.0,-6.0 Z"/></clipPath></defs>
+  <path d="M-1.0,-6.0 L1.0,-6.0 A6.0,6.0 0 0 1 1.0,6.0 L-1.0,6.0 A6.0,6.0 0 0 1 -1.0,-6.0 Z" class="body" fill="#17181c"/>
+  <g clip-path="url(#sBa)"><rect x="0.3" y="-2.5" width="14" height="5.0" class="lens"/></g>
+  <path d="M-1.0,-6.0 L1.0,-6.0 A6.0,6.0 0 0 1 1.0,6.0 L-1.0,6.0 A6.0,6.0 0 0 1 -1.0,-6.0 Z" class="outline"/>
+  <text x="0" y="7.7" class="dim">14 × 12</text>
+</svg></div></div>
+  <p>Une bague alu brossé de 5 mm côté moto, puis la gélule noire et sa bande.</p><ul><li>Contraste de matière : bague alu brut + corps noir</li><li>7 · la bague marque la fixation</li></ul></div></div>
+<script>document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{document.body.className=b.dataset.s;document.querySelectorAll('.bar button').forEach(x=>x.classList.toggle('on',x===b));});window.__ready=true;</script>
+</body></html>

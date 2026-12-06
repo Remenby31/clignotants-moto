@@ -1,0 +1,9 @@
+front flash_on {'led': 1.788, 'led_light_out': 0.298, 'lens': 0.298, 'drv': 0.483, 'buck_ic': 0.362, 'd_catch': 0.105, 'l1': 0.048, 'd_in': 0.154, 'ldo': 0.035, 'logic': 0.01, 'led_each_el': 0.0, 'total_el': 3.581, 'heat': 3.283, 'i_in': 0.249}
+front position {'led': 0.851, 'led_light_out': 0.229, 'lens': 0.229, 'drv': 0.223, 'buck_ic': 0.193, 'd_catch': 0.057, 'l1': 0.028, 'd_in': 0.083, 'ldo': 0.035, 'logic': 0.01, 'led_each_el': 0.0, 'total_el': 1.94, 'heat': 1.711, 'i_in': 0.135}
+front moyenne clignotant {'heat': 1.68, 'total_el': 1.83}
+front (b) arrêt, warnings 10 min, 35 °C, plein sole avec baisse | C : LED max 96 (moy fin 93)  pilote 98  abaisseur 103  ATtiny 91  boîtier 89  lentille 89  PWM fin 86 %  lumière 71 % | A : LED 95 pilote 96
+front (b) arrêt, warnings 10 min, 35 °C, plein sole sans baisse | C : LED max 99 (moy fin 96)  pilote 102  abaisseur 108  ATtiny 93  boîtier 92  lentille 91  PWM fin 100 %  lumière 82 % | A : LED 98 pilote 100
+front (c) feu de position seul 1 h, 35 °C, soleil,  avec baisse | C : LED max 97 (moy fin 97)  pilote 97  abaisseur 101  ATtiny 92  boîtier 90  lentille 90  PWM fin 83 %  lumière 68 % | A : LED 94 pilote 95
+front (e) R148 30 min 23 °C                         avec baisse | C : LED max 77 (moy fin 75)  pilote 80  abaisseur 86  ATtiny 71  boîtier 69  lentille 69  PWM fin 100 %  lumière 88 % | A : LED 76 pilote 78
+front modèle A, (b) avec baisse, RthJS 10 K/W : LED 95
+front modèle A, (b) avec baisse, RthJS 25 K/W : LED 96

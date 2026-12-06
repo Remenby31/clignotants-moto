@@ -1,0 +1,15 @@
+maillage : 20436 nœuds, construit en 0.2 s
+(b) arrêt, warnings 10 min, 35 °C, plein soleil, air calme   avec : LED max 118 (moy 109)  pilote 121  abaisseur 117  diodes 113  ATtiny 104  boîtier 95 (min 92)  lentille 95  niveau fin 77 %  [40 s]
+(b) arrêt, warnings 10 min, 35 °C, plein soleil, air calme   sans : LED max 131 (moy 119)  pilote 136  abaisseur 130  diodes 125  ATtiny 114  boîtier 102 (min 98)  lentille 102  niveau fin 100 %  [39 s]
+(c) feu de position seul 1 h, 35 °C, soleil, air calme       avec : LED max 105 (moy 95)  pilote 113  abaisseur 100  diodes 99  ATtiny 96  boîtier 89 (min 85)  lentille 88  niveau fin 98 %  [38 s]
+(c) feu de position seul 1 h, 35 °C, soleil, air calme       sans : LED max 106 (moy 96)  pilote 114  abaisseur 101  diodes 100  ATtiny 96  boîtier 89 (min 86)  lentille 89  niveau fin 100 %  [38 s]
+(e) R148 : 30 min, 23 °C, air calme                          avec : LED max 111 (moy 101)  pilote 115  abaisseur 110  diodes 106  ATtiny 94  boîtier 81 (min 79)  lentille 81  niveau fin 100 %  [65 s]
+(e) R148 : 30 min, 23 °C, air calme                          sans : LED max 111 (moy 101)  pilote 115  abaisseur 110  diodes 106  ATtiny 94  boîtier 81 (min 79)  lentille 81  niveau fin 100 %  [66 s]
+(a) roulage 50 km/h, 25 °C, clignotant 30 s                  avec : LED max 62 (moy 51)  pilote 64  abaisseur 62  diodes 57  ATtiny 45  boîtier 33 (min 31)  lentille 33  niveau fin 100 %  [3 s]
+(a) roulage 50 km/h, 25 °C, clignotant 30 s                  sans : LED max 62 (moy 51)  pilote 64  abaisseur 62  diodes 57  ATtiny 45  boîtier 33 (min 31)  lentille 33  niveau fin 100 %  [3 s]
+(d) hiver −20 °C, roulage 50 km/h, clignotant 30 s           avec : LED max 17 (moy 6)  pilote 17  abaisseur 17  diodes 12  ATtiny -0  boîtier -12 (min -14)  lentille -12  niveau fin 100 %  [3 s]
+(d) hiver −20 °C, roulage 50 km/h, clignotant 30 s           sans : LED max 17 (moy 6)  pilote 17  abaisseur 17  diodes 12  ATtiny -0  boîtier -12 (min -14)  lentille -12  niveau fin 100 %  [3 s]
+(d') hiver −20 °C, départ à froid, warnings 10 min à l'arrêt avec : LED max 64 (moy 53)  pilote 66  abaisseur 63  diodes 59  ATtiny 47  boîtier 35 (min 33)  lentille 35  niveau fin 100 %  [40 s]
+(d') hiver −20 °C, départ à froid, warnings 10 min à l'arrêt sans : LED max 64 (moy 53)  pilote 66  abaisseur 63  diodes 59  ATtiny 47  boîtier 35 (min 33)  lentille 35  niveau fin 100 %  [38 s]
+-> simulations/thermique/out/fd25d_b_c_e_a_d_d2.json
+../../.venv/bin/python fd25d.py b c e a d d2  370.06s user 2.23s system 98% cpu 6:17.91 total

@@ -1,0 +1,56 @@
+{
+ "A \u00b7 bande 4,4 (bo\u00eetier actuel), P2720, Fresnel+lentilles|face": {
+  "dot": 0.12532163157858178,
+  "maxmin": 1.2974645827644289,
+  "fill": 0.8333333333333334,
+  "topbot": 1.5351188283227182
+ },
+ "A \u00b7 bande 4,4 (bo\u00eetier actuel), P2720, Fresnel+lentilles|20\u00b0 ext\u00e9rieur": {
+  "dot": 0.10824065370737086,
+  "maxmin": 1.7413557106654247,
+  "fill": 0.8333333333333334,
+  "topbot": 1.4440591306527992
+ },
+ "A \u00b7 bande 4,4 (bo\u00eetier actuel), P2720, Fresnel+lentilles|10\u00b0 haut": {
+  "dot": 0.128956207685532,
+  "maxmin": 1.2808866595790582,
+  "fill": 0.8333333333333334,
+  "topbot": 1.172225504301295
+ },
+ "B \u00b7 bande 6, P2720, Fresnel+lentilles|face": {
+  "dot": 0.11512169762184365,
+  "maxmin": 1.2712605204855942,
+  "fill": 0.7916666666666666,
+  "topbot": 1.0914285233566114
+ },
+ "B \u00b7 bande 6, P2720, Fresnel+lentilles|20\u00b0 ext\u00e9rieur": {
+  "dot": 0.07131757870520863,
+  "maxmin": 1.7915632972414604,
+  "fill": 0.7916666666666666,
+  "topbot": 1.0694993575717928
+ },
+ "B \u00b7 bande 6, P2720, Fresnel+lentilles|10\u00b0 haut": {
+  "dot": 0.11536585961086604,
+  "maxmin": 1.3067922566200894,
+  "fill": 0.7916666666666666,
+  "topbot": 0.7151197678456463
+ },
+ "C \u00b7 bande 10, P2720, diffuseur g 0,85 l\u00e9ger|face": {
+  "dot": 0.061028357298279684,
+  "maxmin": 1.4833710594985936,
+  "fill": 0.95,
+  "topbot": 0.8433370071518203
+ },
+ "C \u00b7 bande 10, P2720, diffuseur g 0,85 l\u00e9ger|20\u00b0 ext\u00e9rieur": {
+  "dot": 0.03869338931605116,
+  "maxmin": 1.6524086207831292,
+  "fill": 1.0,
+  "topbot": 0.82146249283302
+ },
+ "C \u00b7 bande 10, P2720, diffuseur g 0,85 l\u00e9ger|10\u00b0 haut": {
+  "dot": 0.05706279669462883,
+  "maxmin": 1.4470675744751471,
+  "fill": 0.95,
+  "topbot": 1.3601003989481835
+ }
+}

@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "clignotant") (type "KiCad") (uri "${KIPRJMOD}/../lib/clignotant.pretty") (options "") (descr "Empreintes du projet (communes avant/arriere)"))
+)

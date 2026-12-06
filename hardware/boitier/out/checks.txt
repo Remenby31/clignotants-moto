@@ -1,0 +1,154 @@
+
+Lentille AVANT : v3 (lens_v3.step) ; nervure : rib_v3.step
+  jeux lentille -> peigne+nervure 0.050, -> corps 0.250, -> capot 2.370
+
+################ ASSEMBLAGE AVANT ################
+== Pièces ==
+body    valide=True   63.00 x 13.00 x 11.00 x[ -3.00, 60.00] y[-6.50, 6.50] vol   1390.2 mm3   3.75 g (Al 6061)
+cover   valide=True   59.88 x  5.38 x 11.00 x[  0.12, 60.00] y[-6.50,-1.12] vol   1133.9 mm3   3.06 g (Al 6061)
+lens    valide=True   55.69 x  5.25 x  3.90 x[  4.30, 59.99] y[ 1.25, 6.50] vol    744.4 mm3   0.89 g (PMMA/résine)
+comb    valide=True   52.15 x  3.90 x  7.80 x[  2.35, 54.50] y[ 0.00, 3.90] vol    499.3 mm3   0.59 g (résine)
+stem    valide=True   21.10 x  7.97 x  7.97 x[-20.00,  1.10] y[-3.98, 3.98] vol    787.5 mm3   6.24 g (inox A2-70)
+pad     valide=True   51.50 x  0.30 x  8.40 x[  3.00, 54.50] y[-1.30,-1.00] vol     10.8 mm3   0.03 g (pad thermique)
+gel     valide=True   51.50 x  1.00 x  8.60 x[  3.00, 54.50] y[-1.00, 0.00] vol     10.3 mm3   0.03 g (gel thermique)
+washer  valide=True    1.50 x 11.00 x 11.00 x[ -4.50, -3.00] y[-5.50, 5.50] vol     63.3 mm3   0.17 g (rondelle rigide alu noir)
+  (lentille en PMMA/résine 1,19 : 0.89 g ; tige si alu : 2.13 g)
+
+== Intersections entre pièces (mm3) ==
+  28 paires, max = 0.00000
+
+== Carte / LED / composants / fils contre pièces (mm3) ==
+  comps_arriere ∩ fil_cligno hors pastilles (X > 5.2) = 0.00000
+  comps_arriere ∩ fil_position hors pastilles (X > 5.2) = 0.00000
+  comps_arriere ∩ fil_masse hors pastilles (X > 5.2) = 0.00000
+  max = 0.00000
+  jeu fil_cligno   -> carte 0.05, tige 0.05, corps 2.05, capot 1.94
+  jeu fil_position -> carte 0.05, tige 0.06, corps 0.96, capot 0.35
+  jeu fil_masse    -> carte 0.05, tige 0.06, corps 0.96, capot 0.35
+  R7/R8/R9 (0603 avant) -> peigne 0.150, -> lentille 2.173
+  jeu LED -> corps 0.425, -> peigne+nervure 0.138, -> lentille 1.389
+  carte -> corps 0.000 (contact sur l'épaulement |Z| 3.6..4,2) ; carte -> capot 0.155 (le pad fait le contact) ; composants -> capot 0.052
+  U4 HTSSOP-24 tourné (|Z| ≤ 3,2 broches comprises) hors enveloppe composants : 0.00000 mm3 ; U4 -> capot 0.65, -> pad 0.65
+  gel : 2 bandes 0.10 entre bords de carte et méplats ; gel -> carte 0.000, -> corps 0.000
+  joint époxy capot : 0.12 mm ; surface plane Y = -1 : 150 mm2, face contre la bague : 24 mm2
+  capot ∩ zone interdite (X 3..54,5, Y -3,4..-1, |Z| ≤ 3,65) = 0.00000 mm3
+  pad : 2 bandes |Z| 3.85..4.2, X 3.0..54.5, 0.3 écrasé ; pad -> carte 0.000, pad -> rails 0.000, pad -> composants 0.200
+
+== Peigne : cloisons relevées sur la pièce (sondage en X à Y 3,0 Z 1,2 et Y 1,0 Z 1,5) ==
+  Y=3.0 Z=1.2 : matière en X [(np.float64(2.32), np.float64(3.17)), (np.float64(10.97), np.float64(11.92)), (np.float64(19.57), np.float64(20.52)), (np.float64(28.17), np.float64(29.12)), (np.float64(36.77), np.float64(37.72)), (np.float64(45.37), np.float64(46.32))]
+  Y=1.0 Z=1.5 : matière en X [(np.float64(2.32), np.float64(3.17)), (np.float64(10.97), np.float64(11.92)), (np.float64(19.57), np.float64(20.52)), (np.float64(28.17), np.float64(29.12)), (np.float64(36.77), np.float64(37.72)), (np.float64(45.37), np.float64(46.32))]
+  attendu : cloisons centrées [11.45, 20.05, 28.65, 37.25, 45.85] ; case 6 ouverte de 45,85 au dôme
+
+== Ligne de vue LED -> face intérieure de la lentille (rayon depuis le centre de la LED) ==
+  ambre    x= 5.00 z=+1.5 : +Y dégagé
+  ambre    x= 9.30 z=+1.5 : +Y dégagé
+  ambre    x=13.60 z=+1.5 : +Y dégagé
+  ambre    x=17.90 z=+1.5 : +Y dégagé
+  ambre    x=22.20 z=+1.5 : +Y dégagé
+  ambre    x=26.50 z=+1.5 : +Y dégagé
+  ambre    x=30.80 z=+1.5 : +Y dégagé
+  ambre    x=35.10 z=+1.5 : +Y dégagé
+  ambre    x=39.40 z=+1.5 : +Y dégagé
+  ambre    x=43.70 z=+1.5 : +Y dégagé
+  ambre    x=48.00 z=+1.5 : +Y dégagé
+  ambre    x=52.30 z=+1.5 : +Y dégagé
+  position x= 7.15 z=-2.5 : +Y pas de lentille sur cet axe ; oblique vers Z=-1.8 : dégagé
+  position x=15.75 z=-2.5 : +Y pas de lentille sur cet axe ; oblique vers Z=-1.8 : dégagé
+  position x=24.35 z=-2.5 : +Y pas de lentille sur cet axe ; oblique vers Z=-1.8 : dégagé
+  position x=32.95 z=-2.5 : +Y pas de lentille sur cet axe ; oblique vers Z=-1.8 : dégagé
+  position x=41.55 z=-2.5 : +Y pas de lentille sur cet axe ; oblique vers Z=-1.8 : dégagé
+  position x=50.15 z=-2.5 : +Y pas de lentille sur cet axe ; oblique vers Z=-1.8 : dégagé
+  12/18 LED voient la lentille droit devant
+
+== Optique : face LED (ambre Y = 0.6, position Y = 0.6) -> surface extérieure de la lentille ==
+  axe de la bande (Z = 0) : depuis le plan ambre 5.90 mm, depuis le plan position 5.90 mm (exigé ≥ 4,3)
+  dans l'axe de chaque LED ambre (Z = +1,5) : min 5.69 / max 5.69 mm
+  LED position (Z = -2,5, hors bande) -> bord bas de la bande : 5.55 mm
+  épaisseur lentille (partie droite) : 2.16 .. 4.26 mm ; bouchon du dôme : 2.92 mm en Y
+
+== Parois mini (distance peau extérieure -> vide intérieur) ==
+  cavité principale (offset R 4,3)         1.200 mm OK
+  taraudage M8 (bague, fond de rainure)    1.200 mm OK
+  gorge tige dans le capot (Ø8,1)          1.275 mm OK
+  dégagements LED position (×6)            1.200 mm OK
+  poche composants du capot (coins)        1.127 mm < 1,2 !!
+  pont alu au bout du dôme (sous la lentille, Y -1.00..1.00) : 2.00 mm
+  peigne : cloisons 0.9 (niveau LED) / 0.9 (entonnoir), paroi d'extrémité 0.80
+
+Lentille ARRIÈRE : lens_v3_rear.step ; nervure : rib_v3_rear.step
+  jeux lentille -> peigne+nervure 0.050, -> corps 0.250, -> capot 2.370
+
+################ ASSEMBLAGE ARRIÈRE ################
+== Pièces ==
+body    valide=True   63.00 x 13.00 x 11.00 x[ -3.00, 60.00] y[-6.50, 6.50] vol   1390.2 mm3   3.75 g (Al 6061)
+cover   valide=True   59.88 x  5.38 x 11.00 x[  0.12, 60.00] y[-6.50,-1.12] vol   1133.9 mm3   3.06 g (Al 6061)
+lens    valide=True   55.69 x  5.25 x  3.90 x[  4.30, 59.99] y[ 1.25, 6.50] vol    664.8 mm3   0.79 g (PMMA/résine)
+comb    valide=True   52.15 x  5.17 x  7.80 x[  2.35, 54.50] y[ 0.00, 5.17] vol    523.0 mm3   0.62 g (résine)
+stem    valide=True   21.10 x  7.97 x  7.97 x[-20.00,  1.10] y[-3.98, 3.98] vol    787.5 mm3   6.24 g (inox A2-70)
+pad     valide=True   51.50 x  0.30 x  8.40 x[  3.00, 54.50] y[-1.30,-1.00] vol     10.8 mm3   0.03 g (pad thermique)
+gel     valide=True   51.50 x  1.00 x  8.60 x[  3.00, 54.50] y[-1.00, 0.00] vol     10.3 mm3   0.03 g (gel thermique)
+washer  valide=True    1.50 x 11.00 x 11.00 x[ -4.50, -3.00] y[-5.50, 5.50] vol     63.3 mm3   0.17 g (rondelle rigide alu noir)
+  (lentille en PMMA/résine 1,19 : 0.79 g ; tige si alu : 2.13 g)
+
+== Intersections entre pièces (mm3) ==
+  28 paires, max = 0.00000
+
+== Carte / LED / composants / fils contre pièces (mm3) ==
+  comps_arriere ∩ fil_cligno hors pastilles (X > 5.2) = 0.00000
+  comps_arriere ∩ fil_position hors pastilles (X > 5.2) = 0.00000
+  comps_arriere ∩ fil_masse hors pastilles (X > 5.2) = 0.00000
+  max = 0.00000
+  jeu fil_cligno   -> carte 0.05, tige 0.05, corps 2.05, capot 1.94
+  jeu fil_position -> carte 0.05, tige 0.06, corps 0.96, capot 0.35
+  jeu fil_masse    -> carte 0.05, tige 0.06, corps 0.96, capot 0.35
+  R7/R8/R9 (0603 avant) -> peigne 0.282, -> lentille 2.173
+  jeu LED -> corps 0.425, -> peigne+nervure 0.100, -> lentille 1.389
+  carte -> corps 0.000 (contact sur l'épaulement |Z| 3.6..4,2) ; carte -> capot 0.155 (le pad fait le contact) ; composants -> capot 0.052
+  U4 HTSSOP-24 tourné (|Z| ≤ 3,2 broches comprises) hors enveloppe composants : 0.00000 mm3 ; U4 -> capot 0.65, -> pad 0.65
+  gel : 2 bandes 0.10 entre bords de carte et méplats ; gel -> carte 0.000, -> corps 0.000
+  joint époxy capot : 0.12 mm ; surface plane Y = -1 : 150 mm2, face contre la bague : 24 mm2
+  capot ∩ zone interdite (X 3..54,5, Y -3,4..-1, |Z| ≤ 3,65) = 0.00000 mm3
+  pad : 2 bandes |Z| 3.85..4.2, X 3.0..54.5, 0.3 écrasé ; pad -> carte 0.000, pad -> rails 0.000, pad -> composants 0.200
+
+== Peigne : cloisons relevées sur la pièce (sondage en X à Y 3,0 Z 1,2 et Y 1,0 Z 1,5) ==
+  Y=3.0 Z=1.2 : matière en X [(np.float64(2.32), np.float64(3.17)), (np.float64(10.97), np.float64(11.92)), (np.float64(19.57), np.float64(20.52)), (np.float64(28.17), np.float64(29.12)), (np.float64(36.77), np.float64(37.72)), (np.float64(45.37), np.float64(46.32))]
+  Y=1.0 Z=1.5 : matière en X [(np.float64(2.32), np.float64(3.17)), (np.float64(10.97), np.float64(11.92)), (np.float64(19.57), np.float64(20.52)), (np.float64(28.17), np.float64(29.12)), (np.float64(36.77), np.float64(37.72)), (np.float64(45.37), np.float64(46.32))]
+  attendu : cloisons centrées [11.45, 20.05, 28.65, 37.25, 45.85] ; case 6 ouverte de 45,85 au dôme
+
+== Ligne de vue LED -> face intérieure de la lentille (rayon depuis le centre de la LED) ==
+  ambre    x= 5.00 z=+1.5 : +Y dégagé
+  ambre    x= 9.30 z=+1.5 : +Y dégagé
+  ambre    x=13.60 z=+1.5 : +Y dégagé
+  ambre    x=17.90 z=+1.5 : +Y dégagé
+  ambre    x=22.20 z=+1.5 : +Y dégagé
+  ambre    x=26.50 z=+1.5 : +Y dégagé
+  ambre    x=30.80 z=+1.5 : +Y dégagé
+  ambre    x=35.10 z=+1.5 : +Y dégagé
+  ambre    x=39.40 z=+1.5 : +Y dégagé
+  ambre    x=43.70 z=+1.5 : +Y dégagé
+  ambre    x=48.00 z=+1.5 : +Y dégagé
+  ambre    x=52.30 z=+1.5 : +Y dégagé
+  position x= 7.15 z=-2.5 : +Y pas de lentille sur cet axe ; oblique vers Z=-1.8 : dégagé
+  position x=15.75 z=-2.5 : +Y pas de lentille sur cet axe ; oblique vers Z=-1.8 : dégagé
+  position x=24.35 z=-2.5 : +Y pas de lentille sur cet axe ; oblique vers Z=-1.8 : dégagé
+  position x=32.95 z=-2.5 : +Y pas de lentille sur cet axe ; oblique vers Z=-1.8 : dégagé
+  position x=41.55 z=-2.5 : +Y pas de lentille sur cet axe ; oblique vers Z=-1.8 : dégagé
+  position x=50.15 z=-2.5 : +Y pas de lentille sur cet axe ; oblique vers Z=-1.8 : dégagé
+  12/18 LED voient la lentille droit devant
+
+== Optique : face LED (ambre Y = 0.6, position Y = 0.6) -> surface extérieure de la lentille ==
+  axe de la bande (Z = 0) : depuis le plan ambre 5.90 mm, depuis le plan position 5.90 mm (exigé ≥ 4,3)
+  dans l'axe de chaque LED ambre (Z = +1,5) : min 5.69 / max 5.69 mm
+  LED position (Z = -2,5, hors bande) -> bord bas de la bande : 5.55 mm
+  épaisseur lentille (partie droite) : 1.23 .. 4.26 mm ; bouchon du dôme : 2.92 mm en Y
+
+== Parois mini (distance peau extérieure -> vide intérieur) ==
+  cavité principale (offset R 4,3)         1.200 mm OK
+  taraudage M8 (bague, fond de rainure)    1.200 mm OK
+  gorge tige dans le capot (Ø8,1)          1.275 mm OK
+  dégagements LED position (×6)            1.200 mm OK
+  poche composants du capot (coins)        1.127 mm < 1,2 !!
+  pont alu au bout du dôme (sous la lentille, Y -1.00..1.00) : 2.00 mm
+  peigne : cloisons 0.9 (niveau LED) / 0.9 (entonnoir), paroi d'extrémité 0.80
+
+Exports : NOTES.md, assemble_arriere.png, assemble_avant.png, assembly.step, assembly_arriere.step, body.step, body.stl, checks.txt, comb.step, comb.stl, comb_arriere.step, comb_arriere.stl, cover.step, cover.stl, eclate.png, gel.step, gel.stl, lens.step, lens.stl, lens_arriere.step, lens_arriere.stl, pad.step, pad.stl, stem.step, stem.stl, washer.step, washer.stl

@@ -1,0 +1,4 @@
+maillage : 20436 nœuds, construit en 0.2 s
+(b) arrêt, warnings 10 min, 35 °C, plein soleil, air calme   avec : LED max 118 (moy 109)  pilote 121  abaisseur 117  diodes 113  ATtiny 104  boîtier 95 (min 92)  lentille 95  niveau fin 77 %  [39 s]
+(b) arrêt, warnings 10 min, 35 °C, plein soleil, air calme   sans : LED max 131 (moy 119)  pilote 136  abaisseur 130  diodes 125  ATtiny 114  boîtier 102 (min 98)  lentille 102  niveau fin 100 %  [40 s]
+-> simulations/thermique/out/fd25d_b.json

@@ -1,0 +1,12 @@
+v2.1 (actuel)                                              G' haut 1.61 (rail 0.77 / épaul. 0.63 / tranche 0.21)  bas 0.99 W/m·K  -> carte→alu 0.134 W/K = 7.5 K/W
+v2 (rail 0,9, sans épaulement)                             G' haut 3.00 (rail 2.77 / épaul. -0.00 / tranche 0.23)  bas 3.00 W/m·K  -> carte→alu 0.309 W/K = 3.2 K/W
+R1 : cuivre à 0,2 du bord + pas de vernis sous le pad      G' haut 2.30 (rail 1.37 / épaul. 0.69 / tranche 0.24)  bas 1.62 W/m·K  -> carte→alu 0.202 W/K = 5.0 K/W
+R2 : R1 + rail 0,6 (|Z| 3,6..4,2)                          G' haut 3.41 (rail 2.48 / épaul. 0.69 / tranche 0.24)  bas 2.73 W/m·K  -> carte→alu 0.316 W/K = 3.2 K/W
+R3 : R2 + graisse/gel sur l'épaulement                     G' haut 4.89 (rail 2.48 / épaul. 2.18 / tranche 0.23)  bas 2.73 W/m·K  -> carte→alu 0.393 W/K = 2.5 K/W
+R4 : R3 + gel thermique dans le jeu de tranche 0,1         G' haut 6.56 (rail 2.05 / épaul. 2.02 / tranche 2.49)  bas 4.69 W/m·K  -> carte→alu 0.579 W/K = 1.7 K/W
+R6 : R1 + graisse épaulement + gel en tranche (rails 0,35 gardés) G' haut 5.50 (rail 0.94 / épaul. 2.02 / tranche 2.53)  bas 3.62 W/m·K  -> carte→alu 0.470 W/K = 2.1 K/W
+R5 : R4 + tranche métallisée                               G' haut 18.14 (rail 1.76 / épaul. 1.85 / tranche 14.53)  bas 16.94 W/m·K  -> carte→alu 1.807 W/K = 0.6 K/W
+  v2.1, contact sec épaulement h = 3000 W/m²K -> 6.5 K/W
+  v2.1, contact sec épaulement h = 1500 W/m²K -> 7.5 K/W
+  v2.1, contact sec épaulement h = 500 W/m²K -> 8.7 K/W
+figure simulations/thermique/out/coupe_bord_carte.png

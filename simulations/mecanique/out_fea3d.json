@@ -1,0 +1,232 @@
+{
+ "rondelle_rigide": {
+  "n_noeuds_face_bloques": 276,
+  "variant_cover": "colle_rigide",
+  "clamp": "rigide",
+  "thread_beta": 0.5,
+  "ndof": 180342,
+  "n_el": 44074,
+  "mass_model_g": 13.118990567275361,
+  "freqs": [
+   1253.6649258755017,
+   2117.687462244211,
+   4847.773630588109,
+   4910.2354288849,
+   6129.211278472321,
+   8325.962570571768
+  ],
+  "t_solve_s": 109.10004878044128,
+  "modes": [
+   {
+    "f": 1253.6649258755017,
+    "dir": "Z"
+   },
+   {
+    "f": 2117.687462244211,
+    "dir": "Y"
+   },
+   {
+    "f": 4847.773630588109,
+    "dir": "Y"
+   },
+   {
+    "f": 4910.2354288849,
+    "dir": "Z"
+   },
+   {
+    "f": 6129.211278472321,
+    "dir": "Z"
+   },
+   {
+    "f": 8325.962570571768,
+    "dir": "Y"
+   }
+  ]
+ },
+ "base": {
+  "n_noeuds_face_bloques": 0,
+  "variant_cover": "colle_rigide",
+  "clamp": "caoutchouc",
+  "thread_beta": 0.5,
+  "ndof": 181170,
+  "n_el": 44074,
+  "mass_model_g": 13.118990567275361,
+  "freqs": [
+   1046.2421700764646,
+   1402.9842566205705,
+   3735.260441168848,
+   4797.875070020481,
+   5838.584417395963,
+   7984.3249394890245
+  ],
+  "t_solve_s": 100.81965398788452,
+  "modes": [
+   {
+    "f": 1046.2421700764646,
+    "dir": "Z"
+   },
+   {
+    "f": 1402.9842566205705,
+    "dir": "Y"
+   },
+   {
+    "f": 3735.260441168848,
+    "dir": "Y"
+   },
+   {
+    "f": 4797.875070020481,
+    "dir": "Y"
+   },
+   {
+    "f": 5838.584417395963,
+    "dir": "Z"
+   },
+   {
+    "f": 7984.3249394890245,
+    "dir": "Y"
+   }
+  ],
+  "static_50N": {
+   "Y (avant-arrière)": {
+    "tip_defl_mm": 0.23133658162829043,
+    "zones_vm_p99": {
+     "tige entre écrou et bague (x -8,5..-3)": 86.29598214782314,
+     "bague alu x -3..0 (paroi filetée)": 85.29160898484976,
+     "col x 0..1,2 (bague -> coque, gorge)": 32.12505866239109,
+     "corps x 1,2..6 (départ coque)": 40.064120357651476,
+     "corps x 6..40": 34.74804380305356,
+     "capot x 0..10": 27.859331417607088,
+     "couche filet (contrainte de contact équiv.)": 11.284338407830628
+    },
+    "zones_vm_max": {
+     "tige entre écrou et bague (x -8,5..-3)": 312.8436726432996,
+     "bague alu x -3..0 (paroi filetée)": 260.6772303996625,
+     "col x 0..1,2 (bague -> coque, gorge)": 37.13859912685376,
+     "corps x 1,2..6 (départ coque)": 57.06718682381498,
+     "corps x 6..40": 45.458381231481134,
+     "capot x 0..10": 31.21923243377683,
+     "couche filet (contrainte de contact équiv.)": 12.87544425229
+    },
+    "joint_capot": {
+     "sigma_yy_max": 7.832380023866859,
+     "tau_max": 7.340017478707305,
+     "area_mm2": 150.56000000000003
+    }
+   },
+   "Z (vertical)": {
+    "tip_defl_mm": 0.4058548245618275,
+    "zones_vm_p99": {
+     "tige entre écrou et bague (x -8,5..-3)": 87.10963152522584,
+     "bague alu x -3..0 (paroi filetée)": 96.83060105940113,
+     "col x 0..1,2 (bague -> coque, gorge)": 45.26525270607912,
+     "corps x 1,2..6 (départ coque)": 76.53795264942623,
+     "corps x 6..40": 44.946547576317826,
+     "capot x 0..10": 41.37148144311428,
+     "couche filet (contrainte de contact équiv.)": 11.962883740477974
+    },
+    "zones_vm_max": {
+     "tige entre écrou et bague (x -8,5..-3)": 330.8187950350558,
+     "bague alu x -3..0 (paroi filetée)": 279.4811388150892,
+     "col x 0..1,2 (bague -> coque, gorge)": 47.157506589409344,
+     "corps x 1,2..6 (départ coque)": 113.78677524606985,
+     "corps x 6..40": 77.61193350776318,
+     "capot x 0..10": 53.57789894635623,
+     "couche filet (contrainte de contact équiv.)": 13.509884610663624
+    },
+    "joint_capot": {
+     "sigma_yy_max": 19.018412960230048,
+     "tau_max": 25.50157087654031,
+     "area_mm2": 150.56000000000003
+    }
+   }
+  }
+ },
+ "capot_non_porteur": {
+  "n_noeuds_face_bloques": 0,
+  "variant_cover": "non_porteur",
+  "clamp": "caoutchouc",
+  "thread_beta": 0.5,
+  "ndof": 108714,
+  "n_el": 26567,
+  "mass_model_g": 13.210174204891013,
+  "freqs": [
+   391.3690447953211,
+   677.4516204326754,
+   1154.187105098012,
+   1408.4603326935485,
+   1936.134158200196,
+   2831.708565070193
+  ],
+  "t_solve_s": 174.98419189453125,
+  "modes": [
+   {
+    "f": 391.3690447953211,
+    "dir": "Z"
+   },
+   {
+    "f": 677.4516204326754,
+    "dir": "Y"
+   },
+   {
+    "f": 1154.187105098012,
+    "dir": "Y"
+   },
+   {
+    "f": 1408.4603326935485,
+    "dir": "Z"
+   },
+   {
+    "f": 1936.134158200196,
+    "dir": "Z"
+   },
+   {
+    "f": 2831.708565070193,
+    "dir": "Y"
+   }
+  ],
+  "static_50N": {
+   "Y (avant-arrière)": {
+    "tip_defl_mm": 1.0908873059058521,
+    "zones_vm_p99": {
+     "tige entre écrou et bague (x -8,5..-3)": 104.82727836832625,
+     "bague alu x -3..0 (paroi filetée)": 145.76271176385964,
+     "col x 0..1,2 (bague -> coque, gorge)": 233.7435528378574,
+     "corps x 1,2..6 (départ coque)": 150.0041988612223,
+     "corps x 6..40": 118.45498129356018,
+     "capot x 0..10": NaN,
+     "couche filet (contrainte de contact équiv.)": 20.221108911605715
+    },
+    "zones_vm_max": {
+     "tige entre écrou et bague (x -8,5..-3)": 538.7981036580107,
+     "bague alu x -3..0 (paroi filetée)": 448.06107539588004,
+     "col x 0..1,2 (bague -> coque, gorge)": 358.7497649564061,
+     "corps x 1,2..6 (départ coque)": 187.7017893283362,
+     "corps x 6..40": 144.05700774545332,
+     "capot x 0..10": NaN,
+     "couche filet (contrainte de contact équiv.)": 27.59636963350429
+    }
+   },
+   "Z (vertical)": {
+    "tip_defl_mm": 3.064458823033245,
+    "zones_vm_p99": {
+     "tige entre écrou et bague (x -8,5..-3)": 92.29317164537571,
+     "bague alu x -3..0 (paroi filetée)": 101.03191492625906,
+     "col x 0..1,2 (bague -> coque, gorge)": 130.12093695344515,
+     "corps x 1,2..6 (départ coque)": 327.6208419845049,
+     "corps x 6..40": 238.429503475156,
+     "capot x 0..10": NaN,
+     "couche filet (contrainte de contact équiv.)": 15.700283592349582
+    },
+    "zones_vm_max": {
+     "tige entre écrou et bague (x -8,5..-3)": 429.25238990374265,
+     "bague alu x -3..0 (paroi filetée)": 363.0736414145131,
+     "col x 0..1,2 (bague -> coque, gorge)": 154.94410711832106,
+     "corps x 1,2..6 (départ coque)": 459.7874718417971,
+     "corps x 6..40": 353.12854327375044,
+     "capot x 0..10": NaN,
+     "couche filet (contrainte de contact équiv.)": 24.386329987857916
+    }
+   }
+  }
+ }
+}

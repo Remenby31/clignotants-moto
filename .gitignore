@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# PlatformIO / tests hôte
+firmware/.pio/
+firmware/test/host_test
+
+# KiCad : fichiers locaux et temporaires
+*.kicad_prl
+*.lck
+*-backups/
+fp-info-cache
+*.dsn
+*.ses
+freerouting*.log
+hardware/pcb/fab/*/gerber/
+
+# Outils lourds téléchargés à part (voir hardware/README.md)
+hardware/pcb/tools/pylib/
+hardware/pcb/tools/*.jar
+
+# Caches de simulation (régénérables)
+simulations/optique/cache/
+simulations/optique/cache_ds/
+
+.DS_Store

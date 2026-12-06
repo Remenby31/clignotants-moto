@@ -1,0 +1,94 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Clignotants MT-07 · dérivés de la Capsule</title>
+<style>
+:root{--a:#ffa21a;--bg:#0b0c0f;--c:#14151a;--l:#24252c;--f:#ece9e2;--m:#8d8b86}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--f);font:15px/1.5 -apple-system,Inter,system-ui,sans-serif}
+header{padding:20px 28px 6px}h1{margin:0;font-size:24px;font-weight:650}h1 span{color:var(--a)}
+.sub{color:var(--m)}
+.bar{display:flex;gap:8px;padding:10px 28px;flex-wrap:wrap}
+button{background:#1a1b21;color:var(--f);border:1px solid #2e2f37;border-radius:8px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+button.on{border-color:var(--a);color:var(--a)}
+#v{position:relative;height:74vh;margin:0 28px;border:1px solid var(--l);border-radius:14px;overflow:hidden}
+#v canvas{display:block;width:100%;height:100%}
+.lbl{position:absolute;left:18px;font-size:15px;font-weight:600;pointer-events:none}.lbl small{display:block;color:var(--m);font-weight:400;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px 28px 40px}
+.card{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:14px 16px}
+.card img{width:100%;height:170px;object-fit:cover;border-radius:8px;background:#fff}
+.card h3{margin:10px 0 2px;font-size:17px}.card .ref{color:var(--a);font-size:13px}
+.card p{color:#cfccc5;font-size:14px;margin:8px 0 0}
+.tag{display:inline-block;font-size:12px;color:var(--m);border:1px solid #2e2f37;border-radius:20px;padding:1px 9px;margin:6px 4px 0 0}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.169.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.169.0/examples/jsm/"}}</script>
+</head><body>
+<header><h1>La Capsule et ses dérivés · <span>choisis ta préférée</span></h1>
+<div class="sub">À l'échelle réelle, côte à côte. Par défaut : feu de position. Tourne à la souris.</div></header>
+<div class="bar" id="modes">
+  <button data-m="w" class="on">Avant · position blanche</button>
+  <button data-m="r">Arrière · position rouge</button>
+  <button data-m="t">Clignotant (balayage)</button>
+  <button data-m="o">Éteint</button>
+  <button id="slow">Ralenti ×5</button>
+</div>
+<div id="v">
+  <div class="lbl" style="top:6%">C · Capsule Pure<small>54 × 13 × 15 · l'originale</small></div>
+  <div class="lbl" style="top:25%">C2 · Capsule Fine<small>60 × 11 × 13 · bande fine qui s'enroule</small></div>
+  <div class="lbl" style="top:44%">C3 · Capsule Biseau<small>56 × 13 × 15 · bout coupé lumineux</small></div>
+  <div class="lbl" style="top:63%;color:#7ee8ff">C4 · Capsule Tron<small>54 × 13 × 15 · noir brillant, 2 traits</small></div>
+  <div class="lbl" style="top:82%">C5 · Capsule Fumée<small>54 × 13 × 15 · disparaît éteinte</small></div>
+</div>
+<div class="cards" style="grid-template-columns:repeat(2,1fr)">
+  <div class="card"><h3>Référence unique : Knog Cobber</h3><div class="ref">Une surface lumineuse continue qui enveloppe la forme</div>
+    <p>Tous les dérivés gardent l'idée : une gélule pure, et la lumière fait partie de la forme. La lumière reste sur la moitié avant : à l'avant, le blanc ne doit pas se voir de derrière.</p></div>
+  <div class="card"><h3>Ce qui change entre eux</h3><p>
+    <b>C2 Fine</b> : plus élancée, la bande est un trait de 4 mm qui file et s'enroule sur le bout.<br>
+    <b>C3 Biseau</b> : le bout est coupé en biais, la coupe s'allume ; un peu plus « moto ».<br>
+    <b>C4 Tron</b> : coque noire brillante, deux traits qui suivent la courbe et se rejoignent au bout.<br>
+    <b>C5 Fumée</b> : lentille fumée et corps noir, quasi invisible éteinte, la lumière apparaît d'un coup.</p></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+const v=document.getElementById('v');
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.7;v.appendChild(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0x0b0c0f);
+S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.3;
+const C=new THREE.PerspectiveCamera(26,1,1,3000);C.position.set(-150,120,-210);
+const O=new OrbitControls(C,R.domElement);O.enableDamping=true;O.target.set(0,0,0);
+const comp=new EffectComposer(R);comp.addPass(new RenderPass(S,C));comp.addPass(new UnrealBloomPass(new THREE.Vector2(512,512),.4,.25,1));comp.addPass(new OutputPass());
+const k=new THREE.DirectionalLight(0xffffff,1.2);k.position.set(40,90,-70);S.add(k);
+const alu=new THREE.MeshStandardMaterial({color:0x141518,metalness:.75,roughness:.32});
+const steel=new THREE.MeshStandardMaterial({color:0x9a9ca2,metalness:.9,roughness:.3});
+const U={mode:{value:0},lit:{value:0},lvl:{value:0}};
+function lensMat(x0,x1){return new THREE.ShaderMaterial({uniforms:{...U,x0:{value:x0},x1:{value:x1},smoke:{value:0}},
+ vertexShader:`varying vec3 p;varying vec3 n;void main(){p=position;n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform float mode,lit,lvl,x0,x1,smoke;varying vec3 p;varying vec3 n;
+ void main(){vec3 off=vec3(.07,.068,.066)*(1.-.7*smoke)+.12*pow(max(dot(n,normalize(vec3(.3,.8,-.5))),0.),8.);
+  vec3 col=off; float s=clamp((p.x-x0)/(x1-x0)*5.,0.,4.999);
+  if(mode<.5) col=mix(off,vec3(1.,.97,.93)*1.05,1.);           // blanc position
+  else if(mode<1.5) col=mix(off,vec3(1.,.035,.02)*2.0,1.);        // rouge position
+  else if(mode<2.5){float o=lvl*(1.-smoothstep(lit-.06,lit+.06,s)); col=mix(off,vec3(1.,.52,.06)*2.2,o);}
+  gl_FragColor=vec4(col,1.);}`});}
+const ld=new STLLoader();
+async function stl(n){const g=ld.parse(await (await fetch('formes_out/'+n+'.stl')).arrayBuffer());g.computeVertexNormals();return g;}
+const lamps=[['cap_pure',4,54],['cap_fine',4,60],['cap_biseau',4,56.7],['cap_tron',4.5,54.3],['cap_fumee',3,54]];
+const gloss=new THREE.MeshPhysicalMaterial({color:0x050506,metalness:.3,roughness:.12,clearcoat:1,clearcoatRoughness:.05});
+for(let i=0;i<5;i++){const [n,x0,x1]=lamps[i];
+  const grp=new THREE.Group();grp.rotation.x=-Math.PI/2;grp.position.set(-28,(2-i)*24,0);S.add(grp);
+  grp.add(new THREE.Mesh(await stl(n+'_body'),(n==='cap_tron'||n==='cap_fumee')?gloss:alu));const lm=lensMat(x0,x1); if(n==='cap_fumee') lm.uniforms.smoke.value=1; grp.add(new THREE.Mesh(await stl(n+'_lens'),lm));
+  grp.add(new THREE.Mesh(await stl('stem'),steel));grp.add(new THREE.Mesh(await stl('ferrule'),alu));}
+let mode=0,slow=1;const M={w:0,r:1,t:2,o:3};
+document.querySelectorAll('#modes button[data-m]').forEach(b=>b.onclick=()=>{mode=M[b.dataset.m];document.querySelectorAll('#modes button[data-m]').forEach(x=>x.classList.toggle('on',x===b));});
+document.getElementById('slow').onclick=e=>{slow=slow===1?5:1;e.target.classList.toggle('on',slow===5);};
+function rs(){const w=v.clientWidth,h=v.clientHeight;R.setSize(w,h);comp.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();}
+addEventListener('resize',rs);rs();
+const t0=performance.now();
+(function fr(now){const t=((now-t0)/slow)%667,on=t<333;U.mode.value=mode;U.lvl.value=on?1:0;U.lit.value=on?Math.min(1+Math.floor(t/30),5):0;
+ O.update();comp.render();requestAnimationFrame(fr);})(t0);
+window.__ready=true;
+</script></body></html>

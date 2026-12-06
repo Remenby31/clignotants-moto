@@ -1,0 +1,15 @@
+0 · v2.1 actuel                                            (b) établi sans baisse : LED max 133 (moy 127, n° 10)  pilote 139  abaisseur 130  ATtiny 119  boîtier 107  lentille 106
+0 · v2.1 actuel                                            (c) établi sans baisse : LED max 106 (moy 96, n° 10)  pilote 114  abaisseur 101  ATtiny 96  boîtier 89  lentille 89
+1 · carte : cuivre à 0,2 du bord, sans vernis sous le pad  (b) établi sans baisse : LED max 128 (moy 122, n° 10)  pilote 133  abaisseur 126  ATtiny 115  boîtier 107  lentille 106
+1 · carte : cuivre à 0,2 du bord, sans vernis sous le pad  (c) établi sans baisse : LED max 102 (moy 93, n° 10)  pilote 110  abaisseur 99  ATtiny 94  boîtier 89  lentille 88
+2 · 1 + rails 0,6 + graisse épaulement + gel en tranche    (b) établi sans baisse : LED max 119 (moy 116, n° 10)  pilote 124  abaisseur 120  ATtiny 108  boîtier 107  lentille 106
+2 · 1 + rails 0,6 + graisse épaulement + gel en tranche    (c) établi sans baisse : LED max 96 (moy 90, n° 10)  pilote 104  abaisseur 96  ATtiny 90  boîtier 89  lentille 89
+2b · 1 + graisse épaulement + gel en tranche (rails inchangés) (b) établi sans baisse : LED max 120 (moy 117, n° 10)  pilote 125  abaisseur 121  ATtiny 109  boîtier 107  lentille 107
+2b · 1 + graisse épaulement + gel en tranche (rails inchangés) (c) établi sans baisse : LED max 97 (moy 90, n° 10)  pilote 105  abaisseur 96  ATtiny 90  boîtier 89  lentille 89
+4 · VLED 6,36 → 5,9 V (pilote −0,26 W)                     (b) établi sans baisse : LED max 127 (moy 123, n° 10)  pilote 130  abaisseur 125  ATtiny 115  boîtier 104  lentille 103
+4 · VLED 6,36 → 5,9 V (pilote −0,26 W)                     (c) établi sans baisse : LED max 103 (moy 93, n° 10)  pilote 109  abaisseur 98  ATtiny 93  boîtier 87  lentille 87
+5 · pilote au milieu de la carte (X 28,7)                  (b) établi sans baisse : LED max 131 (moy 127, n° 5)  pilote 139  abaisseur 135  ATtiny 119  boîtier 107  lentille 106
+5 · pilote au milieu de la carte (X 28,7)                  (c) établi sans baisse : LED max 103 (moy 96, n° 5)  pilote 115  abaisseur 105  ATtiny 96  boîtier 89  lentille 88
+R · recommandé = 2b + 4 + 6                                (b) établi sans baisse : LED max 116 (moy 113, n° 10)  pilote 118  abaisseur 116  ATtiny 106  boîtier 104  lentille 103
+R · recommandé = 2b + 4 + 6                                (c) établi sans baisse : LED max 94 (moy 88, n° 10)  pilote 101  abaisseur 93  ATtiny 88  boîtier 87  lentille 87
+R recommandé, (b) 10 min AVEC baisse : LED max 105  pilote 105  abaisseur 106  ATtiny 94  boîtier 93  lentille 93  niveau fin 77 %

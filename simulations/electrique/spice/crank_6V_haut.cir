@@ -1,0 +1,74 @@
+* crank_6V_haut
+
+* ---- SMF33CA bidirectionnel : I = 1 mA * exp((|V|-Vbr)/Vk) en série avec Rs (passe par 1 mA @ Vbr et 3,8 A @ 53,3 V pour Vbr max)
+.subckt tvs a b
+Rs a m 2.2575
+Bx x 0 V = (abs(V(m,b))-43.0360)/0.5
+Rx x 0 1meg
+Bt m b I = sgn(V(m,b))*1e-3*((V(x)>10) ? 22026.47*(1+V(x)-10) : exp(V(x)))
+Cj a b 1.5e-10
+.ends
+* ---- DS110W : VF ≈ 0,57 V @ 0,3 A, 0,76 V @ 1 A (max fiche 0,85 V)
+.model ds110w D(IS=2e-7 N=1.4 RS=0.2 BV=110 IBV=1m CJO=60p M=0.5 VJ=0.5)
+* ---- LMR16006Y moyenné : UVLO à hystérésis, démarrage progressif, régulation, chute en saturation, limite de courant,
+*      courant d'entrée = (Pout + pertes)/Vin. Ne descend pas de courant (pas de puits) ; OVTP implicite.
+.subckt lmr16006 vin vout gnd
+Vone one gnd 1
+S1 one en vin gnd suvlo
+Ren en gnd 1meg
+.model suvlo sw vt=3.425 vh=0.125 ron=1 roff=1e10
+Css ss gnd 1n
+Bss gnd ss I = (V(en)>0.5) ? (1-V(ss))/333333 : -V(ss)/10k
+Bil il gnd V = (V(en)>0.5) ? max(0, min(1.2, min(50*(6.3648*min(V(ss)/0.95,1)-V(vout)), (0.97*V(vin)-V(vout))/1.0))) : 0
+Ril il gnd 1meg
+Bout gnd vout I = V(il)
+Bd d gnd V = min(max(V(vout),0)/max(V(vin),1), 1)
+Rd d gnd 1meg
+Bin vin gnd I = (V(en)>0.5) ? (max(V(vout),0)*V(il) + V(il)*V(il)*(0.9*V(d)+0.1) + 0.45*V(il)*(1-V(d)) + 0.5*V(vin)*V(il)*0.042 + 0.02)/max(V(vin),1) : V(vin)/200k
+.ends
+* ---- charge sur VLED : 6 segments de 2 LED ambre (Iset 100.0 mA, VF paire 4.34 V, coude pilote 0.88 V)
+*      + 3,3 V (MCP1703 → ATtiny402 + STP16CP05 IDD)
+.subckt load vled gnd gate
+Bamb vled gnd I = V(gate)*0.6000000000000001*tanh(max(V(vled)-4.3400,0)/0.4400)
+B33 vled gnd I = 0.015*min(1, max(V(vled),0)/2.5)
+.ends
+
+VAt2 turn t2a 0
+XD2 t2a 0 tvs
+VAt5 pos t5a 0
+XD5 t5a 0 tvs
+VAd1 turn d1a 0
+D1 d1a vin ds110w
+VAd4 pos d4a 0
+D4 d4a vin ds110w
+R4 turn vsense 100000.0
+R5 vsense 0 22000.0
+C1 vin c1n 1.76e-06
+RC1 c1n 0 5m
+C2 vin 0 1e-07
+XU1 vin vled 0 lmr16006
+C45 vled c45n 1.3000000000000001e-05
+RC45 c45n 0 5m
+XL vled 0 amber_gate load
+Vgate amber_gate 0 1
+.model swb sw vt=0.5 vh=0.1 ron=0.01 roff=1e8
+Vb_turn b_turn 0 PWL(0 12.5 0.05 12.5 0.055 6 0.07 6 0.075 6.5 1.075 6.5 1.175 12.5 1.4 12.5)
+Rb0_turn b_turn s_turn 1m
+Rh_turn s_turn h_turn 0.15
+Lh_turn h_turn turn 2e-06
+Vb_pos b_pos 0 PWL(0 12.5 0.05 12.5 0.055 6 0.07 6 0.075 6.5 1.075 6.5 1.175 12.5 1.4 12.5)
+Rb0_pos b_pos s_pos 1m
+Rh_pos s_pos h_pos 0.15
+Lh_pos h_pos pos 2e-06
+
+.options method=gear reltol=5e-4 abstol=1e-9 vntol=1e-5 itl4=500 rshunt=1e10
+.tran 10u 1.4 0 0.2m
+.control
+set wr_singlescale
+set wr_vecnames
+option numdgt=7
+run
+wrdata out/crank_6V_haut.dat v(turn) v(pos) v(vin) v(vled) i(VAt2) i(VAt5) i(VAd1) i(VAd4) v(vsense)
+quit
+.endc
+.end

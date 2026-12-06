@@ -1,0 +1,7 @@
+rear flash_on {'led': 2.093, 'led_light_out': 0.349, 'lens': 0.349, 'drv': 0.562, 'buck_ic': 0.42, 'd_catch': 0.122, 'l1': 0.057, 'd_in': 0.18, 'ldo': 0.035, 'logic': 0.01, 'led_each_el': 0.0, 'total_el': 4.178, 'heat': 3.829, 'i_in': 0.29}
+rear position {'led': 0.674, 'led_light_out': 0.112, 'lens': 0.112, 'drv': 0.546, 'buck_ic': 0.182, 'd_catch': 0.054, 'l1': 0.027, 'd_in': 0.079, 'ldo': 0.035, 'logic': 0.01, 'led_each_el': 0.0, 'total_el': 1.833, 'heat': 1.721, 'i_in': 0.127}
+rear moyenne clignotant {'heat': 1.96, 'total_el': 2.13}
+rear (b) arrêt, warnings 10 min, 35 °C, plein sole avec baisse | C : LED max 99 (moy fin 96)  pilote 101  abaisseur 107  ATtiny 93  boîtier 92  lentille 91  PWM fin 79 %  lumière 65 % | A : LED 97 pilote 99
+rear (c) feu de position seul 1 h, 35 °C, soleil,  avec baisse | C : LED max 97 (moy fin 97)  pilote 104  abaisseur 100  ATtiny 92  boîtier 91  lentille 90  PWM fin 82 %  lumière 67 % | A : LED 94 pilote 99
+rear modèle A, (b) avec baisse, RthJS 10 K/W : LED 97
+rear modèle A, (b) avec baisse, RthJS 25 K/W : LED 99

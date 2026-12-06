@@ -1,0 +1,240 @@
+{
+ "ouverture": {
+  "vturn_min": 0.033476582,
+  "inj_neg_mA": 0.0,
+  "t_led_off_us": 95.07150000000013,
+  "t_turn_below_6v67_us": 15.571499999999984
+ },
+ "inrush": [
+  {
+   "case": "A",
+   "label": "relais ferme, position éteinte, front 0,1 µs, 14,4 V",
+   "i_peak": 10.241699,
+   "vin_peak": 21.552416,
+   "vturn_peak": 22.257336,
+   "tvs_peak_A": 0.042134324,
+   "t_led90_ms": 0.45912548000000003,
+   "i_steady": 0.32327434,
+   "charge_uC": 40.50401984906712
+  },
+  {
+   "case": "B",
+   "label": "relais ferme, position éteinte, front 5 µs",
+   "i_peak": 10.047333,
+   "vin_peak": 21.30719,
+   "vturn_peak": 22.014445,
+   "tvs_peak_A": 0.018782612,
+   "t_led90_ms": 0.45897977000000006,
+   "i_steady": 0.32327434,
+   "charge_uC": 39.99510508254604
+  },
+  {
+   "case": "C",
+   "label": "relais ferme, position allumée",
+   "i_peak": 0.17392183,
+   "vin_peak": 13.928925,
+   "vturn_peak": 14.434108,
+   "tvs_peak_A": 0.10662676,
+   "t_led90_ms": -0.2,
+   "i_steady": 0.15795372,
+   "charge_uC": 7.581014689507686
+  },
+  {
+   "case": "D",
+   "label": "relais ferme sous 26 V (démarrage de secours)",
+   "i_peak": 18.96988,
+   "vin_peak": 39.675815,
+   "vturn_peak": 40.554498,
+   "tvs_peak_A": 0.10775836,
+   "t_led90_ms": 0.45864878,
+   "i_steady": 0.18045613,
+   "charge_uC": 74.6511701088472
+  }
+ ],
+ "relay_off": [
+  {
+   "position": "allumée",
+   "pulldown": "aucun (122 kΩ seuls)",
+   "iq_mA": 0.1,
+   "v_turn_off": 12.2
+  },
+  {
+   "position": "allumée",
+   "pulldown": "aucun (122 kΩ seuls)",
+   "iq_mA": 1.0,
+   "v_turn_off": 12.4
+  },
+  {
+   "position": "allumée",
+   "pulldown": "aucun (122 kΩ seuls)",
+   "iq_mA": 3.0,
+   "v_turn_off": 12.4
+  },
+  {
+   "position": "allumée",
+   "pulldown": "aucun (122 kΩ seuls)",
+   "iq_mA": 10.0,
+   "v_turn_off": 12.4
+  },
+  {
+   "position": "allumée",
+   "pulldown": "R 10 kΩ sur la carte",
+   "iq_mA": 0.1,
+   "v_turn_off": 0.9242424242424242
+  },
+  {
+   "position": "allumée",
+   "pulldown": "R 10 kΩ sur la carte",
+   "iq_mA": 1.0,
+   "v_turn_off": 9.242424242424242
+  },
+  {
+   "position": "allumée",
+   "pulldown": "R 10 kΩ sur la carte",
+   "iq_mA": 3.0,
+   "v_turn_off": 12.4
+  },
+  {
+   "position": "allumée",
+   "pulldown": "R 10 kΩ sur la carte",
+   "iq_mA": 10.0,
+   "v_turn_off": 12.4
+  },
+  {
+   "position": "allumée",
+   "pulldown": "1 kΩ dans le faisceau",
+   "iq_mA": 0.1,
+   "v_turn_off": 0.09918699186991871
+  },
+  {
+   "position": "allumée",
+   "pulldown": "1 kΩ dans le faisceau",
+   "iq_mA": 1.0,
+   "v_turn_off": 0.9918699186991871
+  },
+  {
+   "position": "allumée",
+   "pulldown": "1 kΩ dans le faisceau",
+   "iq_mA": 3.0,
+   "v_turn_off": 2.975609756097561
+  },
+  {
+   "position": "allumée",
+   "pulldown": "1 kΩ dans le faisceau",
+   "iq_mA": 10.0,
+   "v_turn_off": 9.918699186991871
+  },
+  {
+   "position": "allumée",
+   "pulldown": "470 Ω dans le faisceau",
+   "iq_mA": 0.1,
+   "v_turn_off": 0.04681962929697069
+  },
+  {
+   "position": "allumée",
+   "pulldown": "470 Ω dans le faisceau",
+   "iq_mA": 1.0,
+   "v_turn_off": 0.46819629296970694
+  },
+  {
+   "position": "allumée",
+   "pulldown": "470 Ω dans le faisceau",
+   "iq_mA": 3.0,
+   "v_turn_off": 1.4045888789091208
+  },
+  {
+   "position": "allumée",
+   "pulldown": "470 Ω dans le faisceau",
+   "iq_mA": 10.0,
+   "v_turn_off": 4.681962929697069
+  },
+  {
+   "position": "éteinte",
+   "pulldown": "aucun",
+   "iq_mA": 1.0,
+   "v_turn_max": 3.8574498,
+   "vled_max": 0.47087149,
+   "boots": 0,
+   "frac_vled_gt_3v45": 0.0
+  },
+  {
+   "position": "éteinte",
+   "pulldown": "aucun",
+   "iq_mA": 3.0,
+   "v_turn_max": 3.8984033,
+   "vled_max": 0.81219454,
+   "boots": 0,
+   "frac_vled_gt_3v45": 0.0
+  },
+  {
+   "position": "éteinte",
+   "pulldown": "aucun",
+   "iq_mA": 10.0,
+   "v_turn_max": 4.1736403,
+   "vled_max": 1.7681287,
+   "boots": 0,
+   "frac_vled_gt_3v45": 0.0
+  },
+  {
+   "position": "éteinte",
+   "pulldown": "aucun",
+   "iq_mA": 30.0,
+   "v_turn_max": 5.9500548,
+   "vled_max": 4.425147,
+   "boots": 1,
+   "frac_vled_gt_3v45": 0.002570090666666667
+  }
+ ],
+ "thresholds": {
+  "v_on_nom": 9.007031249999999,
+  "v_on_min": 8.614702583539604,
+  "v_on_max": 9.413424005681817,
+  "v_off_nom": 6.98759765625,
+  "v_off_min": 6.667779799659653,
+  "v_off_max": 7.3194930752840905,
+  "v_sat_min": 17.625681485922026
+ },
+ "leakage": {
+  "DS110W, 122 kΩ (actuel), fuite maxi": {
+   "v25": 6.594844489846036,
+   "v85": 13.664762316045062,
+   "v110": 13.868451672133261,
+   "T_fausse_detection": 37.5
+  },
+  "DS110W, 122 kΩ (actuel), fuite typique": {
+   "v25": 0.8804168899119341,
+   "v85": 7.259957346331668,
+   "v110": 11.667185676019601,
+   "T_fausse_detection": 92.5
+  },
+  "DS110W + 10 kΩ, fuite maxi": {
+   "v25": 0.6722923796002538,
+   "v85": 5.999369179472212,
+   "v110": 10.655183601471586,
+   "T_fausse_detection": 100.0
+  },
+  "DS110W + 10 kΩ, fuite typique": {
+   "v25": 0.06874587997046563,
+   "v85": 0.773307736961972,
+   "v110": 2.037311500212374,
+   "T_fausse_detection": null
+  },
+  "diode Si 1 A (S1M/1N4007W), 122 kΩ, maxi": {
+   "v25": 0.16851752153512817,
+   "v85": 1.0425017136738013,
+   "v110": 2.184211194549641,
+   "T_fausse_detection": null
+  }
+ },
+ "iv": {
+  "1 V": 0.027312653,
+  "2 V": 0.040497095000000004,
+  "3 V": 0.053679516,
+  "3.8 V": 59.176792,
+  "4.5 V": 170.6779,
+  "6 V": 197.66592,
+  "9 V": 158.93560000000002,
+  "12 V": 388.16970000000003,
+  "14 V": 331.39122
+ }
+}
