@@ -10,6 +10,7 @@ Rien n'est commandé. Prix TTC indicatifs (paniers JLC à confirmer, frais de po
 | Assemblage 2 faces, cartes ARRIÈRE | hardware/pcb/fab/arriere/ (bom + pos) | 3 | ~55-75 € |
 | Port DHL + TVA | | | ~30-40 € |
 | **Sous-total cartes** | | | **~165-215 €** · 2-3 semaines |
+| *Variante conseillée : une seule commande* | hardware/pcb/fab/combine/ (avant + arrière sur le même panneau) | 3 panneaux | *~40-60 € de moins (estimation, à confirmer au devis)* |
 
 ⚠️ Stock à réserver au moment de commander : LED blanche KW DMLQ31.SG (C2842552, **16 en stock** : 12 pour 2 cartes avant, 18 avec une de secours), LED rouge KR DMLS31.23 **lot -5L7L** (C50094142, 73 en stock, lot obligatoire), pilote STP16CP05XTTR (C2969824). Si la blanche manque : Mouser (même référence OSRAM), envoi chez JLC en « pièces fournies ».
 

@@ -133,10 +133,10 @@ un capot trop souple, et d'autres. Tous sont corrigés, et le [journal des déci
 
 ## Fabriquer les siens
 
-1. **Cartes** : envoyer `hardware/pcb/fab/avant/` et `hardware/pcb/fab/arriere/` à JLCPCB (Gerbers, BOM, positions déjà au bon format).
+1. **Cartes** : envoyer `hardware/pcb/fab/combine/` à JLCPCB : une seule commande pour les cartes avant et arrière (Gerbers, BOM, positions déjà au bon format). Les dossiers `avant/` et `arriere/` permettent de les commander séparément.
 2. **Boîtiers** : faire imprimer les STL de `hardware/boitier/out/` (corps et capot en nylon MJF, lentille et peigne en résine) pour le prototype, ou les usiner en alu pour la série.
 3. **Programme** : une commande par carte avec un adaptateur USB-série à 5 € ([`firmware/README.md`](firmware/README.md)).
-4. **Montage et essais** : [docs/fabrication.md](docs/fabrication.md).
+4. **Montage et essais** : la [notice de montage illustrée](https://remenby31.github.io/clignotants-moto/docs/notice/) ([PDF](docs/notice/notice.pdf)), étape par étape.
 
 Budget prototype : **~350-490 €** pour 4 clignotants, hors outils ([docs/achats.md](docs/achats.md)).
 

@@ -5,10 +5,14 @@ par paire. Prix détaillés : [achats.md](achats.md). Risques et essais : [essai
 
 ## 1. Commander les cartes (JLCPCB)
 
-Il y a deux commandes d'assemblage. La seule différence : LED blanches devant, rouges derrière, avec une empreinte inversée.
+Les cartes avant et arrière ne diffèrent que par les LED de position : blanches devant, rouges derrière, avec une empreinte inversée.
+**Conseillé : une seule commande** avec le panneau commun (1 carte avant + 1 carte arrière par panneau). Les frais de lancement
+et de références JLC ne sont payés qu'une fois (~40-60 € d'économie estimée). Demandez quand même les deux devis : JLC peut
+facturer un supplément « 2 designs » sur un panneau qui en contient deux.
 
 | Variante | Dossier | Fichiers |
 |---|---|---|
+| **Avant + arrière (une commande)** | [`hardware/pcb/fab/combine/`](../hardware/pcb/fab/combine/) | `clignotant-combine-gerbers.zip`, `-bom.csv`, `-pos.csv` · commander 3 panneaux assemblés |
 | Avant (blanc) | [`hardware/pcb/fab/avant/`](../hardware/pcb/fab/avant/) | `clignotant-avant-gerbers.zip`, `-bom.csv`, `-pos.csv` |
 | Arrière (rouge) | [`hardware/pcb/fab/arriere/`](../hardware/pcb/fab/arriere/) | `clignotant-arriere-gerbers.zip`, `-bom.csv`, `-pos.csv` |
 
@@ -49,13 +53,18 @@ Test sur table, avec une alimentation de labo à 12 V :
 
 ## 4. Assembler
 
-1. Coller la tige dans le corps (Loctite 638).
-2. Poser le peigne sur la carte, puis la carte dans le corps, face LED vers la lentille.
-3. Gel thermique sur les bords longs de la carte, pad thermique de 0,5 mm sur les bandes de cuivre nu.
-4. Coller le capot à l'**époxy structurale** (3M DP490 ou Loctite EA 9497), avec 1 % de billes de verre de 0,12 mm.
-   Le capot porte une partie de l'effort : un silicone ne suffit pas.
-5. Coller la lentille au silicone Dow 7091 noir (joint de 0,25 mm). Monter au sec : le boîtier est étanche, sans évent.
-6. Bloquer les fils à la colle souple en sortie de carte (vibrations).
+Version illustrée étape par étape : **[la notice de montage](https://remenby31.github.io/clignotants-moto/docs/notice/)** ([en PDF](notice/notice.pdf)).
+L'ordre vient de [`NOTES.md`](../hardware/boitier/out/NOTES.md) :
+
+1. Ébavurer, dégraisser à l'IPA, tout présenter à sec. Polir la lentille (face extérieure et 12 bosses intérieures).
+2. Coller la tige dans le corps (Loctite 638 + activateur), 17 mm dépassent. 24 h.
+3. Coller la lentille par l'avant au silicone Dow 7091 noir (joint de 0,25 mm), à fleur. 24 h.
+4. Souder les 3 fils, les passer dans la tige, point de colle souple à moins de 3 mm des pastilles.
+5. Glisser le peigne par l'arrière, puis la carte (pâte thermique sur la marche, gel sur les côtés plats).
+6. Tester sous 12-14 V avant de fermer.
+7. Pad thermique sur les rails du capot, puis coller le capot à l'**époxy structurale** (3M DP490, 1 % de billes de verre
+   de 0,12 mm), sous serrage. 24 h. Un silicone ne suffit pas : le capot porte une partie de l'effort.
+8. Boucher la tige au silicone, puis essai d'étanchéité dans l'eau à 60 °C (aucune bulle).
 
 ## 5. Monter sur la moto
 

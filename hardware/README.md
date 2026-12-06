@@ -11,7 +11,8 @@ Tout est généré par script. Ne modifiez pas les fichiers KiCad ou STEP à la 
 | `gen_sch.py` | Écrit le schéma KiCad depuis `parts.py` |
 | `gen_pcb.py` | Écrit la carte : contour, placement, règles JLC, zones |
 | `route.py`, `route_finish.py`, `mini_route.py` | Routage : plans internes, Freerouting, puis petit routeur A* pour les dernières liaisons |
-| `fab.sh` | Panneau KiKit et fichiers JLCPCB (`fab/avant/`, `fab/arriere/`) |
+| `fab.sh` | Panneau KiKit et fichiers JLCPCB d'une variante (`fab/avant/`, `fab/arriere/`) |
+| `fab_combine.py` | Panneau commun avant + arrière et ses fichiers JLCPCB (`fab/combine/`), pour une seule commande |
 | `tools/jlc.py` | Cherche une pièce dans le catalogue JLC/LCSC (stock, prix) |
 | `lib/clignotant.pretty` | Empreintes : OSRAM SYNIOS P2720 (et sa version à polarité inversée `_KR`), bande thermique |
 

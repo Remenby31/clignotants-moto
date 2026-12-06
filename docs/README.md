@@ -2,6 +2,7 @@
 
 | Document | Pour quoi |
 |---|---|
+| [notice](https://remenby31.github.io/clignotants-moto/docs/notice/) ([PDF](notice/notice.pdf)) | **Notice de montage illustrée**, étape par étape, quand tout est reçu |
 | [fabrication.md](fabrication.md) | Commander, programmer, assembler, monter et mesurer |
 | [achats.md](achats.md) | Liste des achats, prix et délais |
 | [essais-et-risques.md](essais-et-risques.md) | Les 11 points à surveiller et l'essai qui vérifie chacun |

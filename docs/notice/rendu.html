@@ -1,0 +1,70 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Notice · rendu des étapes</title>
+<!-- Rendu 3D des étapes de la notice à partir des vraies pièces (hardware/boitier/out/*.stl, carte KiCad).
+     Usage : rendu.html?etape=tige  (voir ETAPES plus bas). Les PNG de img/ sont des captures de cette page. -->
+<style>html,body{margin:0;height:100%;background:#eaf1f7}#v{width:100%;height:100%}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.169.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.169.0/examples/jsm/"}}</script>
+</head><body><div id="v"></div>
+<script type="module">
+import * as THREE from 'three';import {STLLoader} from 'three/addons/loaders/STLLoader.js';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const ROOT='../../';
+// Repère CAO : X le long de la lampe (0 = face de la bague, + vers le bout), Y vers l'avant (face éclairée), Z vers le haut. mm.
+// dir = direction de vue (repère three : x = long de la lampe, y = haut, z = arrière de la lampe), cadrage automatique.
+const FACE=[.25,.45,-1], DOS=[.2,1.1,.85], DESSUS_AV=[.15,1.1,-.8];
+const ETAPES={
+  tige:     {parts:['body','stem'], off:{stem:[-18,0,0]}, arrows:[[[-44,0,9],[-30,0,9]]], dir:[.1,.9,-1]},
+  lentille: {parts:['body','stem','lens'], off:{lens:[0,12,0]}, arrows:[[[30,30,0],[30,19,0]]], dir:DESSUS_AV},
+  fils:     {parts:['pcb','wires'], off:{}, arrows:[], dir:[-.35,.7,1]},
+  peigne:   {parts:['body','stem','lens','comb'], off:{comb:[0,-16,0]}, arrows:[[[28,-30,0],[28,-19,0]]], dir:DOS},
+  carte:    {parts:['body','stem','lens','comb','pcb','wires'], off:{pcb:[0,-16,0],wires:[0,-16,0]}, arrows:[[[30,-31,0],[30,-20,0]]], dir:DOS},
+  capot:    {parts:['body','stem','lens','comb','pcb','wires','cover'], off:{cover:[0,-16,0]}, arrows:[[[30,-35,0],[30,-24,0]]], dir:DOS},
+  fini:     {parts:['body','stem','lens','comb','pcb','cover','wires'], off:{}, arrows:[], dir:FACE, lit:0},
+  moto:     {parts:['body','stem','lens','comb','pcb','cover','washer','plate','nut','wires'], off:{plate:[-6,0,0],nut:[-16,0,0]}, arrows:[[[-30,0,10],[-19,0,10]]], dir:[-.6,.55,-1]},
+};
+const q=new URLSearchParams(location.search);const E=ETAPES[q.get('etape')||'fini'];const REAR=q.get('variante')==='arriere';
+const v=document.getElementById('v');const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(2);
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;v.appendChild(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0xeaf1f7);S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.9;
+const k=new THREE.DirectionalLight(0xffffff,1.6);k.position.set(40,90,-40);S.add(k);const k2=new THREE.DirectionalLight(0xffffff,.8);k2.position.set(-30,40,90);S.add(k2);
+const C=new THREE.PerspectiveCamera(24,1,1,2000);
+const root=new THREE.Group();root.rotation.x=-Math.PI/2;S.add(root);   // CAO Z-haut → three Y-haut
+const alu=new THREE.MeshStandardMaterial({color:0x1b1b1f,metalness:.5,roughness:.5});
+const blk=new THREE.MeshStandardMaterial({color:0x2a2b2f,metalness:.6,roughness:.4});const wh=new THREE.MeshStandardMaterial({color:0xf7f5ef,roughness:.7});
+const lensM=new THREE.ShaderMaterial({uniforms:{lit:{value:E.lit===0?1:0},rear:{value:REAR?1:0}},
+ vertexShader:`varying vec3 p;varying vec3 n;void main(){p=position;n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform float lit,rear;varying vec3 p;varying vec3 n;void main(){vec3 c=vec3(.42,.44,.47)+.35*pow(max(dot(n,normalize(vec3(.3,.8,-.5))),0.),6.);
+  if(lit>.5&&p.z<-1.2)c=rear>.5?vec3(1.,.08,.05)*1.4:vec3(1.,.98,.95)*1.3;gl_FragColor=vec4(c,1.);}`});
+const ld=new STLLoader();const parts={};
+async function stl(file,m){const r=await fetch(ROOT+'hardware/boitier/out/'+file+'.stl');const g=ld.parse(await r.arrayBuffer());g.computeVertexNormals();return new THREE.Mesh(g,m);}
+const files={body:['body',alu],cover:['cover',alu],lens:[REAR?'lens_arriere':'lens',lensM],comb:[REAR?'comb_arriere':'comb',wh],stem:['stem',blk],washer:['washer',blk]};
+for(const n of E.parts){
+ if(files[n]){parts[n]=await stl(...files[n]);}
+ else if(n==='pcb'){const g=await new GLTFLoader().loadAsync(ROOT+'docs/images/carte/carte.glb');const h=new THREE.Group();g.scene.scale.setScalar(1000);g.scene.position.set(-97,-0.91,-104.2);h.add(g.scene);
+   const am=new THREE.MeshStandardMaterial({color:0xf0e6c8,roughness:.4}),pm=new THREE.MeshStandardMaterial({color:REAR?0xf2d0c8:0xf5f5f5,roughness:.4});
+   for(let i=0;i<12;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(2,.6,2.75),am);m.position.set(5+4.3*i,.3,1.5);h.add(m);}
+   for(let j=0;j<6;j++){const m=new THREE.Mesh(new THREE.BoxGeometry(2,.6,2.75),pm);m.position.set(5+(2*j+.5)*4.3,.3,-2.5);h.add(m);}
+   parts.pcb=h;}
+ else if(n==='wires'){const h=new THREE.Group();   // 3 fils : pastilles face arrière (X 4,4 ; Y −1) → alésage de la tige → sortie
+   [[2.85,0xff8a00],[0,0x1e6fd9],[-2.85,0x111111]].forEach(([z,c],i)=>{const pts=[[4.4,-1.1,z],[3.2,-1.6,z*.7],[1.5,-.6,z*.25],[-3,0,(i-1)*.9],[-20,0,(i-1)*.9],[-34,2,(i-1)*3]].map(a=>new THREE.Vector3(...a));
+     h.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),80,.55,10),new THREE.MeshStandardMaterial({color:c,roughness:.5})));});
+   parts.wires=h;}
+ else if(n==='plate'){const m=new THREE.Mesh(new THREE.BoxGeometry(4,34,22),new THREE.MeshStandardMaterial({color:0x8d939b,metalness:.7,roughness:.35}));
+   const hole=new THREE.Mesh(new THREE.CylinderGeometry(4.2,4.2,4.2,32),new THREE.MeshStandardMaterial({color:0x30333a}));hole.rotation.z=Math.PI/2;m.add(hole);m.position.set(-6.5,0,0);parts.plate=m;}
+ else if(n==='nut'){const m=new THREE.Mesh(new THREE.CylinderGeometry(7.5,7.5,6.5,6),blk);m.rotation.z=Math.PI/2;m.position.set(-11.5,0,0);parts.nut=m;}
+}
+for(const [n,p] of Object.entries(parts)){const o=E.off[n]||[0,0,0];p.position.x+=o[0];p.position.y+=o[1];p.position.z+=o[2];root.add(p);}
+// flèches de montage (orange, épaisses, façon notice)
+const am=new THREE.MeshStandardMaterial({color:0xff7a00,roughness:.4,emissive:0x552200});
+for(const [a,b] of E.arrows){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A),L=d.length();const g=new THREE.Group();
+ const sh=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,L-3,16),am);sh.position.y=(L-3)/2;const hd=new THREE.Mesh(new THREE.ConeGeometry(2.4,4.5,20),am);hd.position.y=L-2.2;g.add(sh,hd);
+ g.position.copy(A);g.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());root.add(g);}
+const w=v.clientWidth,h=v.clientHeight;R.setSize(w,h);C.aspect=w/h;
+const box=new THREE.Box3().setFromObject(root),ctr=box.getCenter(new THREE.Vector3()),sph=box.getBoundingSphere(new THREE.Sphere());
+const fov=THREE.MathUtils.degToRad(C.fov),fit=Math.min(fov,2*Math.atan(Math.tan(fov/2)*C.aspect));
+let dist=sph.radius/Math.sin(fit/2);const D=new THREE.Vector3(...E.dir).normalize();
+const corners=[];for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z])corners.push(new THREE.Vector3(x,y,z));
+for(let it=0;it<6;it++){C.position.copy(ctr).addScaledVector(D,dist);C.lookAt(ctr);C.updateProjectionMatrix();C.updateMatrixWorld();
+ let m=0;for(const c of corners){const q=c.clone().project(C);m=Math.max(m,Math.abs(q.x),Math.abs(q.y));}dist*=m/0.9;}
+C.position.copy(ctr).addScaledVector(D,dist);C.lookAt(ctr);C.updateProjectionMatrix();
+R.render(S,C);window.__ready=true;
+</script></body></html>
